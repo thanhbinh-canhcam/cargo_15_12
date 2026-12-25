@@ -1,0 +1,110 @@
+//- Header toàn site. Desktop (xl): thanh trong suốt absolute đè banner, thêm
+//- thanh .header-sticky fixed hiện ra khi cuộn xuống (cùng nội dung, không gắn
+//- data-spec). Dưới xl: thanh đen trong luồng, burger mở menu off-canvas trái.
+include ../Loader/Loader.pug
+-
+	var headerNav = [
+		{
+			label: 'Home', href: 'index.html', prefixes: ['header-m1'],
+			spec: { li: 'header-e6 header-m1-trigger', a: 'header-e7', title: 'header-e8', toggle: 'header-e9', panel: 'header-m1-e0' },
+			items: [['Home 1', 'index.html'], ['Home 2', '#'], ['Home 3', '#'], ['Home 4', '#'], ['Home 5', '#']]
+		},
+		{
+			label: 'Pages', href: '#', prefixes: ['header-m2', 'header-m5'],
+			spec: { li: 'header-e10 header-m2-trigger', a: 'header-e11 header-m5-trigger', title: 'header-e12', toggle: 'header-e13', panel: 'header-m2-e0 header-m5-e0' },
+			items: [['About Us', 'about.html'], ['Career', 'career-list.html'], ['Career Detail', 'career-detail.html'], ['Portfolio', '#'], ['Portfolio Detail', '#'], ['FAQs', '#'], ['Contact', 'contact.html'], ['Coming Soon', '#'], ['404 Errer', '#']]
+		},
+		{
+			label: 'Services', href: 'service-list.html', prefixes: ['header-m3'],
+			spec: { li: 'header-e14 header-m3-trigger', a: 'header-e15', title: 'header-e16', toggle: 'header-e17', panel: 'header-m3-e0' },
+			items: [['Services Grid', 'service-list.html'], ['Services Detail', 'service-detail.html']]
+		},
+		{
+			label: 'Blog', href: 'news-list.html', prefixes: ['header-m4'],
+			spec: { li: 'header-e18 header-m4-trigger', a: 'header-e19', title: 'header-e20', toggle: 'header-e21', panel: 'header-m4-e0' },
+			items: [['Blog Left Sidebar', 'news-list.html'], ['Blog Detail', 'news-detail.html']]
+		},
+		{
+			label: 'Contact', href: 'contact.html', prefixes: ['header-m6'],
+			spec: { li: 'header-e24', a: 'header-e25', title: 'header-e26', toggle: 'header-e27', panel: 'header-m6-e0' },
+			items: [['Contact Us', 'contact.html'], ['FAQs', '#']]
+		}
+	]
+	var headerContact = [
+		{ label: 'E-mail Address', text: 'info@apexus.com', href: 'mailto:info@apexus.com' },
+		{ label: 'Phone Number', text: '+123 – 456 – 789', href: 'tel:123456789' }
+	]
+	var headerImg = {
+		frame: './img/global/header/header-frame.svg',
+		logo: './img/global/header/logo-2.png',
+		logoWhite: './img/global/header/logo-2.png'
+	}
+
+//- withSpec: chỉ thanh chính gắn data-spec, thanh sticky là bản sao để QA không đo trùng.
+mixin HeaderBar(withSpec)
+	- var d = function (id) { return withSpec ? id : undefined }
+	- var subSpec = function (item, i, n) { return withSpec ? item.prefixes.map(function (p) { return p + '-e' + (2 * i + n) }).join(' ') : undefined }
+	+PugImg(headerImg.frame, '')(class="header-frame" src=headerImg.frame data-loaded="true" data-spec=d('header-e1'))
+	.header-row(data-spec=d('header-e2'))
+		.header-brand
+			a.header-logo(href="index.html" aria-label="Apexus" data-spec=d('header-e3'))
+				+PugImg(headerImg.logo, 'Apexus')(src=headerImg.logo data-loaded="true" data-spec=d('header-e4'))
+		nav.header-nav(aria-label="Menu")
+			ul.header-menu(data-spec=d('header-e5'))
+				each item in headerNav
+					li.header-menu-item(data-spec=d(item.spec.li))
+						a.header-menu-link(href=item.href data-spec=d(item.spec.a))
+							span.header-menu-title(data-spec=d(item.spec.title))= item.label
+						span.header-menu-toggle.fa-light.fa-chevron-down(aria-hidden="true" data-spec=d(item.spec.toggle))
+						ul.header-submenu(data-spec=d(item.spec.panel))
+							each sub, i in item.items
+								li
+									a.header-submenu-link(href=sub[1] data-spec=subSpec(item, i, 1))
+										span.header-submenu-title(data-spec=subSpec(item, i, 2))= sub[0]
+		.header-action
+			.header-lang(role="group" aria-label="Language switcher" data-spec=d('header-e22'))
+				a.header-lang-item.is-active(href="?lang=en" hreflang="en" aria-current="true") EN
+				a.header-lang-item(href="?lang=vi" hreflang="vi") VI
+
+header.header
+	.header-main(class="hidden xl:block" data-spec="header-e0")
+		+HeaderBar(true)
+	.header-sticky(class="hidden xl:block" aria-hidden="true")
+		+HeaderBar(false)
+	.header-mobile-wrap(class="xl:hidden" data-spec="header-e24")
+		.header-mobile(data-spec="header-e25")
+			.header-mobile-inner(data-spec="header-e26")
+				a.header-mobile-logo(href="index.html" aria-label="Apexus" data-spec="header-e27")
+					+PugImg(headerImg.logoWhite, 'Apexus')(src=headerImg.logoWhite data-loaded="true" data-spec="header-e28")
+				.header-mobile-actions
+					.header-lang(role="group" aria-label="Language switcher")
+						a.header-lang-item.is-active(href="?lang=en" hreflang="en" aria-current="true") EN
+						a.header-lang-item(href="?lang=vi" hreflang="vi") VI
+					button.header-burger(type="button" aria-label="Menu" aria-expanded="false" aria-controls="header-offcanvas")
+						span.header-burger-line(data-spec="header-e29")
+						span.header-burger-line
+						span.header-burger-line
+	.header-offcanvas(id="header-offcanvas" class="xl:hidden")
+		.header-offcanvas-backdrop
+		.header-offcanvas-panel
+			.header-offcanvas-head
+				a.header-offcanvas-logo(href="index.html" aria-label="Apexus")
+					+PugImg(headerImg.logoWhite, 'Apexus')(src=headerImg.logoWhite data-loaded="true")
+				button.header-offcanvas-close(type="button" aria-label="Close")
+					i.fa-light.fa-xmark
+			ul.header-offcanvas-menu
+				each item in headerNav
+					li.header-offcanvas-item
+						.header-offcanvas-row
+							a.header-offcanvas-link(href=item.href)= item.label
+							button.header-offcanvas-toggle(type="button" aria-label=item.label aria-expanded="false")
+								i.fa-light.fa-chevron-down
+						ul.header-offcanvas-submenu
+							each sub in item.items
+								li
+									a.header-offcanvas-sublink(href=sub[1])= sub[0]
+			.header-offcanvas-contact
+				each info in headerContact
+					.header-offcanvas-info
+						span.header-offcanvas-label= info.label
+						a.header-offcanvas-value(href=info.href)= info.text

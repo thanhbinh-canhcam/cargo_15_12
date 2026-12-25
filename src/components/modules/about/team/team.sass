@@ -1,0 +1,65 @@
+.section-about-team
+	@apply bg-pattern-silver rem:py-[70px] md:rem:py-[110px] overflow-x-clip px-3.75 xl:px-0
+	.team-box
+		background-image: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 100%)
+		box-shadow: 0 20px 50px -18px rgba(11, 31, 58, 0.1)
+		@apply w-full mx-auto xl:rem:max-w-[1344px] border border-brand-silver-200
+	.team-pattern
+		@apply absolute top-0 left-1/2 -translate-x-1/2 w-full h-auto max-w-none pointer-events-none xl:rem:w-[1308px] opacity-[0.06]
+	.team-divider
+		@apply absolute top-0 inset-x-0
+		&::before
+			content: ""
+			display: block
+			position: relative
+			height: 1px
+			background-image: linear-gradient(270deg, rgba(29, 85, 160, 0) 3.98%, rgba(29, 85, 160, 0.3) 49.67%, rgba(29, 85, 160, 0) 95.35%)
+			pointer-events: none
+	.team-title
+		@apply self-center text-center w-full mx-auto rem:max-w-[416px] rem:mt-[16px] md:mt-6
+	.team-slider
+		@apply relative overflow-x-clip rem:mt-[50px] md:rem:mt-[72px]
+		.swiper
+			@apply overflow-visible rem:mr-[-24px]
+		.swiper-slide
+			@apply h-auto rem:pr-[24px]
+	.team-card
+		@apply relative bg-brand-silver-50 border border-brand-silver-200 rounded-4 p-3 pb-5.5 md:p-4 md:pb-7
+		&:hover .team-card-img img
+			@apply scale-[1.15]
+	.team-card-img
+		background-image: linear-gradient(180deg, #E2E8F0 0%, #F8FAFC 100%)
+		@apply relative mb-5 rounded-3 overflow-x-clip overflow-y-visible
+		img
+			transform-origin: 50% 100%
+			transition: transform .35s ease
+			@apply block w-full aspect-square object-cover rounded-3
+	.team-card-info
+		@apply flex flex-wrap items-center justify-between gap-3.75 px-2
+	.team-card-name
+		@apply text-lg font-medium leading-[1.556] text-brand-navy
+	.team-card-socials
+		@apply flex gap-2
+	.team-card-social
+		backdrop-filter: blur(calc(6/1920*100rem))
+		-webkit-backdrop-filter: blur(calc(6/1920*100rem))
+		transition: all .25s cubic-bezier(.645, .045, .355, 1)
+		@apply relative flex items-center justify-center overflow-hidden sq-8 rounded-1 bg-brand-ice border border-primary-4/15 text-primary-4 rem:text-[16px] hocus:bg-primary-4 hocus:text-white hocus:border-primary-4
+		&::before
+			content: ""
+			position: absolute
+			inset: 0
+			transform: scale(0)
+			transition: all .35s ease
+			pointer-events: none
+			@apply bg-primary-4
+		&:hover, &:focus-visible
+			&::before
+				transform: scale(1)
+		i
+			@apply relative text-primary-1
+
+@media (prefers-reduced-motion: reduce)
+	.section-about-team
+		.team-card-img img
+			transition: none

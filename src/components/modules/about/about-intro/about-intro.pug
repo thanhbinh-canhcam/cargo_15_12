@@ -1,0 +1,32 @@
+-
+	var aboutIntroStats = [
+		{ number: '10', suffix: '+', suffixClass: 'rem:text-[46px] md:rem:text-[54px] md:tracking-[-0.06em] leading-[1] text-brand-ember plus', title: 'Years serving eCommerce brands', desc: 'Providing reliable logistics solutions for online businesses', rowClass: 'rem:mt-[36px] md:rem:mt-[48px]', ids: ['e12', 'e13', 'e14', 'e15', 'e16', 'e17', 'e18', 'e19', 'e20'] },
+		{ number: '99', suffix: '%', suffixClass: 'rem:text-[44px] md:rem:text-[52px] md:tracking-[-0.05em] leading-[1.1] text-brand-ember plus', title: 'On-Time order fulfillment rate', desc: 'We ensure that every single order leaves our warehouse on schedule', rowClass: 'mt-6 md:rem:mt-[28px]', ids: ['e21', 'e22', 'e23', 'e24', 'e25', 'e26', 'e27', 'e28', 'e29'] }
+	]
+section.section-about-about-intro(class="bg-pattern-light relative -mt-4 scroll-mt-24 xl:scroll-mt-28" data-spec="about-intro-e0")
+	.about-intro-inner(class="mx-auto px-3.75 md:px-7.5 xl:px-8 xl:rem:max-w-[1326px] flex flex-col" data-spec="about-intro-e1")
+		.about-intro-row(class="relative flex flex-col lg:flex-row lg:items-center" data-spec="about-intro-e4")
+			.about-intro-aside
+				.about-intro-label.section-subtitle(data-spec="about-intro-e5") About Us
+				.about-intro-sphere-wrap(class="hidden md:flex" aria-hidden="true")
+					canvas.about-intro-sphere(data-texture="./img/about/about-intro/earth-sphere-line.webp" data-spec="about-intro-e2")
+			.about-intro-content(class="relative flex flex-col" data-spec="about-intro-e6")
+				h2.about-intro-title(class="heading-4 text-brand-navy" data-spec="about-intro-e7") At Apexus, we believe logistics should be the easiest part of your business
+				.about-intro-desc(class="md:rem:max-w-[600px]" data-spec="about-intro-e8")
+					p(class="body-1 text-brand-ink-muted" data-spec="about-intro-e9") With years of experience in third-party logistics, we provide end-to-end solutions that keep your supply chain running smoothly – from warehousing and order fulfillment to nationwide shipping and real-time tracking. Our mission is simple: to help businesses scale without limits.
+				.about-intro-action
+					a.about-intro-btn.btn-swap(href="#" class="text-base font-medium leading-[1.5] text-primary-1 bg-primary-4 relative inline-flex rounded-2 px-6 py-3" data-spec="about-intro-e10")
+						span.about-intro-btn-text.btn-swap-text(class="text-base font-medium leading-[1.5] text-primary-1 relative" data-spec="about-intro-e11") Learn More
+				.about-intro-stats-list
+					each stat in aboutIntroStats
+						.about-intro-stat(class="relative flex flex-wrap md:flex-nowrap items-center " + stat.rowClass data-spec='about-intro-' + stat.ids[0])
+							.about-intro-stat-count
+								.about-intro-stat-number(class="inline-flex items-start" data-spec='about-intro-' + stat.ids[1])
+									span.about-intro-stat-value(class="rem:text-[72px] md:rem:text-[108px] md:tracking-[-0.03em] leading-[0.95] text-primary-1" data-spec='about-intro-' + stat.ids[2])= stat.number
+									span(class=stat.suffixClass data-spec='about-intro-' + stat.ids[3])= stat.suffix
+							.about-intro-stat-divider-col
+								.about-intro-stat-divider(data-spec='about-intro-' + stat.ids[4])
+							.about-intro-stat-text(class="relative flex flex-col" data-spec='about-intro-' + stat.ids[5])
+								.about-intro-stat-title(class="body-5 relative text-brand-navy" data-spec='about-intro-' + stat.ids[6])= stat.title
+								.about-intro-stat-desc(class="rem:max-w-[340px]" data-spec='about-intro-' + stat.ids[7])
+									p(class="body-1 text-brand-ink-muted" data-spec='about-intro-' + stat.ids[8])= stat.desc

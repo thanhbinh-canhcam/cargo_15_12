@@ -1,0 +1,22 @@
+-
+	var trackingTabs = [
+		{ id: 'shipment-order', icon: 'fa-box-archive', text: 'Shipment Tracking', fields: [ { id: 'shipment-order-id', label: 'Order ID', type: 'text', placeholder: 'Enter ID number' }, { id: 'shipment-order-email', label: 'Your E-mail', type: 'email', placeholder: 'Enter Your Email' } ], submit: 'Track Order' },
+		{ id: 'shipment-warehouse', icon: 'fa-warehouse', text: 'Finding Warehouse', fields: [ { id: 'shipment-warehouse-location', label: 'Location', type: 'text', placeholder: 'Enter Your Location' }, { id: 'shipment-warehouse-email', label: 'Your E-mail', type: 'email', placeholder: 'Enter Your Email' } ], submit: 'Find Warehouse' }
+	]
+section.section-home-shipment-tracking(class="relative -mt-7.5 md:rem:mt-[-80px]" data-spec="shipment-tracking-e0")
+	.shipment-inner(data-aos="fade-up" data-aos-distance="35" data-aos-duration="1250" data-aos-once="true")
+		.shipment-card(class="bg-primary-1 pt-7.5 md:pt-8.5 xl:pt-8 pb-7.5 md:rem:pb-[40px] rounded-4 px-3.75 md:rem:px-[40px]" data-spec="shipment-tracking-e1")
+			.shipment-tabs(class="border-b border-primary-7 gap-y-3.75 gap-x-5 md:rem:gap-x-[40px] flex flex-wrap justify-center md:flex-nowrap" role="tablist" data-spec="shipment-tracking-e2")
+				each tab, i in trackingTabs
+					span.shipment-tab(class="relative pb-3.75 md:pb-7.5 xl:pb-7 gap-y-2.5 gap-x-2.5 flex justify-center items-center" + (i === 0 ? ' active' : '') role="tab" tabindex="0" aria-selected=i === 0 ? 'true' : 'false' aria-controls=tab.id data-spec=i === 0 ? 'shipment-tracking-e3' : null)
+						span.shipment-tab-icon(class="w-4.25 md:rem:w-[20px] h-4.75 md:h-6 xl:h-5.5" data-spec=i === 0 ? 'shipment-tracking-e4' : null)
+							i(class="fa-light " + tab.icon + " w-full h-4.25 md:rem:h-[20px]" data-spec=i === 0 ? 'shipment-tracking-e5' : null)
+						span.shipment-tab-text(class="body-6 font-medium text-primary-3" data-spec=i === 0 ? 'shipment-tracking-e6' : null)= tab.text
+			each tab, i in trackingTabs
+				form.shipment-form(id=tab.id class=i === 0 ? 'active' : null role="tabpanel" action="javascript:;")
+					each field in tab.fields
+						.shipment-field
+							label.shipment-label(for=field.id)= field.label
+							input.shipment-input(id=field.id type=field.type placeholder=field.placeholder data-aos="fade" data-aos-duration="600" data-aos-once="true")
+					button.shipment-submit.btn-swap(type="submit")
+						span.btn-swap-text= tab.submit

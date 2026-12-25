@@ -1,0 +1,32 @@
+.section-home-integrations
+	@apply bg-pattern-light rem:pt-[86px] md:rem:pt-[126px] lg:rem:pt-[136px] rem:pb-[70px] md:rem:pb-[110px] lg:pb-30
+	.integrations-inner
+		@apply w-full mx-auto xl:rem:max-w-[1138px]
+	.integrations-subtitle
+		@apply mb-4 md:mb-6
+	.integrations-features
+		@apply rem:mt-[30px] md:mt-10
+	.integrations-feature
+		@apply mx-2.5 md:mx-3.25
+	.integrations-feature-icon
+		@apply flex-center shrink-0 w-5 md:rem:w-[20px]
+	.integrations-feature-icon-inner
+		@apply flex-center w-[70%]
+		i
+			@apply flex-center w-full h-3.5 rem:text-[11px] leading-none text-primary-2
+			&::before
+				@apply text-primary-3
+	.integrations-slider
+		@apply rem:mt-[50px] md:mt-20
+		.swiper
+			@apply rem:mx-[-6px]
+		.swiper-slide
+			@apply rem:px-[6px] h-auto
+	.integrations-logo
+		@apply flex-center w-full rem:h-[148px] bg-white rounded-2 border border-brand-silver-200 text-brand-navy transition-all duration-[350ms] hocus:text-primary-4 hocus:border-primary-4/40
+		img
+			border-color: currentColor
+			transition-property: opacity, filter
+			@apply block w-auto h-auto max-w-full
+		&:hover,&:focus
+			box-shadow: rgba(217, 217, 217, 0.01) 0 calc(97/1920*100rem) calc(27/1920*100rem) 0, rgba(217, 217, 217, 0.07) 0 calc(62/1920*100rem) calc(25/1920*100rem) 0, rgba(217, 217, 217, 0.25) 0 calc(35/1920*100rem) calc(21/1920*100rem) 0, rgba(217, 217, 217, 0.43) 0 calc(16/1920*100rem) calc(16/1920*100rem) 0, rgba(217, 217, 217, 0.49) 0 calc(4/1920*100rem) calc(9/1920*100rem) 0

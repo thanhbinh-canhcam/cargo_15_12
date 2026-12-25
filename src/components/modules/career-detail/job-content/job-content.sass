@@ -1,0 +1,132 @@
+.section-career-detail-job-content
+	@apply pb-10
+	.cdj-main
+		@screen lg
+			@apply w-[65%] min-w-0
+	.cdj-aside
+		@screen lg
+			@apply w-[35%] flex-shrink-0 self-start
+			@apply top-36 #{!important}
+	.cdj-heading,.cdj-title
+		background-image: linear-gradient(180deg, #0B1F3A 0%, #1D55A0 100%)
+		-webkit-text-fill-color: transparent
+		@apply bg-clip-text
+	.cdj-title
+		@apply rem:mt-[50px] md:mt-20
+	.cdj-text,.cdj-bring
+		@apply rem:mt-[18px] md:mt-6
+	.cdj-info-list
+		@apply w-full
+		&:first-child
+			@screen md
+				@apply w-auto flex-shrink-0
+		&:last-child
+			@screen md
+				@apply w-auto flex-1 min-w-0
+	.cdj-info-icon
+		@apply flex-shrink-0
+	.cdj-info-icon-inner
+		@apply block
+	.cdj-info-glyph
+		@apply flex-center w-full h-full rem:text-[12px] leading-none text-primary-5
+	.cdj-info-text
+		@apply body-1 flex-1 min-w-0
+	.cdj-bring-item
+		&::before
+			content: ""
+			position: relative
+			top: calc(9/1920*100rem)
+			width: calc(4/1920*100rem)
+			height: calc(4/1920*100rem)
+			background-color: #1D55A0
+			border-radius: 50%
+			pointer-events: none
+			@apply flex-shrink-0
+	.cdj-card
+		box-shadow: 0 20px 44px -16px rgba(11, 31, 58, 0.12)
+		@apply overflow-hidden
+	.cdj-card-bg
+		background-image: linear-gradient(180deg, #FFFFFF 0%, #F1F3F6 100%)
+		border-radius: inherit
+		@apply absolute inset-0 pointer-events-none
+	.cdj-card-box
+		background-image: none
+		box-shadow: none
+		@apply overflow-hidden
+	.cdj-card-label
+		@apply flex items-center gap-2 self-start
+		&::before
+			content: ""
+			position: relative
+			width: calc(10/1920*100rem)
+			height: calc(10/1920*100rem)
+			border-radius: calc(2/1920*100rem)
+			pointer-events: none
+			animation: flickerAnimation 1s linear infinite
+			@apply flex-shrink-0 bg-primary-4
+			@media (prefers-reduced-motion: reduce)
+				animation: none
+	.cdj-divider
+		@apply rem:my-[19px] md:my-6
+		&::before
+			content: ""
+			display: block
+			position: relative
+			height: 1px
+			background-image: linear-gradient(270deg, rgba(195, 202, 211, 0) 3.98%, rgba(195, 202, 211, 0.85) 49.67%, rgba(195, 202, 211, 0) 95.35%)
+			pointer-events: none
+	.cdj-form,
+	.wpcf7-form
+		@apply relative z-1
+		&.invalid, &.failed
+			.cdj-fields
+				@apply gap-y-7
+			.cdj-file
+				@apply mt-7
+			.cdj-submit
+				@apply mt-7
+		.wpcf7-not-valid-tip
+			@apply absolute left-0 top-full mt-1 text-xs leading-[1.3] text-optional-3 pointer-events-none
+		.wpcf7-response-output
+			margin: 1rem 0 0 !important
+			padding: 0.75rem 1rem !important
+			border-width: 1px !important
+			@apply rounded-2 text-sm leading-[1.4] text-center bg-brand-silver-50 text-brand-navy border-brand-silver-300
+		&.invalid .wpcf7-response-output,
+		&.failed .wpcf7-response-output,
+		&.aborted .wpcf7-response-output,
+		&.spam .wpcf7-response-output
+			border-color: theme('colors.optional.3 / 0.6') !important
+			background-color: theme('colors.optional.3 / 0.1') !important
+			color: theme('colors.optional.3') !important
+		&.sent .wpcf7-response-output
+			border-color: theme('colors.success') !important
+			background-color: theme('colors.success / 0.2') !important
+			color: theme('colors.primary.1') !important
+	.cdj-fields
+		@apply flex flex-col gap-y-4
+	.cdj-field
+		@apply relative bg-brand-silver-50 border border-brand-silver-200 focus-within:border-primary-4 rounded-2 flex items-center min-w-0
+		.wpcf7-form-control-wrap
+			@apply relative block flex-1 min-w-0
+	.cdj-field-label
+		@apply shrink-0 whitespace-nowrap text-sm md:rem:text-[16px] font-medium leading-[1.5] text-brand-navy border-r border-brand-silver-200 px-3 md:rem:px-[20px] py-2
+	.cdj-field-input
+		@apply block bg-transparent relative w-full flex-1 min-w-0 rem:h-[50px] md:h-15 xl:h-14 px-4 py-2 rounded-r-2 text-brand-ink placeholder:text-brand-silver-400 border-0 transition-colors duration-300
+	.cdj-file
+		@apply relative mt-6 md:mt-6.5 xl:mt-6 flex items-center self-start cursor-pointer
+		.wpcf7-form-control-wrap
+			@apply static
+	.cdj-file-input
+		@apply sr-only
+	.cdj-file-icon
+		@apply flex-center flex-shrink-0 text-primary-4
+		i
+			@apply rem:text-[20px] leading-none
+	.cdj-file-text
+		@apply min-w-0 break-all
+	.cdj-submit
+		box-shadow: rgba(255, 255, 255, 0.25) 0px calc(4/1920*100rem) calc(4/1920*100rem) 0px inset
+		@apply text-base font-medium leading-[1.5] text-primary-1 bg-brand-ember hocus:bg-brand-ember-hover relative overflow-hidden flex-center mt-3.5 md:mt-6.5 xl:mt-6 rounded-2 rem:w-[306px] md:rem:w-[666px] lg:rem:w-[271px] xl:rem:w-[344px] h-11 md:rem:h-[48px] px-6 md:px-6.5 xl:px-6 py-3 #{!important}
+	.cdj-submit-text
+		@apply block

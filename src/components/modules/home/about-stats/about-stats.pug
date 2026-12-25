@@ -1,0 +1,33 @@
+-
+	var aboutStats = [
+		{ num: '10', suffix: '+', suffixClass: 'rem:text-[46px] md:rem:text-[54px] md:tracking-[-0.06em] leading-[1] text-brand-ember plus', label: 'Years serving eCommerce brands', desc: 'Providing reliable logistics solutions for online businesses', spec: { row: 'about-stats-e12', group: 'about-stats-e13', num: 'about-stats-e14', suffix: 'about-stats-e15', line: 'about-stats-e16', text: 'about-stats-e17', label: 'about-stats-e18', descWrap: 'about-stats-e19', desc: 'about-stats-e20' }, rowClass: 'rem:mt-[36px] md:rem:mt-[48px]' },
+		{ num: '99', suffix: '%', suffixClass: 'rem:text-[44px] md:rem:text-[52px] md:tracking-[-0.05em] leading-[1.1] text-brand-ember plus', label: 'On-Time order fulfillment rate', desc: 'We ensure that every single order leaves our warehouse on schedule', spec: { row: 'about-stats-e21', group: 'about-stats-e22', num: 'about-stats-e23', suffix: 'about-stats-e24', line: 'about-stats-e25', text: 'about-stats-e26', label: 'about-stats-e27', descWrap: 'about-stats-e28', desc: 'about-stats-e29' }, rowClass: 'mt-6 md:rem:mt-[28px]' }
+	]
+section.section-home-about-stats(class="relative -mt-4 scroll-mt-24 xl:scroll-mt-28" data-spec="about-stats-e0")
+	.about-inner(class="mx-auto px-3.75 md:px-7.5 xl:px-8 xl:rem:max-w-[1326px] flex flex-col" data-spec="about-stats-e1")
+		.about-body
+			.about-row(class="relative flex flex-col lg:flex-row lg:items-center" data-spec="about-stats-e4")
+				.about-side
+					.about-label.section-subtitle(data-spec="about-stats-e5") About Us
+					.about-sphere(class="hidden md:flex" aria-hidden="true")
+						canvas.about-sphere-canvas(data-spec="about-stats-e2" data-texture="./img/home/about-stats/Earth_sphere_line.webp")
+				.about-main(class="relative flex flex-col" data-spec="about-stats-e6")
+					h2(class="heading-4 text-brand-navy" data-spec="about-stats-e7") At Apexus, we believe logistics should be the easiest part of your business
+					.about-desc(class="md:rem:max-w-[600px]" data-spec="about-stats-e8")
+						p(class="body-1 text-brand-ink-muted" data-spec="about-stats-e9") With years of experience in third-party logistics, we provide end-to-end solutions that keep your supply chain running smoothly – from warehousing and order fulfillment to nationwide shipping and real-time tracking. Our mission is simple: to help businesses scale without limits.
+					.about-action(data-aos="fade" data-aos-duration="1250")
+						a.about-btn.btn-swap(href="#" class="text-base font-medium leading-[1.5] text-primary-1 bg-primary-4 relative flex rounded-2 px-6 py-3" data-spec="about-stats-e10")
+							span.btn-swap-text(class="text-base font-medium leading-[1.5] text-primary-1 relative" data-spec="about-stats-e11") Learn More
+					.about-stats-list
+						each stat in aboutStats
+							.about-stat(class="relative flex flex-wrap md:flex-nowrap items-center " + stat.rowClass data-spec=stat.spec.row)
+								.about-stat-num-col
+									.about-stat-num(class="inline-flex items-start" data-spec=stat.spec.group)
+										span.about-counter(class="rem:text-[72px] md:rem:text-[108px] md:tracking-[-0.03em] leading-[0.95] text-primary-1" data-spec=stat.spec.num)= stat.num
+										span(class=stat.suffixClass data-spec=stat.spec.suffix)= stat.suffix
+								.about-stat-line-col
+									.about-stat-line(data-spec=stat.spec.line)
+								.about-stat-text(class="relative flex flex-col" data-spec=stat.spec.text)
+									.about-stat-label(class="body-5 relative text-brand-navy" data-line-spec=stat.spec.label)= stat.label
+									div(class="rem:max-w-[340px]" data-spec=stat.spec.descWrap)
+										p(class="body-1 text-brand-ink-muted" data-spec=stat.spec.desc)= stat.desc

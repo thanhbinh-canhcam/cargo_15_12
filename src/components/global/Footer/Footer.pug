@@ -1,0 +1,175 @@
+//- Footer toàn site: khối liên hệ (nền vách container, tiêu đề tô màu theo cuộn,
+//- email/phone, form 2 tab) rồi phần chân (logo, Links, Socials, Reach Us,
+//- dòng bản quyền, Back to Top). Style ở Footer.sass, JS ở src/js/footer.js.
+//- Trang liên hệ (bodyClass 'contact-page' do FE assemble đặt) không có khối liên hệ
+//- như site mẫu: chỉ còn vạch mờ và phần chân.
+-
+	var footerHasContact = typeof bodyClass === 'undefined' || bodyClass !== 'contact-page'
+	var footerImg = {
+		bg: './img/global/footer/img3-blogdetail.webp',
+		logo: './img/global/header/logo-2.png'
+	}
+	var footerTitle = ['Count On Us', 'For Answers']
+	var footerQuoteFields = [
+		{ label: 'Name', id: 'footer-quote-name', type: 'text', placeholder: 'Enter your name' },
+		{ label: 'E-mail', id: 'footer-quote-email', type: 'email', placeholder: 'Enter your email' },
+		{ label: 'Weight', id: 'footer-quote-weight', type: 'text', placeholder: 'Enter weight in kg' },
+		{ label: 'Service', id: 'footer-quote-service', select: ['Choose type of service', 'Choose type of service 1', 'Choose type of service 2'] },
+		{ label: 'Pickup City', id: 'footer-quote-pickup', full: true, select: ['Choose pickup city', 'Choose pickup city 1', 'Choose pickup city 2'] },
+		{ label: 'Delivery City', id: 'footer-quote-delivery', full: true, select: ['Choose delivery city', 'Choose delivery city 1', 'Choose delivery city 2'] }
+	]
+	var footerSupportFields = [
+		{ label: 'Name', id: 'footer-support-name', type: 'text', placeholder: 'Enter your name' },
+		{ label: 'E-mail', id: 'footer-support-email', type: 'email', placeholder: 'Enter your email' }
+	]
+	var footerMenus = [
+		{ heading: 'Links', spec: ['footer-e38', 'footer-e39', 'footer-e40', 'footer-e41', 'footer-e42'], links: [['Home', '#'], ['About', '#'], ['Services', '#'], ['Blog', '#']] },
+		{ heading: 'Socials', social: true, spec: ['footer-e46', 'footer-e47', 'footer-e48', 'footer-e49', 'footer-e50'], links: [['Facebook', 'https://facebook.com/'], ['Linkedin', 'https://www.linkedin.com/'], ['X', 'https://x.com/'], ['Instagram', 'https://www.instagram.com/']] }
+	]
+
+mixin FooterField(field, spec)
+	- spec = spec || {}
+	.footer-form-field(class=field.full ? 'is-full' : undefined, data-spec=spec.field)
+		label.footer-form-label(for=field.id, data-spec=spec.label)=field.label
+		if field.select
+			+NiceSelect(field)
+		else
+			input.footer-form-input(id=field.id, type=field.type, name=field.id, placeholder=field.placeholder, data-spec=spec.input)
+
+footer.footer(data-spec="footer-e0")
+	.footer-divider(aria-hidden="true")
+	if footerHasContact
+		.footer-contact(data-spec="footer-e1")
+			.footer-contact-media
+				+PugImg(footerImg.bg, '')(class="footer-contact-bg", data-spec="footer-e3")
+			.footer-contact-inner(data-spec="footer-e2")
+				.footer-contact-row(data-spec="footer-e4")
+					.footer-contact-info(data-spec="footer-e5")
+						.footer-contact-heading(data-spec="footer-e6")
+							.footer-contact-subtitle.section-subtitle(data-spec="footer-e7") Contact Us
+							.footer-contact-title
+								each line, i in footerTitle
+									if i > 0
+										= ' '
+									.footer-contact-title-line(data-spec=i === 0 ? 'footer-e8' : undefined)=line
+						.footer-contact-items(data-spec="footer-e10")
+							.footer-contact-item(data-spec="footer-e11")
+								a.footer-contact-icon(href="mailto:info@apexus.com", aria-label="E-mail Address", data-spec="footer-e12")
+									.footer-contact-icon-inner(data-spec="footer-e13")
+										span.footer-contact-icon-glyph(data-spec="footer-e14")
+											i.fa-light.fa-envelope(data-spec="footer-e15")
+								.footer-contact-text(data-spec="footer-e16")
+									p.footer-contact-label(data-spec="footer-e17")
+										| E-mail Address
+										br
+										a.footer-contact-link(href="mailto:info@apexus.com", data-spec="footer-e18") info@apexus.com
+							.footer-contact-item(data-spec="footer-e19")
+								.footer-contact-icon
+									.footer-contact-icon-inner(data-spec="footer-e20")
+										span.footer-contact-icon-glyph(data-spec="footer-e21")
+											i.fa-light.fa-phone(data-spec="footer-e22")
+								.footer-contact-text(data-spec="footer-e23")
+									p.footer-contact-label(data-spec="footer-e24")
+										| Phone Number
+										br
+										a.footer-contact-link(href="tel:123456789", data-spec="footer-e25") +123 – 456 – 789
+					.footer-contact-form
+						.footer-tabs(data-spec="footer-e26")
+							.footer-tabs-nav(role="tablist", data-spec="footer-e27")
+								span.footer-tab-title.is-active(role="tab", tabindex="0", aria-selected="true", aria-controls="footer-tab-quote", data-spec="footer-e28") Request a Quote
+								span.footer-tab-title(role="tab", tabindex="0", aria-selected="false", aria-controls="footer-tab-support", data-spec="footer-m1-trigger") Support Message
+								span.footer-tabs-nav-bg(data-spec="footer-e30")
+							#footer-tab-quote.footer-tab-pane.is-active(role="tabpanel", data-spec="footer-e31")
+								form.footer-form(action="javascript:;")
+									.footer-form-grid
+										each field in footerQuoteFields
+											+FooterField(field)
+										.footer-form-actions
+											button.footer-form-submit.btn-swap(type="submit")
+												span.footer-form-submit-text.btn-swap-text Send Request
+							#footer-tab-support.footer-tab-pane.is-alt(role="tabpanel", data-spec="footer-m1-e0")
+								form.footer-form(action="javascript:;")
+									.footer-form-grid(data-spec="footer-m1-e1")
+										each field, i in footerSupportFields
+											+FooterField(field, i === 0 ? { field: 'footer-m1-e2', label: 'footer-m1-e3', input: 'footer-m1-e4' } : {})
+										.footer-form-message
+											label.footer-form-message-label(for="footer-support-message", data-spec="footer-m1-e8") Message
+											textarea.footer-form-textarea#footer-support-message(name="footer-support-message", placeholder="Write your message", data-spec="footer-m1-e9")
+										.footer-form-actions
+											button.footer-form-submit.btn-swap(type="submit", data-spec="footer-m1-e10")
+												span.footer-form-submit-text.btn-swap-text(data-spec="footer-m1-e11") Send Message
+	.footer-main(data-spec="footer-e32")
+		.footer-main-inner(data-spec="footer-e33")
+			//- Không có khối liên hệ ở trên thì site mẫu kẻ một vạch mờ ở đỉnh phần chân.
+			if !footerHasContact
+				.footer-divider(aria-hidden="true")
+			.footer-main-top(data-spec="footer-e34")
+				.footer-brand
+					a.footer-logo(href="index.html", aria-label="Apexus", data-spec="footer-e35")
+						+PugImg(footerImg.logo, 'Apexus')(class="footer-logo-img", width="306", height="58", data-spec="footer-e36")
+					.footer-office
+						p.footer-office-name Deksair Vietnam Cargo
+						ul.footer-office-list
+							li.footer-office-item
+								i.fa-light.fa-location-dot.footer-office-icon(aria-hidden="true")
+								span.footer-office-text Số 10 Sông Thương, Phường Tân Sơn Hòa, TP. Hồ Chí Minh, Việt Nam
+							li.footer-office-item
+								i.fa-light.fa-phone.footer-office-icon(aria-hidden="true")
+								span.footer-office-text
+									| Điện thoại:#{' '}
+									a.footer-office-link(href="tel:+842862939498") +84 28 6293 9498
+							li.footer-office-item
+								i.fa-light.fa-headset.footer-office-icon(aria-hidden="true")
+								span.footer-office-text
+									| Hotline:#{' '}
+									a.footer-office-link(href="tel:+84903169126") +84 903 169 126
+							li.footer-office-item
+								i.fa-light.fa-envelope.footer-office-icon(aria-hidden="true")
+								span.footer-office-text
+									| Email:#{' '}
+									a.footer-office-link(href="mailto:vnexport@deksaircargo.com") vnexport@deksaircargo.com
+				.footer-menus(data-spec="footer-e37")
+					each menu in footerMenus
+						.footer-menu(data-spec=menu.spec[0])
+							.footer-menu-head(data-spec=menu.spec[1])
+								p.footer-menu-heading(data-spec=menu.spec[2])=menu.heading
+							.footer-menu-body(data-spec=menu.spec[3])
+								p.footer-menu-list
+									each link, i in menu.links
+										if menu.social
+											a.footer-menu-link(href=link[1], target="_blank", rel="noopener", data-spec=i === 0 ? menu.spec[4] : undefined)=link[0]
+										else
+											a.footer-menu-link(href=link[1], data-spec=i === 0 ? menu.spec[4] : undefined)=link[0]
+										if i < menu.links.length - 1
+											br
+					.footer-newsletter(data-spec="footer-e54")
+						.footer-menu-head(data-spec="footer-e55")
+							p.footer-menu-heading(data-spec="footer-e56") Reach Us
+						h4.footer-newsletter-title(data-spec="footer-e57") Subscribe Newsletter
+						.footer-newsletter-desc(data-spec="footer-e58") Sign up to searing weekly newsletter to get the latest updates.
+						form.footer-newsletter-form(action="javascript:;")
+							.footer-newsletter-field
+								label.footer-newsletter-label(data-spec="footer-e59")
+									input.footer-newsletter-input(type="email", name="footer-newsletter-email", placeholder="Enter your email", aria-label="Enter your email", data-spec="footer-e60")
+								button.footer-newsletter-submit(type="submit", data-spec="footer-e61")
+									span.footer-newsletter-submit-text Subscribe
+									i.fa-light.fa-arrow-right.footer-newsletter-arrow(data-spec="footer-e62")
+									i.fa-light.fa-arrow-right.footer-newsletter-arrow.is-next
+			.footer-bottom-wrap
+				.footer-bottom(data-spec="footer-e63")
+					.footer-policies(data-spec="footer-e64")
+						.footer-policy(data-spec="footer-e65")
+							a.footer-policy-link(href="#", data-spec="footer-e66") Privacy Policies
+						.footer-policy(data-spec="footer-e67")
+							a.footer-policy-link(href="#", data-spec="footer-e68") Terms of use
+					.footer-copyright
+						.footer-copyright-inner(data-spec="footer-e69")
+							p.footer-copyright-text(data-spec="footer-e70")
+								| ©2025#{' '}
+								a.footer-copyright-link(href="https://themeforest.net/user/7iquid/portfolio", target="_blank", rel="noopener", data-spec="footer-e71") Apexus
+								| . All rights reserved.
+					a.footer-to-top(href="#", data-spec="footer-e72")
+						span.footer-to-top-icon(data-spec="footer-e73")
+							i.fa-light.fa-arrow-up-long(data-spec="footer-e74")
+						span.footer-to-top-text(data-spec="footer-e75") Back to Top
+	include ../ScrollTop/ScrollTop.pug

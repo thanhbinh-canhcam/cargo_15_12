@@ -1,0 +1,41 @@
+{
+  "all": true,
+  "pages": [
+    {
+      "src": "service-list.pug",
+      "enabled": true
+    },
+    {
+      "src": "news-list.pug",
+      "enabled": true
+    },
+    {
+      "src": "service-detail.pug",
+      "enabled": true
+    },
+    {
+      "src": "home.pug",
+      "enabled": true
+    },
+    {
+      "src": "about.pug",
+      "enabled": true
+    },
+    {
+      "src": "career-list.pug",
+      "enabled": true
+    },
+    {
+      "src": "career-detail.pug",
+      "enabled": true
+    },
+    {
+      "src": "news-detail.pug",
+      "enabled": true
+    },
+    {
+      "src": "contact.pug",
+      "enabled": true
+    }
+  ]
+}

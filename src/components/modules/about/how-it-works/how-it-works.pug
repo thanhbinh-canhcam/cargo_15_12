@@ -1,0 +1,37 @@
+//- Quy trình làm việc: 3 bước hiển thị chung trong 1 khung, bấm chuyển bước ngay tại chỗ (1 ảnh đại diện crossfade).
+//- JS: src/js/services-scroll.js (servicesScrollSteps).
+-
+	var hiwImg = './img/about/how-it-works/'
+	var hiwSteps = [
+		{ num: '01', title: 'Discovery & Quote', desc: 'Share SKUs, order volumes, and destinations. We tailor a fulfillment plan with transparent pricing and SLAs.', img: 'img5-about.webp', alt: 'Discovery & Quote' },
+		{ num: '02', title: 'Send Inventory In', desc: 'Ship stock to the nearest warehouse. We receive, QA, barcode, and slot everything for fast pick/pack.', img: 'img4-about.webp', alt: 'Send Inventory In' },
+		{ num: '03', title: 'Pick, Pack, Ship', desc: 'Same-day fulfillment with carrier-optimized rates and optional branded packaging—B2C and B2B ready.', img: 'img3-about.webp', alt: 'Pick, Pack, Ship' }
+	]
+section.section-about-how-it-works(class="bg-pattern-flight relative overflow-x-clip" data-spec="how-it-works-e0")
+	.how-it-works-inner(class="container" data-spec="how-it-works-e1")
+		.how-it-works-head(class="flex flex-col items-center text-center")
+			.how-it-works-subtitle.section-subtitle(data-spec="how-it-works-e2") How It Work
+			h2.how-it-works-title.section-title-ink(class="body-36 relative" data-fill-line data-spec="how-it-works-e3") From Setup To Shipping
+			.how-it-works-desc(class="md:rem:max-w-[580px]" data-spec="how-it-works-e4")
+				p(class="body-1 text-brand-ink-muted" data-spec="how-it-works-e5") A dedicated success manager and clear milestones keep every step simple, transparent, and on schedule.
+			.how-it-works-action
+				a.how-it-works-btn.btn-swap(href="career-list.html" class="text-base font-medium leading-[1.5] text-primary-1 bg-primary-4 relative rounded-2 px-6 py-3" data-spec="how-it-works-e6")
+					span.how-it-works-btn-text.btn-swap-text(class="relative" data-spec="how-it-works-e7") Get Started
+		.how-it-works-stage(data-spec="how-it-works-e36")
+			.how-it-works-steps-col
+				.how-it-works-list
+					each step, i in hiwSteps
+						.how-it-works-item(class=(i === 0 ? 'active' : '') data-step=i role="button" tabindex="0" aria-pressed=(i === 0 ? 'true' : 'false') data-spec=(i === 0 ? 'how-it-works-e9' : null))
+							span.how-it-works-num(data-spec=(i === 0 ? 'how-it-works-e11' : null))= step.num
+							.how-it-works-content
+								h3.how-it-works-step-title(data-spec=(i === 0 ? 'how-it-works-e14' : null))= step.title
+								p.how-it-works-line(data-spec=(i === 0 ? 'how-it-works-e15' : null))= step.desc
+			.how-it-works-media-col
+				.how-it-works-media
+					.how-it-works-frame(class="img-ratio ratio:pt-[380_640] rounded-4")
+						each step, i in hiwSteps
+							.how-it-works-slide(class=(i === 0 ? 'active' : '') data-step=i)
+								if i === 0
+									+PugImg(hiwImg + step.img, step.alt)(data-spec="how-it-works-e35")
+								else
+									+PugImg(hiwImg + step.img, step.alt)

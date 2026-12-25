@@ -1,0 +1,14 @@
+extends ./_layout/_default.pug
+
+block var
+	- var title = "Giới thiệu"
+	- var bodyClass = 'about-page'
+block main
+	include ../components/modules/about/banner/banner
+	include ../components/modules/about/brand-logos/brand-logos
+	include ../components/modules/about/mission-quote/mission-quote
+	include ../components/modules/about/about-intro/about-intro
+	include ../components/modules/about/awards/awards
+	include ../components/modules/about/how-it-works/how-it-works
+	include ../components/modules/about/team/team
+	include ../components/modules/about/testimonials/testimonials

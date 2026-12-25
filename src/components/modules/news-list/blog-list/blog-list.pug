@@ -1,0 +1,52 @@
+//- Danh sách tin + sidebar. Bài lấy từ blogPosts (data/posts.pug) qua
+//- +NewsCard(variant 'list'). Cột bài đứng trước trong DOM; từ lg sidebar
+//- lên trái (lg:order-first), dưới lg sidebar xuống dưới danh sách.
+//- Khung 1326px ở xl là khung ít chỗ dùng nên giữ utility, không thành class.
+-
+	var newsListCategories = [
+		{ title: '12 mins read', count: 3, spec: ['blog-list-e39', 'blog-list-e40', 'blog-list-e41'] },
+		{ title: '15 mins read', count: 1, spec: ['blog-list-e42', 'blog-list-e43', 'blog-list-e44'] },
+		{ title: '5 mins read', count: 11, spec: ['blog-list-e45', 'blog-list-e46', 'blog-list-e47'] },
+		{ title: '8 mins read', count: 2, spec: ['blog-list-e48', 'blog-list-e49', 'blog-list-e50'] },
+		{ title: 'Cross-Border', count: 2, spec: ['blog-list-e51', 'blog-list-e52', 'blog-list-e53'] },
+		{ title: 'Fulfillment Strategy', count: 11, spec: ['blog-list-e54', 'blog-list-e55', 'blog-list-e56'] },
+		{ title: 'Integrations', count: 1, spec: ['blog-list-e57', 'blog-list-e58', 'blog-list-e59'] },
+		{ title: 'Inventory', count: 1, spec: ['blog-list-e60', 'blog-list-e61', 'blog-list-e62'] },
+		{ title: 'Reverse Logistics', count: 1, spec: ['blog-list-e63', 'blog-list-e64', 'blog-list-e65'] }
+	]
+	var newsListCardSpec = { link: 'blog-list-e2', img: 'blog-list-e3', tags: 'blog-list-e4', tag: 'blog-list-e5', title: 'blog-list-e7' }
+	var newsListPageClass = 'body-1 font-medium leading-[2.8] md:leading-[3] rounded-1 m-1 w-[2.8em] md:w-[3em] flex justify-center'
+	var newsListPageLinkClass = newsListPageClass + ' text-brand-navy bg-white border border-brand-silver-200 hocus:text-white hocus:bg-primary-4 hocus:border-primary-4 transition-colors duration-200'
+section.section-news-list-blog-list(class="bg-pattern-light rem:py-[70px] md:rem:py-[110px] xl:py-30" data-spec="blog-list-e0")
+	.news-list-blog-frame(class="mx-auto px-3.75 xl:rem:max-w-[1326px]")
+		.news-list-blog-row(class="-mx-3.75 flex flex-wrap" data-spec="blog-list-e1")
+			.news-list-blog-main(class="w-full px-3.75 lg:w-[70%] lg:rem:pl-[57px]")
+				.news-list-blog-posts
+					each post, i in blogPosts
+						+NewsCard(post, { variant: 'list', spec: i === 0 ? newsListCardSpec : {} })
+				nav.news-list-blog-pagination(aria-label="Pagination")
+					.news-list-blog-pages(class="-m-1.25 flex flex-wrap items-center" data-spec="blog-list-e26")
+						span(class=newsListPageClass + ' text-white bg-primary-4' aria-current="page" data-spec="blog-list-e27") 1
+						a(href="#" class=newsListPageLinkClass data-spec="blog-list-e28") 2
+						span(class=newsListPageClass + ' text-brand-ink-muted bg-white border border-brand-silver-200' data-spec="blog-list-e29") …
+						a(href="#" class=newsListPageLinkClass) 5
+						a.news-list-blog-next(href="#" aria-label="Next page" class="body-1 font-medium leading-[2.8] md:leading-[3] w-[2.8em] md:w-[3em] flex items-center justify-center text-brand-navy bg-white border border-brand-silver-200 hocus:bg-primary-4 hocus:text-white mr-1 ml-6 md:ml-6.5 xl:ml-6 rounded-1 my-1" data-spec="blog-list-e31")
+							i(class="fa-light fa-angle-right flex items-center justify-center w-4 h-4 rem:text-[16px]" aria-hidden="true" data-spec="blog-list-e32")
+			aside.news-list-blog-side(class="w-full px-3.75 lg:w-[30%] lg:order-first rem:mt-[70px] md:rem:mt-[80px] lg:mt-0")
+				.news-list-blog-sticky(class="sticky pr-0 xl:rem:pr-[61px] top-7.5 md:top-8 xl:top-7.5" data-spec="blog-list-e33")
+					form.news-list-search(action="#" role="search")
+						input.news-list-search-input(type="search" name="s" placeholder="Search..." aria-label="Search" data-spec="blog-list-e34")
+						button.news-list-search-submit(type="submit" aria-label="Search" data-spec="blog-list-e35")
+							i(class="fa-light fa-magnifying-glass -scale-x-100 fill-current border-current flex items-center justify-center w-5 h-5 md:w-6.5 md:h-6.5 xl:w-6 xl:h-6 rem:text-[18px] md:rem:text-[22px] xl:rem:text-[20px]" aria-hidden="true" data-spec="blog-list-e36")
+					.news-list-categories(class="rem:mt-[50px] md:rem:mt-[80px]")
+						h5.news-list-categories-title(class="rem:text-[26px] md:rem:text-[32px] font-medium tracking-[-0.01em] leading-[1.125] text-brand-navy relative pb-8 md:pb-8.5 xl:pb-8 mb-8 md:mb-8.5 xl:mb-8" data-spec="blog-list-e37")
+							span(class="rem:text-[26px] md:rem:text-[32px] font-medium tracking-[-0.01em] leading-[1.125] text-brand-navy relative" data-spec="blog-list-e38") Categories
+						ul.news-list-categories-list
+							each cat, i in newsListCategories
+								- var catPad = i === 0 ? 'pb-2.5' : (i === newsListCategories.length - 1 ? 'pt-2.5' : 'py-2.5')
+								li
+									a.news-list-cat-link(href="#" class="body-5 text-brand-ink-muted hover:text-primary-4 relative flex flex-wrap justify-between items-center " + catPad data-spec=cat.spec[0])
+										span.news-list-cat-title(class="body-5 text-brand-ink-muted relative rem:pl-[31px]" data-spec=cat.spec[1])
+											i(class="fa-solid fa-play absolute left-0 top-1/2 -translate-y-1/2 rem:text-[14px]" aria-hidden="true")
+											| #{cat.title}
+										span.news-list-cat-count(class="body-5 text-brand-ink-muted" data-spec=cat.spec[2])= '(' + cat.count + ')'

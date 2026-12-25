@@ -1,0 +1,20 @@
+//- Banner tiêu đề vị trí tuyển dụng: khung bo góc đáy cách mép, ảnh nền hai
+//- nhân viên kho, lớp phủ tối, H1 hiện bằng fadeInUp lúc tải, breadcrumb căn
+//- giữa, dải mờ ở đáy. Ảnh nền là LCP nên nạp ngay (src + data-loaded).
+- var careerDetailBannerBg = './img/career-detail/banner/bg-career.webp'
+section.section-career-detail-banner(class="relative pt-3.75 px-3.75" data-spec="banner-e0")
+	.career-detail-banner-inner(class="relative px-3.75 flex flex-col justify-center" data-spec="banner-e1")
+		+PugImg(careerDetailBannerBg, '')(class="career-detail-banner-img" src=careerDetailBannerBg data-loaded="true")
+		.career-detail-banner-overlay(data-spec="banner-e2")
+		.subpage-banner-glass
+			h1.career-detail-banner-title(class="heading-2 text-primary-1 lg:rem:max-w-[937px] relative pb-1.5" data-spec="banner-e3") Logistics Analyst
+			nav.career-detail-banner-breadcrumb(class="flex flex-wrap justify-center" aria-label="Breadcrumb" data-spec="banner-e4")
+				.career-detail-banner-crumb(class="flex items-center" data-spec="banner-e5")
+					a.career-detail-banner-link(href="index.html" class="body-3 text-primary-1/70 relative transition-all duration-200" data-spec="banner-e6") Home
+					span(class="text-xs md:text-sm font-medium leading-[1.429] text-primary-1/70 mx-2" data-spec="banner-e7") /
+				.career-detail-banner-crumb(class="flex items-center")
+					a.career-detail-banner-link(href="career-list.html" class="body-3 text-primary-1/70 relative transition-all duration-200") Career
+					span(class="text-xs md:text-sm font-medium leading-[1.429] text-primary-1/70 mx-2") /
+				.career-detail-banner-crumb(class="flex items-center")
+					span.career-detail-banner-current(class="body-3 font-medium text-primary-1" aria-current="page") Logistics Analyst
+		.career-detail-banner-mask(data-spec="banner-e12")

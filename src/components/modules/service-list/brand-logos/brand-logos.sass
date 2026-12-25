@@ -1,0 +1,18 @@
+.section-service-list-brand-logos
+	.brand-logos-marquee
+		@apply w-full min-w-0 overflow-hidden py-2 gap-x-5 md:gap-x-7 #{!important}
+		&::before
+			content: ""
+			background-image: linear-gradient(90deg, #F1F3F6 0%, rgba(241, 243, 246, 0) 10%, rgba(241, 243, 246, 0) 90%, #F1F3F6 100%)
+			pointer-events: none
+			@apply absolute inset-0 z-1
+	.brand-logos-item
+		box-shadow: 0 8px 24px -8px rgba(11, 31, 58, 0.08)
+		@apply flex shrink-0 justify-center items-center bg-white border border-brand-silver-200 rounded-3 rem:min-w-[160px] md:rem:min-w-[210px] rem:h-[72px] md:rem:h-[88px] px-6 md:px-9 transition-[border-color,box-shadow] duration-300 hover:border-primary-4/40
+	.brand-logos-img
+		filter: none
+		opacity: 0.92
+		transition: transform 0.3s ease, opacity 0.3s ease
+		@apply block w-auto max-w-[calc(150/1920*100rem)] rem:h-[34px] md:rem:h-[42px] object-contain
+		&:hover
+			opacity: 1

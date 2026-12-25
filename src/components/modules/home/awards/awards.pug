@@ -1,0 +1,22 @@
+-
+	var awardItems = [
+		{ icon: 'award-icon-1.svg', year: '2025', title: 'Best 3PL Provider', desc: 'For outstanding service, innovation, and customer satisfaction', by: 'Logistics Excellence Awards' },
+		{ icon: 'award-icon-2.svg', year: '2024', title: 'Top Supply Chain Innovator', desc: 'For implementing cutting-edge technology that streamlines fulfillment operations.', by: 'Global Logistics Magazine' },
+		{ icon: 'award-icon-3.svg', year: '2025', title: 'Sustainability in Logistics Award', desc: 'Reducing our carbon footprint through eco-friendly shipping practices.', by: 'Green Transport Network' },
+		{ icon: 'award-icon-4.svg', year: '2024', title: 'Customer Choice Award', desc: 'For exceptional reliability, communication, and on-time delivery performance.', by: 'Apexus’s Clients' }
+	]
+section.section-home-awards(class="relative" data-spec="awards-e0")
+	.awards-inner(class="relative px-3.75 flex flex-col" data-spec="awards-e1")
+		.awards-label.section-subtitle(data-spec="awards-e2") Awards & Recognition
+		h2.awards-title.section-title-ink.is-dark(class="body-36 relative" data-fill-lines data-line-spec="awards-e3") Solutions to Keep Your Business Moving
+		.awards-grid(data-spec="awards-e6")
+			each item in awardItems
+				article.awards-card
+					.awards-card-top
+						.awards-card-head
+							span.awards-card-icon
+								+PugImg('./img/home/awards/' + item.icon, '')(class="awards-card-icon-img")
+							span.awards-card-year= item.year
+						h3.awards-card-title= item.title
+						.awards-card-desc= item.desc
+					.awards-card-by= item.by

@@ -1,0 +1,85 @@
+//- Mô tả công việc + form ứng tuyển: cột trái (tiêu đề, mô tả, lưới thông tin
+//- có icon tam giác, What You'll Do, What You'll Bring dạng chấm) và cột phải
+//- là thẻ form "Apply for a vacancy" dính khi cuộn từ lg. Dưới lg form xuống
+//- dưới nội dung. Mỗi mục thông tin có id gốc k, các phần con k+1..k+5.
+-
+	var cdjId = function (n) { return 'job-content-e' + n }
+	var cdjInfo = [
+		[
+			{ id: 7, title: 'Location:', text: 'Dallas, TX (On-site)' },
+			{ id: 13, title: 'Team:', text: 'Operations' },
+			{ id: 19, title: 'Type:', text: 'Full-time' }
+		],
+		[
+			{ id: 26, title: 'Reports to:', text: 'Director of Fulfillment' },
+			{ id: 32, title: 'Direct reports:', text: '4–6 Ops Leads (day & night), 60–120 hourly associates (seasonal flex)' }
+		]
+	]
+	var cdjInfoLists = [6, 25]
+	var cdjDo = [
+		'Run daily operations across receiving, putaway, pick/pack, VAS/kitting, shipping, and returns.',
+		'Lead shift plans, labor modeling, and cross-training to hit service cutoffs (same-day, 2-day).',
+		'Hold daily Gemba/stand-ups; remove blockers and escalate risks before they hit SLAs.'
+	]
+	var cdjBring = [
+		{ id: 42, text: '6–10+ years in high-volume fulfillment/3PL/eCommerce ops; 3+ years managing managers.' },
+		{ id: 44, text: 'Proven peak management (2–10× spikes) and labor planning experience.' },
+		{ id: 46, text: 'Proven peak management (2–10× spikes) and labor planning experience.' },
+		{ id: 48, text: 'Hands-on CI toolkit: Lean, 5S, Kaizen, value-stream mapping (Green Belt nice to have).' },
+		{ id: 50, text: 'Carrier/transport basics (DIM, zones, surcharges) and packaging optimization.' },
+		{ id: 52, text: 'Excellent people leadership: coaching, performance management, and conflict resolution.' },
+		{ id: 54, text: 'Ability to lift 25–30 lbs occasionally; comfortable on a warehouse floor (PPE required).' }
+	]
+	var cdjFields = [
+		{ id: 'cdj-name', name: 'your-name', type: 'text', label: 'Name', placeholder: 'Enter your name', autocomplete: 'name' },
+		{ id: 'cdj-email', name: 'your-email', type: 'email', label: 'E-mail', placeholder: 'Enter your email', autocomplete: 'email' },
+		{ id: 'cdj-phone', name: 'your-phone', type: 'tel', label: 'Phone', placeholder: 'Enter your phone', autocomplete: 'tel' }
+	]
+
+section.section-career-detail-job-content(class="bg-pattern-light relative rem:py-[70px] md:rem:py-[110px] lg:py-32 xl:py-30" data-spec=cdjId(0))
+	.cdj-inner(class="mx-auto xl:rem:max-w-[1326px] flex flex-col lg:flex-row" data-spec=cdjId(1))
+		.cdj-main(class="relative pr-3.75 lg:rem:pr-[50px] xl:rem:pr-[101px] pl-3.75 flex flex-col" data-spec=cdjId(2))
+			h2.cdj-heading(class="text-40 md:text-64 lg:rem:text-[64px] font-medium md:tracking-[-0.032em] lg:tracking-[-0.03em] leading-[1] text-brand-navy" data-spec=cdjId(3)) Job Description
+			.cdj-lead(class="body-1 text-brand-ink rem:mt-[22px] md:mt-8" data-spec=cdjId(4)) You’ll own the day-to-day performance of a multi-node fulfillment operation—driving speed, accuracy, safety, and cost efficiency. You’ll turn data into decisions, coach leaders on the floor, and partner with Analytics, CX, and Engineering to keep OTIF high and exceptions low—especially during peaks.
+			.cdj-info(class="relative mt-6.5 md:mt-8.5 xl:mt-8 gap-y-4 lg:rem:gap-y-[20px] xl:gap-y-4 rem:gap-x-[100px] lg:rem:gap-x-[50px] xl:rem:gap-x-[140px] flex flex-wrap justify-between md:flex-nowrap" data-spec=cdjId(5))
+				each list, li in cdjInfo
+					.cdj-info-list(class="flex flex-col" data-spec=cdjId(cdjInfoLists[li]))
+						each item, i in list
+							.cdj-info-item(class="relative gap-x-4 flex items-center" + (i < list.length - 1 ? ' pb-2' : '') + (i > 0 ? ' mt-2' : '') data-spec=cdjId(item.id))
+								span.cdj-info-icon(class="relative w-3 h-3" data-spec=cdjId(item.id + 1))
+									span.cdj-info-icon-inner(class="w-full h-3" data-spec=cdjId(item.id + 2))
+										i.cdj-info-glyph.fa-solid.fa-play(class="relative" data-spec=cdjId(item.id + 3) aria-hidden="true")
+								.cdj-info-text
+									span(class="body-1 font-medium text-brand-navy" data-spec=cdjId(item.id + 4))= item.title
+									| #{" "}
+									span(class="body-1 text-brand-ink-muted" data-spec=cdjId(item.id + 5))= item.text
+			h2.cdj-title(class="rem:text-[25px] md:text-38 xl:text-4xl font-medium tracking-[-0.014em] md:tracking-[-0.01em] leading-[1.333] md:leading-[1.333] xl:leading-[1.333] text-brand-navy" data-spec=cdjId(38)) What You’ll Do
+			.cdj-text(class="body-1 text-brand-ink" data-spec=cdjId(39))
+				each line, i in cdjDo
+					if i > 0
+						br
+					| #{line}
+			h2.cdj-title(class="rem:text-[25px] md:text-38 xl:text-4xl font-medium tracking-[-0.014em] md:tracking-[-0.01em] leading-[1.333] md:leading-[1.333] xl:leading-[1.333] text-brand-navy" data-spec=cdjId(40)) What You’ll Bring
+			.cdj-bring(class="flex flex-col" data-spec=cdjId(41))
+				each item in cdjBring
+					.cdj-bring-item(class="relative gap-x-2.5 flex" data-spec=cdjId(item.id))
+						span(class="body-1 text-brand-ink" data-spec=cdjId(item.id + 1))= item.text
+		.cdj-aside(class="sticky pr-3.75 pl-3.75 lg:pl-0 xl:rem:pl-[33px] rem:mt-[70px] lg:mt-0 gap-y-5 md:rem:gap-y-[20px] gap-x-5 md:rem:gap-x-[20px] top-7.5 md:top-8 xl:top-7.5 flex flex-col" data-spec=cdjId(56))
+			.cdj-card(class="relative rounded-4 p-3 border border-brand-silver-200 flex flex-col" data-spec=cdjId(57))
+				.cdj-card-bg(data-spec=cdjId(58))
+				.cdj-card-box(class="bg-white relative rounded-3 px-3.75 md:px-6.5 xl:px-6 rem:py-[25px] md:py-8.5 xl:py-8 flex flex-col" data-spec=cdjId(59))
+					.cdj-card-label(class="body-1 font-medium text-brand-navy" data-spec=cdjId(60)) Apply for a vacancy
+					.cdj-divider(data-spec=cdjId(61))
+					form.cdj-form(action="javascript:;" enctype="multipart/form-data")
+						.cdj-fields(class="flex flex-col gap-y-4")
+							each field, i in cdjFields
+								p.cdj-field(class="bg-brand-silver-50 border border-brand-silver-200 rounded-2 flex items-center" data-spec=(i === 0 ? cdjId(62) : null))
+									label.cdj-field-label(for=field.id data-spec=(i === 0 ? cdjId(63) : null))= field.label
+									input.cdj-field-input(id=field.id type=field.type name=field.name placeholder=field.placeholder autocomplete=field.autocomplete data-spec=(i === 0 ? cdjId(64) : null))
+						label.cdj-file(data-spec=cdjId(71))
+							input.cdj-file-input(type="file" name="your-cv" accept=".pdf,.doc,.docx")
+							span.cdj-file-icon(class="w-6 md:w-6.5 xl:w-6 h-6 md:h-6.5 xl:h-6" data-spec=cdjId(72))
+								i.fa-light.fa-paperclip(aria-hidden="true")
+							span.cdj-file-text(class="text-base font-medium leading-[1.5] text-brand-navy ml-3" data-spec=cdjId(73)) Upload your CV
+						button.cdj-submit.btn-swap(type="submit" data-spec=cdjId(74))
+							span.cdj-submit-text.btn-swap-text(class="text-base font-medium leading-[1.5] text-primary-1" data-spec=cdjId(75)) Submit

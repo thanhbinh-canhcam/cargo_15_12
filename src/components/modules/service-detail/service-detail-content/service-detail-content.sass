@@ -1,0 +1,103 @@
+
+.section-service-detail-service-detail-content
+	@apply bg-pattern-light rem:py-[70px] md:rem:py-[110px] lg:py-32 xl:py-30
+	.sdc-sidebar
+		@screen lg
+			@apply w-[30%] flex-shrink-0
+	.sdc-main
+		@screen lg
+			@apply w-[70%] min-w-0
+	.sdc-contact-text
+		a
+			@apply text-brand-navy hocus:text-primary-4 transition-colors duration-300
+	.sdc-divider
+		@apply rem:my-[25px] md:my-8
+		&::before
+			content: ""
+			display: block
+			position: relative
+			height: 1px
+			background-image: linear-gradient(270deg, rgba(195, 202, 211, 0) 3.98%, rgba(195, 202, 211, 0.85) 49.67%, rgba(195, 202, 211, 0) 95.35%)
+			pointer-events: none
+	.sdc-solution-icon-inner
+		@apply block
+	.sdc-solution-glyph
+		@apply flex-center w-full h-full rem:text-[16px] md:rem:text-[18px] leading-none text-brand-ink-muted border-current transition-colors duration-300
+	.sdc-solution-link
+		@apply border-current
+	.sdc-solution
+		&:hover, &.is-active
+			.sdc-solution-glyph
+				@apply text-primary-4
+			.sdc-solution-link
+				@apply text-primary-4
+	.sdc-brochure
+		box-shadow: 0 20px 44px -16px rgba(11, 31, 58, 0.12)
+	.sdc-brochure-bg
+		background-image: linear-gradient(180deg, #FFFFFF 0%, #F1F3F6 100%)
+		border-radius: inherit
+		@apply absolute inset-0 pointer-events-none
+	.sdc-brochure-box
+		background-image: none
+		box-shadow: none
+	.sdc-brochure-title
+		@apply mt-3
+	.sdc-brochure-label
+		@apply flex items-center gap-2
+		&::before
+			content: ""
+			position: relative
+			width: calc(10/1920*100rem)
+			height: calc(10/1920*100rem)
+			border-radius: calc(2/1920*100rem)
+			pointer-events: none
+			animation: flickerAnimation 1s linear infinite
+			@apply flex-shrink-0 bg-primary-4
+	.sdc-brochure-download
+		box-shadow: rgba(255, 255, 255, 0.25) 0px calc(4/1920*100rem) calc(4/1920*100rem) 0px inset
+		@apply relative overflow-hidden bg-grad-blue-brand hocus:bg-grad-blue-brand-hover #{!important}
+	.sdc-brochure-download-icon
+		-webkit-text-fill-color: theme('colors.primary.1')
+		@apply flex-center flex-shrink-0 rem:text-[18px] md:rem:text-[20px] leading-none
+	.sdc-contact-icon
+		@apply block flex-shrink-0
+	.sdc-contact-icon-inner
+		backdrop-filter: blur(calc(6/1920*100rem))
+		@apply flex-center w-10 h-10 md:w-12 md:h-12 text-white transition-all duration-300
+	.sdc-contact-glyph
+		@apply flex-center
+		i
+			@apply flex-center rem:text-[16px] md:rem:text-[20px] leading-none text-primary-4
+	.sdc-media-img
+		@apply block w-full rem:h-[400px] object-cover md:h-auto
+	.sdc-heading,.sdc-feature-title
+		background-image: linear-gradient(180deg, #0B1F3A 0%, #1D55A0 100%)
+		-webkit-text-fill-color: transparent
+		@apply bg-clip-text
+	.sdc-feature-icon-inner
+		@apply block
+	.sdc-feature-glyph
+		@apply flex-center w-full h-full rem:text-[12px] leading-none text-primary-4
+	.sdc-feature-text
+		@apply body-1 flex-1 min-w-0
+	.sdc-faq-item
+		@apply border-t border-brand-silver-200 rem:py-[30px] px-3.75 md:px-0 md:py-8
+		&:first-child
+			@apply border-t-0 pt-0
+		&:last-child
+			@apply pb-0
+	.sdc-faq-title
+		@apply text-brand-navy transition-colors duration-300
+	.sdc-faq-icon
+		@apply flex-center flex-shrink-0
+		i
+			transition: all .35s ease
+			@apply rem:text-[20px] md:rem:text-[22px] leading-none
+	.sdc-faq-item.active
+		.sdc-faq-title
+			@apply text-primary-4
+		.sdc-faq-icon i
+			@apply rotate-180
+	@media (prefers-reduced-motion: reduce)
+		.sdc-brochure-label::before
+			animation: none !important

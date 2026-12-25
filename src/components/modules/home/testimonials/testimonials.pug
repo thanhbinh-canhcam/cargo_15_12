@@ -1,0 +1,48 @@
+-
+	var testimonialItems = [
+		{ name: 'Evelyn Ross', position: 'COO, NovaWear', logo: './img/home/testimonials/img10-about-1.webp', avatar: './img/home/testimonials/img12-about-65x65.webp', avatarAlt: 'img12-about', quote: '“Apexus didn’t just ship orders—they rebuilt our playbook. Within weeks, our pick/pack errors vanished and two-day delivery became the norm, even during drops. Their team flagged bottlenecks we didn’t see and automated the fixes. It feels like we hired an entire ops department overnight.”' },
+		{ name: 'Luis Ortega', position: 'VP Operations, HomeGlow', logo: './img/home/testimonials/img11-about.webp', avatar: './img/home/testimonials/img8-about-65x65.webp', avatarAlt: 'img8-about', quote: '“We were juggling EDI compliance, store-ready cartons, and D2C orders across separate systems. Apexus unified everything under one SLA. Our chargebacks plummeted, store deliveries hit the window, and customer orders still left same-day. It’s calm, predictable logistics—finally.”' },
+		{ name: 'Hana Park', position: 'Supply Chain Lead, FreshCrate', logo: './img/home/testimonials/img13-about.webp', avatar: './img/home/testimonials/img9-about-65x65.webp', avatarAlt: 'img9-about', quote: '“Cold chain is unforgiving. Apexus treated our SKUs with lab-level discipline—FEFO, lane monitoring, and airtight traceability. Waste dropped, excursions disappeared, and we expanded into two new regions with zero quality scares. They made ‘high stakes’ feel routine.”' }
+	]
+	var testimonialStarIndex = 0
+section.section-home-testimonials(data-spec="testimonials-e0" class="relative -mt-4")
+	.testimonials-inner(data-spec="testimonials-e1" class="relative px-3.75 flex flex-col")
+		.testimonials-head(data-spec="testimonials-e2" class="relative flex flex-col justify-between lg:flex-row")
+			.testimonials-subtitle-col
+				.testimonials-subtitle.section-subtitle(data-spec="testimonials-e3") Testimonials
+			.testimonials-title-col
+				h2.testimonials-title.section-title-ink(data-spec="testimonials-e4" class="body-4 relative") Don’t Just Take Our Word For It
+		.testimonials-box(data-spec="testimonials-e6" class="bg-brand-silver-100 border border-brand-silver-200 rounded-4 px-3.75 md:rem:px-[40px] py-5 md:rem:py-[40px]")
+			.testimonials-row(data-spec="testimonials-e7" class="-mx-3.75 flex flex-wrap")
+				.testimonials-thumbs-col
+					.swiper.testimonials-thumbs
+						.swiper-wrapper(data-spec="testimonials-e8" class="relative flex")
+							each item, i in testimonialItems
+								- var own = i === testimonialItems.length - 1
+								.swiper-slide.testimonials-thumb
+									.testimonials-thumb-logo
+										+PugImg(item.logo, '')(data-spec=own ? 'testimonials-e20' : null)
+									.testimonials-thumb-person(data-spec=own ? 'testimonials-e21' : null class="gap-y-4 gap-x-4 flex items-center")
+										.testimonials-thumb-avatar
+											+PugImg(item.avatar, item.avatarAlt)(data-spec=own ? 'testimonials-e22' : null)
+										.testimonials-thumb-meta
+											h3(data-spec=own ? 'testimonials-e23' : null class="heading-5 text-brand-navy mb-0.5")= item.name
+											span(data-spec=own ? 'testimonials-e24' : null class="text-base leading-[1.5] text-brand-ink-muted")= item.position
+				.testimonials-main-col
+					.swiper.testimonials-main(data-spec="testimonials-e25" class="bg-white border border-brand-silver-200 shadow-sm relative rounded-3 px-3.75 md:px-15 xl:px-14 rem:py-[25px] md:py-15 xl:py-14 z-0")
+						.swiper-wrapper(data-spec="testimonials-e26" class="relative flex")
+							each item, i in testimonialItems
+								.swiper-slide.testimonials-slide
+									.testimonials-rating(data-spec=i === 0 ? 'testimonials-e27' : null class="gap-y-1.5 gap-x-1.5 inline-flex" aria-label="5 stars")
+										- for (var s = 0; s < 5; s++)
+											i(data-spec=testimonialStarIndex++ === 0 ? 'testimonials-e28' : null class="fa-solid fa-star")
+									.testimonials-quote(data-spec=i === 0 ? 'testimonials-e33' : null class="body-6 text-brand-navy rem:mt-[50px] md:mt-24 xl:mt-22.5 rem:mb-[50px] md:mb-17.5 xl:rem:mb-[66px]")= item.quote
+									a.testimonials-btn.btn-swap(href="career-detail.html" data-spec=i === 0 ? 'testimonials-e34' : null class="text-base font-medium leading-[1.5] text-primary-1 bg-primary-4 relative rounded-2 px-6 md:px-6.5 xl:px-6 py-3")
+										span.btn-swap-text(data-spec=i === 0 ? 'testimonials-e35' : null class="text-base font-medium leading-[1.5] text-primary-1 relative") Read Case Study
+			.testimonials-nav(data-spec="testimonials-e54" class="rem:bottom-[88px] absolute ml-0 md:rem:ml-[-35px] xl:rem:ml-[-63px] gap-y-3 md:gap-y-4.25 gap-x-3 md:gap-x-4.25 rem:w-[60px] md:w-17 xl:w-16 h-6 md:h-6.5 xl:h-6 rem:left-[285px] md:rem:left-[674px] lg:rem:left-[398px] xl:rem:left-[518px] flex")
+				button.testimonials-prev(type="button" aria-label="Previous testimonial")
+					span(data-spec="testimonials-e55" class="w-3.75 md:w-4.5 h-3.75 md:h-4.5 flex-center")
+						i(data-spec="testimonials-e56" class="fa-regular fa-chevron-left h-3.75 md:h-4.5")
+				button.testimonials-next(type="button" aria-label="Next testimonial")
+					span(data-spec="testimonials-e57" class="w-3.75 md:w-4.5 h-3.75 md:h-4.5 flex-center")
+						i(data-spec="testimonials-e58" class="fa-regular fa-chevron-right h-3.75 md:h-4.5")

@@ -1,0 +1,12 @@
+//- Dải logo đối tác chạy ngang liên tục: mỗi logo tự dịch sang trái, ra khỏi mép
+//- trái thì vòng về cuối dải (src/js/about-brand-logos.js gọi helper marquee).
+//- Logo nằm ngoài khung lúc tải nên nạp ngay (src + data-loaded) thay vì chờ lozad.
+- var aboutBrandLogos = ['img4-service', 'img5-service', 'img6-service', 'img7-service', 'img8-service', 'img9-service']
+section.section-about-brand-logos(class="bg-pattern-silver border-y border-brand-silver-200/80 relative rem:py-[50px] md:rem:py-[72px]" data-spec="brand-logos-e0")
+	.about-brand-logos-inner(class="relative px-3.75 flex flex-col" data-spec="brand-logos-e1")
+		.about-brand-logos-label.section-subtitle(class="self-center" data-spec="brand-logos-e2") Trusted By Top-tier Brands
+		.about-brand-logos-window(class="relative rem:gap-y-[70px] md:gap-y-32 xl:gap-y-30 rem:gap-x-[70px] md:gap-x-32 xl:gap-x-30 flex items-center" data-spec="brand-logos-e3" data-marquee)
+			each logo, i in aboutBrandLogos
+				- var logoSrc = './img/about/brand-logos/' + logo + '.webp'
+				.about-brand-logos-item(class="relative" data-spec=(i === 0 ? 'brand-logos-e4' : false))
+					+PugImg(logoSrc, '')(class="about-brand-logos-img" src=logoSrc data-loaded="true" data-spec=(i === 0 ? 'brand-logos-e5' : false))

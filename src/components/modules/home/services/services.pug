@@ -1,0 +1,26 @@
+-
+	var serviceRows = [
+		{ num: '01', img: './img/home/services/img1-service.webp', alt: 'img1-service', tag: 'Safe, Secure, and Scalable', title: 'Warehousing & Storage', desc: 'Store your inventory in climate-controlled, strategically located warehouses for faster delivery and maximum security.' },
+		{ num: '02', img: './img/home/services/img2-service.webp', alt: 'img2-service', tag: 'Pick, Pack & Ship - Simplified', title: 'Order Fulfillment', desc: 'From receiving to packaging and shipping, we handle every step of your order fulfillment process with speed and accuracy.' },
+		{ num: '03', img: './img/home/services/img3-service.webp', alt: 'img3-service', tag: 'Flexible Shipping Solutions', title: 'Freight & Transportation', desc: 'Enjoy optimized shipping options, discounted carrier rates, and reliable transportation for domestic and international deliveries.' }
+	]
+section.section-home-services(class="relative" data-spec="services-e0")
+	.services-inner(class="relative px-3.75 flex flex-col" data-spec="services-e1")
+		.services-head
+			.services-label.section-subtitle(data-spec="services-e2") Our Services
+			h2.services-title.section-title-ink(class="body-36 relative" data-fill-lines data-line-spec="services-e3") Solutions to Keep Your Business Moving
+		.services-list
+			each row, i in serviceRows
+				- var first = i === 0
+				.services-row(class="relative gap-y-5 md:gap-y-0 gap-x-5 md:gap-x-0 -mx-3.75 flex flex-col md:flex-wrap md:flex-row" + (i % 2 ? ' md:flex-row-reverse is-reverse' : '') data-spec=first ? 'services-e6' : null)
+					.services-media-col
+						.services-media(class="bg-pattern-silver border border-brand-silver-200 relative rounded-4" data-spec=first ? 'services-e7' : null)
+							.services-media-img
+								+PugImg(row.img, row.alt)(src=row.img data-loaded="true")
+							span.services-num(class="rem:text-[160px] md:rem:text-[300px] lg:rem:text-[400px] font-light tracking-[-0.06em] md:tracking-[-0.04em] lg:tracking-[-0.03em] leading-[0.662] text-primary-2 rem:bottom-[-15px] md:rem:bottom-[-25px] absolute -left-8.75 md:-left-16 lg:rem:left-[-85px]" data-spec=first ? 'services-e8' : null)= row.num
+					.services-card-col
+						.services-card(class="relative gap-y-7.5 md:gap-y-8 xl:gap-y-7.5 gap-x-7.5 md:gap-x-8 xl:gap-x-7.5 rounded-4 px-3.75 md:px-8 lg:px-15 xl:px-14 rem:py-[50px] md:py-15 xl:py-14 flex flex-col justify-between" data-spec=first ? 'services-e9' : null)
+							.services-tag(class="body-6 text-primary-4 bg-brand-ice border border-primary-4/15 font-medium rounded-2 px-3.75 md:px-6.5 xl:px-6 py-1.5 md:py-2.25" data-spec=first ? 'services-e10' : null)= row.tag
+							.services-body
+								h3(class="heading-3 text-brand-navy mb-4.5 md:mb-6.5 xl:mb-6" data-spec=first ? 'services-e11' : null)= row.title
+								.services-desc(class="body-1 text-brand-ink-muted md:rem:max-w-[526px]" data-spec=first ? 'services-e12' : null)= row.desc

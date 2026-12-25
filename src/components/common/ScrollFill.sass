@@ -1,0 +1,27 @@
+.section-title-ink
+	--ink-fill: theme('colors.brand.navy')
+	--ink-base: rgba(11, 31, 58, 0.45)
+	&.is-dark
+		--ink-fill: theme('colors.brand.navy')
+		--ink-base: rgba(11, 31, 58, 0.45)
+	&.is-light
+		--ink-fill: theme('colors.white')
+		--ink-base: rgba(255, 255, 255, 0.7)
+.section-title-ink,.section-title-ink-line
+	background-image: linear-gradient(to right, var(--ink-fill) 50%, var(--ink-base) 50%)
+	-webkit-background-clip: text
+	background-clip: text
+	-webkit-text-fill-color: transparent
+	@apply text-transparent bg-200-100 bg-pos-100-0
+.section-title-ink.is-split
+	background-image: none
+// .section-title-ink-line
+// 	&+.section-title-ink-line
+// 		@apply rem:mt-[-6px] sm:rem:mt-[-16px]
+.section-title-ink.is-lines-flush
+	.section-title-ink-line+.section-title-ink-line
+		@apply mt-0
+.section-title-ink.is-lines-flush-sm
+	.section-title-ink-line+.section-title-ink-line
+		@screen -sm
+			@apply mt-0

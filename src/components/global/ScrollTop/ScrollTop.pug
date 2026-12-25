@@ -1,0 +1,7 @@
+//- Nút về đầu trang: ẩn tới khi cuộn quá một màn, vòng tiến độ chạy theo % cuộn trang
+//- (src/js/footer.js); bấm về đầu trang do helper.js lo (.button-to-top).
+a.button-to-top(href="javascript:;", aria-label="Back to top")
+	svg.button-to-top-progress(viewBox="0 0 52 52", aria-hidden="true", focusable="false")
+		circle.button-to-top-track(cx="26", cy="26", r="25")
+		circle.button-to-top-bar(cx="26", cy="26", r="25")
+	i.fa-light.fa-angle-up.button-to-top-icon

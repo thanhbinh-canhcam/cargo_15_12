@@ -1,0 +1,20 @@
+.section-about-brand-logos
+	@apply bg-pattern-silver border-y border-brand-silver-200/80 rem:py-[50px] md:rem:py-[72px]
+	.about-brand-logos-inner
+		@apply w-full mx-auto xl:rem:max-w-[1326px]
+	.about-brand-logos-window
+		@apply w-full min-w-0 overflow-hidden rem:mt-[35px] md:mt-12 py-2 gap-x-5 md:gap-x-7 #{!important}
+		&::before
+			content: ""
+			background-image: linear-gradient(90deg, #F1F3F6 0%, rgba(241, 243, 246, 0) 10%, rgba(241, 243, 246, 0) 90%, #F1F3F6 100%)
+			@apply absolute inset-0 z-1 pointer-events-none
+	.about-brand-logos-item
+		box-shadow: 0 8px 24px -8px rgba(11, 31, 58, 0.08)
+		@apply flex flex-none items-center justify-center bg-white border border-brand-silver-200 rounded-3 rem:min-w-[160px] md:rem:min-w-[210px] rem:h-[72px] md:rem:h-[88px] px-6 md:px-9 transition-[border-color,box-shadow] duration-300 hover:border-primary-4/40
+	.about-brand-logos-img
+		filter: none
+		opacity: 0.92
+		transition: transform 0.3s ease, opacity 0.3s ease
+		@apply block w-auto max-w-[calc(150/1920*100rem)] rem:h-[34px] md:rem:h-[42px] object-contain
+		&:hover
+			opacity: 1

@@ -1,0 +1,17 @@
+@layer utilities
+	@import 'src/components/common/Title.sass'
+	.section-py
+		@apply py-10 lg:py-15 xl:py-20
+	.no-gutters
+		@apply mx-0
+		> *
+			@apply px-0
+	.lozad
+		opacity: 0
+		filter: blur(10px)
+		transition: .3s all ease-in-out
+		// Đã tải: filter none chứ không blur(0): blur(0) vẫn bắt Chrome dựng lớp filter cho ảnh, ảnh lớn trong khối
+		// ghim hay parallax phải vẽ lại mỗi khung hình khi cuộn, trang giựt. Chuyển blur(10px) → none vẫn mờ dần.
+		&[data-loaded="true"]
+			opacity: 1
+			filter: none

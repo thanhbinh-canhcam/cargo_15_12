@@ -1,0 +1,20 @@
+.section-service-list-integrations
+	@apply bg-pattern-light rem:py-[70px] md:rem:py-[110px]
+	.integrations-title-line
+		@apply block
+	.swiper
+		margin-left: calc(-6/1920*100rem)
+		margin-right: calc(-6/1920*100rem)
+	.swiper-slide
+		padding-left: calc(6/1920*100rem)
+		padding-right: calc(6/1920*100rem)
+		@apply h-auto
+	.integrations-logo
+		transition: all .35s ease
+		@apply flex-center w-full rem:h-[148px] rounded-2 border border-brand-silver-200 bg-white text-brand-navy
+		&:hover, &:focus-visible
+			box-shadow: 0 16px 32px -12px rgba(11, 31, 58, 0.12)
+			@apply text-primary-4 border-primary-4/40
+		img
+			border-color: currentColor
+			@apply block max-w-full

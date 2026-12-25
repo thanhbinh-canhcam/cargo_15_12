@@ -1,0 +1,27 @@
+.section-about-mission-quote
+	&::before
+		content: ""
+		background-image: linear-gradient(135deg, rgba(11, 31, 58, 0.88) 0%, rgba(22, 68, 132, 0.78) 100%)
+		@apply absolute inset-0 rounded-4 pointer-events-none
+	.about-mission-quote-media
+		@apply top-0 left-0 overflow-hidden
+		&::before
+			content: ""
+			background-image: linear-gradient(135deg, rgba(11, 31, 58, 0.88) 0%, rgba(22, 68, 132, 0.78) 100%)
+			@apply absolute inset-0 z-1 rounded-4 pointer-events-none
+	.about-mission-quote-video
+		@apply object-cover max-w-none
+	.about-mission-quote-inner
+		@apply relative z-1 items-center text-center
+	.about-mission-quote-text
+		@apply w-full rem:mt-[25px] md:mt-10
+	.about-mission-quote-line
+		@apply block
+	.about-mission-quote-divider
+		@apply rem:w-[195px] rem:mt-[35px] md:mt-10
+		&::before
+			content: ""
+			background-image: linear-gradient(270deg, rgba(195, 202, 211, 0) 3.98%, rgba(195, 202, 211, 0.55) 49.67%, rgba(195, 202, 211, 0) 95.35%)
+			@apply block w-full h-0.25
+	.about-mission-quote-name
+		@apply rem:mt-[18px] md:mt-6

@@ -1,0 +1,48 @@
+//- Khách hàng nói về chúng tôi: nhãn trái, H2 phải tô màu theo cuộn. Khung xám bo góc:
+//- cột trái slider thumbs (logo, avatar, tên, chức danh; fade, loop) với mũi tên trái/phải,
+//- cột phải slider trích dẫn (5 sao, lời khách, nút Read Case Study), hai slider đồng bộ.
+-
+	var tmImg = './img/about/testimonials/'
+	var testimonials = [
+		{ logo: 'img10-about-1.webp', avatar: 'img12-about-65x65.webp', avatarAlt: 'img12-about', name: 'Evelyn Ross', position: 'COO, NovaWear', quote: '“Apexus didn’t just ship orders—they rebuilt our playbook. Within weeks, our pick/pack errors vanished and two-day delivery became the norm, even during drops. Their team flagged bottlenecks we didn’t see and automated the fixes. It feels like we hired an entire ops department overnight.”' },
+		{ logo: 'img11-about.webp', avatar: 'img8-about-65x65.webp', avatarAlt: 'img8-about', name: 'Luis Ortega', position: 'VP Operations, HomeGlow', quote: '“We were juggling EDI compliance, store-ready cartons, and D2C orders across separate systems. Apexus unified everything under one SLA. Our chargebacks plummeted, store deliveries hit the window, and customer orders still left same-day. It’s calm, predictable logistics—finally.”' },
+		{ logo: 'img13-about.webp', avatar: 'img9-about-65x65.webp', avatarAlt: 'img9-about', name: 'Hana Park', position: 'Supply Chain Lead, FreshCrate', quote: '“Cold chain is unforgiving. Apexus treated our SKUs with lab-level discipline—FEFO, lane monitoring, and airtight traceability. Waste dropped, excursions disappeared, and we expanded into two new regions with zero quality scares. They made ‘high stakes’ feel routine.”' }
+	]
+section.section-about-testimonials(class="bg-pattern-flight relative rem:py-[70px] md:rem:py-[110px] lg:py-32 xl:py-30" data-spec="testimonials-e0")
+	.testimonials-inner(class="relative px-3.75 flex flex-col" data-spec="testimonials-e1")
+		.testimonials-head(class="relative flex flex-col justify-between lg:flex-row" data-spec="testimonials-e2")
+			.testimonials-subtitle.section-subtitle(class="self-start" data-spec="testimonials-e3") Testimonials
+			.testimonials-title-col
+				h2.testimonials-title.section-title-ink(class="body-4 relative" data-spec="testimonials-e4") Don’t Just Take Our Word For It
+		.testimonials-box(class="bg-brand-silver-100 border border-brand-silver-200 rounded-4 px-3.75 md:rem:px-[40px] py-5 md:rem:py-[40px]" data-spec="testimonials-e6")
+			.testimonials-row(class="-mx-3.75 flex flex-wrap" data-spec="testimonials-e7")
+				.testimonials-thumbs-col
+					.swiper.testimonials-thumbs
+						.swiper-wrapper(class="relative flex" data-spec="testimonials-e8")
+							each item in testimonials
+								.swiper-slide
+									.testimonials-thumb
+										+PugImg(tmImg + item.logo, '')(class="testimonials-logo")
+										.testimonials-person
+											+PugImg(tmImg + item.avatar, item.avatarAlt)(class="testimonials-avatar")
+											div
+												h3.testimonials-name(class="heading-5 text-brand-navy")= item.name
+												span.testimonials-position(class="text-brand-ink-muted")= item.position
+				.testimonials-main-col
+					.swiper.testimonials-main(class="bg-white border border-brand-silver-200 shadow-sm relative rounded-3 px-3.75 md:px-15 xl:px-14 rem:py-[25px] md:py-15 xl:py-14 z-0" data-spec="testimonials-e25")
+						.swiper-wrapper(class="relative flex" data-spec="testimonials-e26")
+							each item, i in testimonials
+								.swiper-slide
+									.testimonials-rating(class="gap-1.5" data-spec=(i === 0 ? 'testimonials-e27' : null))
+										- for (var s = 0; s < 5; s++)
+											i.testimonials-star(class="fa-solid fa-star" data-spec=(i === 0 && s === 0 ? 'testimonials-e28' : null))
+									.testimonials-quote(class="body-6 text-brand-navy rem:mt-[50px] md:mt-24 xl:mt-22.5 rem:mb-[50px] md:mb-17.5 xl:rem:mb-[66px]" data-spec=(i === 0 ? 'testimonials-e33' : null))= item.quote
+									a.testimonials-btn.btn-swap(href="career-detail.html" class="text-base font-medium leading-[1.5] text-primary-1 bg-primary-4 relative rounded-2 px-6 md:px-6.5 xl:px-6 py-3" data-spec=(i === 0 ? 'testimonials-e34' : null))
+										span.testimonials-btn-text.btn-swap-text(class="text-base font-medium leading-[1.5] text-primary-1 relative" data-spec=(i === 0 ? 'testimonials-e35' : null)) Read Case Study
+			.testimonials-arrows(class="rem:bottom-[88px] absolute ml-0 md:rem:ml-[-35px] xl:rem:ml-[-63px] gap-y-3 md:gap-y-4.25 gap-x-3 md:gap-x-4.25 rem:w-[60px] md:w-17 xl:w-16 h-6 md:h-6.5 xl:h-6 rem:left-[285px] md:rem:left-[674px] lg:rem:left-[398px] xl:rem:left-[518px] flex" data-spec="testimonials-e54")
+				.testimonials-arrow.testimonials-prev(role="button" tabindex="0" aria-label="Previous testimonial" data-cursor)
+					span.testimonials-arrow-icon(class="w-3.75 md:w-4.5 h-3.75 md:h-4.5" data-spec="testimonials-e55")
+						i(class="fa-light fa-chevron-left w-full h-3.75 md:h-4.5" data-spec="testimonials-e56")
+				.testimonials-arrow.testimonials-next(role="button" tabindex="0" aria-label="Next testimonial" data-cursor)
+					span.testimonials-arrow-icon(class="w-3.75 md:w-4.5 h-3.75 md:h-4.5" data-spec="testimonials-e57")
+						i(class="fa-light fa-chevron-right w-full h-3.75 md:h-4.5" data-spec="testimonials-e58")

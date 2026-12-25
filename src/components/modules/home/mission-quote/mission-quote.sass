@@ -1,0 +1,30 @@
+.section-home-mission-quote
+	.mission-inner
+		@apply items-center text-center
+	.mission-bg
+		@apply top-0 left-0 overflow-hidden pointer-events-none
+		&::before
+			content: ""
+			opacity: 1
+			background-image: linear-gradient(135deg, rgba(11, 31, 58, 0.88) 0%, rgba(22, 68, 132, 0.78) 100%)
+			@apply absolute inset-0 z-[1] rounded-4 pointer-events-none
+	.mission-video
+		position: static
+		video
+			@apply top-1/2 left-1/2 rem:h-[767px] lg:rem:h-[801px] xl:rem:h-[1080px]
+	.mission-label, .mission-quote, .mission-divider, .mission-name, .mission-role
+		@apply relative z-[2]
+	.mission-quote
+		@apply w-full rem:mt-[25px] md:rem:mt-[40px]
+		.fill-line
+			width: fit-content
+			@apply relative mx-auto
+	.mission-divider
+		@apply rem:w-[195px] rem:mt-[35px] md:rem:mt-[40px]
+		&::before
+			content: ""
+			height: 1px
+			background-image: linear-gradient(270deg, rgba(195, 202, 211, 0) 3.98%, rgba(195, 202, 211, 0.55) 49.67%, rgba(195, 202, 211, 0) 95.35%)
+			@apply relative block pointer-events-none
+	.mission-name
+		@apply rem:mt-[18px] md:mt-6

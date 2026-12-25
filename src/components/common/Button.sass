@@ -1,0 +1,87 @@
+.btn-primary,.btn-underline
+	@apply text-cta relative inline-block cursor-pointer rem:py-[7px]
+	&::before
+		content: ''
+		@apply absolute bottom-0 left-0 right-0 h-[1px] bg-current
+		@apply transition-all duration-300
+	&:hover::before
+		@apply right-full
+	&.btn-on-dark
+		@apply text-white
+	&.btn-lg
+		@apply text-cta-lg
+
+.btn-hover-parent:hover .btn-primary::before,.btn-hover-parent:hover .btn-underline::before
+	@apply right-full
+
+.btn-primary-solid
+	@apply text-cta inline-block text-center cursor-pointer transition-300
+	@apply bg-black text-white rem:py-[16px] rem:px-[24px]
+	&:hover
+		@apply opacity-80
+	&.btn-block
+		@apply block w-full
+	&.btn-on-dark
+		@apply bg-white text-black
+	&:disabled,&.is-disabled
+		@apply opacity-40 pointer-events-none
+
+.btn-outline
+	@apply text-cta inline-block text-center cursor-pointer transition-300
+	@apply bg-transparent text-black border border-black rem:py-[16px] rem:px-[24px]
+	&:hover
+		@apply bg-black text-white
+	&.btn-block
+		@apply block w-full
+	&.btn-on-dark
+		@apply text-white border-white
+		&:hover
+			@apply bg-white text-black
+	&:disabled,&.is-disabled
+		@apply opacity-40 pointer-events-none
+
+.btn-secondary
+	@apply text-cta relative inline-block cursor-pointer transition-300
+	&:hover
+		@apply opacity-60
+	&.btn-block
+		@apply block w-full text-center
+	&.btn-muted
+		@apply opacity-40
+		&:hover,&.active
+			@apply opacity-100
+
+.btn-icon
+	@apply relative shrink-0 cursor-pointer transition-300 rem:-m-[5px] rem:p-[5px]
+	&:hover
+		@apply opacity-60
+	i
+		@apply block text-sm
+
+.btn-swap
+	@apply overflow-hidden
+	&:hover,&:focus,&:active
+		.btn-swap-text
+			animation: MoveScaleUpInitial .35s ease 0s 1 normal forwards, MoveScaleUpEnd .35s ease .35s 1 normal forwards
+	.btn-swap-text
+		@apply relative block
+
+.btn
+	@apply cursor-pointer select-none transition-all duration-300
+	&.loading
+		@apply bg-transparent #{!important}
+		span,.icon
+			@apply opacity-0
+		&::before
+			content: ''
+			animation-duration: 0.5s
+			@apply w-5 h-5 border-3 border-white/40 border-t-white rounded-full inline-block
+			@apply absolute animate-spin
+
+@media (prefers-reduced-motion: reduce)
+	.btn-primary::before,.btn-underline::before
+		transition: none
+	.btn-primary-solid,.btn-outline,.btn-secondary,.btn-icon
+		transition: none
+	.btn-swap:hover .btn-swap-text,.btn-swap:focus .btn-swap-text,.btn-swap:active .btn-swap-text
+		animation: none

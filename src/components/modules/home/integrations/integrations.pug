@@ -1,0 +1,30 @@
+-
+	var integrationFeatures = [
+		{ icon: 'fa-arrows-rotate', title: 'Real-time', text: 'Sync', ids: ['e6', 'e7', 'e8', 'e9', 'e10', 'e11'] },
+		{ icon: 'fa-arrow-pointer', title: 'One-click', text: 'Setup', ids: ['e12', 'e13', 'e14', 'e15', 'e16', 'e17'] },
+		{ icon: 'fa-lock', title: 'Secure', text: 'Rest API', ids: ['e18', 'e19', 'e20', 'e21', 'e22', 'e23'] }
+	]
+	var integrationLogos = [16, 15, 14, 13, 12, 11, 10]
+	var integrationSpec = function (id) { return 'integrations-' + id }
+section.section-home-integrations(data-spec="integrations-e0" class="relative -mt-4 z-0")
+	.integrations-inner(data-spec="integrations-e1" class="relative px-3.75 z-0 flex flex-col")
+		.integrations-head(class="flex flex-col items-center text-center")
+			.integrations-subtitle.section-subtitle(data-spec="integrations-e2") Integration
+			h2.integrations-title.section-title-ink.is-dark(data-spec="integrations-e3" class="body-4 relative") Connect Your Marketplaces and Back-Office Tools Easily
+		ul.integrations-features(data-spec="integrations-e5" class="gap-y-3.75 md:gap-y-0 -mx-2.5 md:-mx-3.25 flex flex-wrap justify-center md:flex-nowrap")
+			each item in integrationFeatures
+				li.integrations-feature(data-spec=integrationSpec(item.ids[0]) class="relative gap-x-2 flex items-center")
+					span.integrations-feature-icon(data-spec=integrationSpec(item.ids[1]) class="bg-primary-3/[0.05] relative rounded-1 h-5 md:rem:h-[20px]")
+						span.integrations-feature-icon-inner(data-spec=integrationSpec(item.ids[2]) class="h-3.5")
+							i(data-spec=integrationSpec(item.ids[3]) class="fa-regular " + item.icon)
+					span.integrations-feature-label
+						span(data-spec=integrationSpec(item.ids[4]) class="body-3 font-medium text-primary-3")= item.title
+						|  
+						span(data-spec=integrationSpec(item.ids[5]) class="body-3 text-primary-3/70")= item.text
+		.integrations-slider
+			.swiper
+				.swiper-wrapper(data-spec="integrations-e24" class="relative flex items-center")
+					each n in integrationLogos
+						.swiper-slide
+							a.integrations-logo(href="javascript:;" aria-label="Integration partner")
+								+PugImg('./img/home/integrations/img' + n + '-service.webp', '')

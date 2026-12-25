@@ -1,0 +1,81 @@
+.section-service-list-services-grid
+	@apply bg-pattern-flight rem:py-[70px] md:rem:py-[110px] lg:py-30
+	.services-grid-title-line
+		@apply block relative
+	.services-grid-col-media, .services-grid-col-content
+		@apply w-full px-3.75
+	.services-grid-col-media
+		@screen md
+			@apply w-4/12 pr-2.5
+	.services-grid-col-content
+		@screen md
+			@apply w-8/12 pl-2.5
+	.services-grid-item.is-reverse
+		.services-grid-col-media
+			@screen md
+				@apply pl-2.5 pr-3.75
+		.services-grid-col-content
+			@screen md
+				@apply pl-3.75 pr-2.5
+	.services-grid-media
+		@apply overflow-hidden h-full rem:min-h-[180px] md:min-h-0 xl:rem:min-h-[220px]
+		.services-grid-photo
+			&::after
+				content: ""
+				transition: opacity 0.5s ease
+				@apply absolute inset-0 bg-brand-navy/25 pointer-events-none
+				@screen -md
+					opacity: 0
+	.services-grid-photo
+		opacity: 0
+		transform: scale(1.1)
+		transition: opacity 0.6s ease, transform 0.6s ease
+		@apply absolute inset-0
+		@screen -md
+			opacity: 1
+			transform: scale(1)
+	.services-grid-photo-img
+		@apply w-full h-full object-cover
+	.services-grid-item
+		&:hover, &:focus-within
+			.services-grid-photo
+				opacity: 1
+				transform: scale(1)
+				&::after
+					opacity: 0
+			.services-grid-number
+				opacity: 0.35
+	.services-grid-number
+		background-image: linear-gradient(180deg, #6E7B8B 0%, #A9B4C2 42%, #C3CAD3 75%, #E5E9EF 100%)
+		-webkit-text-fill-color: transparent
+		filter: drop-shadow(0 2px 6px rgba(11, 31, 58, 0.08))
+		transition: opacity 0.5s ease
+		@apply block whitespace-nowrap bg-clip-text z-1 leading-[0.82] rem:left-[-12px] rem:bottom-[-18px] rem:text-[130px] md:rem:left-[-24px] md:rem:bottom-[-32px] md:rem:text-[190px] lg:rem:left-[-32px] lg:rem:bottom-[-40px] lg:rem:text-[230px] tracking-[-0.05em]
+		@screen -md
+			opacity: 0.45
+	.services-grid-box
+		box-shadow: 0 14px 36px -14px rgba(11, 31, 58, 0.1)
+		@apply h-full xl:rem:min-h-[220px] overflow-hidden justify-center gap-y-3.5 px-5 py-6 md:px-10 md:py-8 xl:px-12 xl:py-8 transition-all duration-300 hover:border-primary-4/35
+		.services-grid-text
+			@apply my-0
+		.services-grid-name
+			@apply mb-2.5 md:mb-3
+		&::before
+			content: ""
+			background-image: url('../img/home/services/overlay.jpg')
+			background-size: cover
+			background-position: center
+			pointer-events: none
+			@apply opacity-[0.04]
+			@apply absolute inset-0
+	.services-grid-tag
+		backdrop-filter: blur(calc(6/1920*100rem))
+		-webkit-backdrop-filter: blur(calc(6/1920*100rem))
+		@apply flex self-start relative bg-brand-warm border-brand-silver/80 text-primary-4 #{!important}
+	.services-grid-text
+		@apply relative
+
+@media (prefers-reduced-motion: reduce)
+	.section-service-list-services-grid
+		.services-grid-photo
+			transition: none

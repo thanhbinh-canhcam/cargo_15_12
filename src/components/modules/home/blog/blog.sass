@@ -1,0 +1,30 @@
+.section-home-blog
+	@apply bg-pattern-light rem:py-[70px] md:rem:py-[110px] lg:py-30
+	.blog-inner
+		@apply w-full mx-auto xl:rem:max-w-[1326px]
+	.blog-subtitle
+		@apply mb-4 md:mb-6
+	.blog-title
+		@apply rem:mb-[50px] md:rem:mb-[80px]
+	.blog-grid
+		@apply gap-y-0
+		&>[class*="col-"]
+			@apply px-2.5 md:px-3.25 xl:px-3 pt-8.75
+	.news-card
+		.news-card-thumb
+			border-color: currentColor
+			@apply duration-[250ms]
+			img
+				border-color: currentColor
+				@apply duration-500
+			&:hover img
+				transform: scale(1.03) translateX(calc(-5/1920*100rem))
+		.news-card-title
+			@apply mt-3
+	.blog-action
+		@apply mt-10
+	.blog-btn
+		box-shadow: rgba(255, 255, 255, 0.25) 0 calc(4/1920*100rem) calc(4/1920*100rem) 0 inset
+		@apply inline-flex items-center justify-center rem:min-w-[115px] overflow-hidden transition-all duration-[350ms] ease-in-out bg-grad-blue-brand hocus:bg-grad-blue-brand-hover #{!important}
+		&:hover
+			box-shadow: rgba(255, 255, 255, 0.25) 0 calc(-4/1920*100rem) calc(4/1920*100rem) 0 inset

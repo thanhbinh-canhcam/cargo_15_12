@@ -1,0 +1,66 @@
+.section-home-testimonials
+	@apply bg-pattern-flight rem:pt-[70px] md:rem:pt-[110px] lg:pt-30 pb-10
+	.testimonials-inner
+		@apply w-full mx-auto xl:rem:max-w-[1326px]
+	.testimonials-subtitle-col
+		@apply mb-4 md:mb-6 lg:mb-0 lg:w-[43%] lg:shrink-0
+	.testimonials-title-col
+		@apply lg:flex-1
+	.testimonials-title
+		@apply rem:max-w-[560px]
+	.testimonials-box
+		background-image: linear-gradient(145deg, #164484 0%, #0B1F3A 100%) !important
+		border-color: rgba(255, 255, 255, 0.14) !important
+		box-shadow: 0 24px 56px -16px rgba(11, 31, 58, 0.25)
+		@apply relative rem:mt-[50px] md:mt-20
+	.testimonials-thumbs-col,.testimonials-main-col
+		@apply w-full px-3.75
+	.testimonials-thumbs-col
+		@apply order-2 lg:order-1 lg:w-5/12
+	.testimonials-main-col
+		@apply order-1 lg:order-2 lg:w-7/12
+	.testimonials-thumbs
+		@apply h-full
+		.swiper-slide
+			@apply h-auto
+	.testimonials-thumb
+		@apply flex flex-col justify-between rem:pt-[50px] lg:pt-8 lg:pb-8 bg-transparent
+	.testimonials-thumb-logo
+		@apply mb-6 lg:mb-0
+		img
+			@apply block rem:h-[21px] md:h-8 w-auto max-w-full
+	.testimonials-thumb-avatar
+		@apply shrink-0 rem:w-[50px] md:rem:w-[56px] rem:h-[50px] md:rem:h-[56px] bg-primary-4 rounded-full overflow-hidden
+		img
+			@apply block w-full h-full object-cover
+	.testimonials-thumb-meta
+		h3
+			@apply text-white #{!important}
+		span
+			@apply text-brand-silver #{!important}
+	.testimonials-rating
+		i
+			@apply inline-flex items-center rem:text-[17px] md:rem:text-[22px] h-4.5 md:rem:h-[24px] leading-none text-brand-ember
+	.testimonials-slide
+		@apply transition-opacity duration-500
+		&:not(.swiper-slide-active)
+			@apply opacity-0
+	.testimonials-btn
+		box-shadow: rgba(255, 255, 255, 0.25) 0 calc(4/1920*100rem) calc(4/1920*100rem) 0 inset
+		@apply inline-flex transition-all duration-[350ms] ease-in-out bg-grad-blue-brand hocus:bg-grad-blue-brand-hover #{!important}
+		&:hover
+			box-shadow: rgba(255, 255, 255, 0.25) 0 calc(-4/1920*100rem) calc(4/1920*100rem) 0 inset
+	.testimonials-nav
+		@apply z-1 items-center
+	.testimonials-prev,.testimonials-next
+		border-color: currentColor
+		transition: all 0.3s ease
+		@apply flex-center flex-1 h-full text-white/75 cursor-pointer hocus:text-brand-ember
+		span,i
+			border-color: currentColor
+			fill: currentColor
+			stroke: currentColor
+		i
+			@apply flex-center w-full rem:text-[17px] leading-none
+		&.swiper-button-disabled
+			@apply opacity-40 pointer-events-none

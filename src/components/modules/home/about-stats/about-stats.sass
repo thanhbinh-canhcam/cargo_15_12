@@ -1,0 +1,58 @@
+.section-home-about-stats
+	@apply z-[1] overflow-x-clip bg-brand-warm bg-pattern-light
+	.about-inner
+		@apply rem:pt-[88px] md:rem:pt-[96px] xl:rem:pt-[112px] rem:pb-[56px] md:rem:pb-[72px]
+	.about-body
+		@apply relative z-[1] w-full
+	.about-row
+		@apply gap-y-8 lg:gap-y-0 lg:gap-x-12 xl:gap-x-16
+	.about-side
+		@apply flex flex-col items-start lg:shrink-0 lg:rem:w-[360px] xl:rem:w-[420px]
+	.about-sphere
+		@apply relative items-center justify-center w-full rem:max-w-[320px] xl:rem:max-w-[380px] mt-6 md:mt-8 pointer-events-none mx-auto lg:mx-0
+		aspect-ratio: 1 / 1
+	.about-sphere-canvas
+		@apply block w-full h-full
+	.about-main
+		@apply flex-1 lg:rem:max-w-[760px]
+	.about-desc
+		@apply rem:mt-[18px] md:rem:mt-[24px]
+	.about-action
+		@apply flex items-start rem:mt-[20px] md:rem:mt-[24px] rem:min-h-[48px] md:min-h-0
+		&[data-aos]:not(.aos-animate)
+			transform: translate3d(0, calc(35/1920*100rem), 0)
+	.about-btn
+		box-shadow: theme('colors.white / 0.25') 0 calc(4/1920*100rem) calc(4/1920*100rem) 0 inset
+		transition: all 350ms ease-in-out
+		@apply bg-grad-blue-brand hocus:bg-grad-blue-brand-hover #{!important}
+		&:hover
+			box-shadow: theme('colors.white / 0.25') 0 calc(-4/1920*100rem) calc(4/1920*100rem) 0 inset
+	.about-stats-list
+		@apply flex flex-col
+	.about-stat-num-col
+		@apply w-full md:w-auto md:shrink-0 md:rem:w-[210px] xl:rem:w-[230px]
+		.about-stat-num
+			span:last-child
+				@apply text-brand-ember #{!important}
+			span.plus
+				@apply mt-1
+	.about-counter
+		background-image: linear-gradient(180deg, #5F6E82 0%, #9BA6B5 40%, #C3CAD3 75%, #E5E9EF 100%)
+		-webkit-background-clip: text
+		background-clip: text
+		-webkit-text-fill-color: transparent
+		filter: drop-shadow(0 2px 6px rgba(11, 31, 58, 0.08))
+	.about-stat-line-col
+		@apply w-full md:w-auto md:shrink-0 rem:mt-[8px] md:mt-0 md:mr-6
+	.about-stat-line
+		@apply rem:w-[72px] md:rem:w-[80px]
+		&::before
+			content: ""
+			height: calc(2/1920*100rem)
+			border-radius: calc(8/1920*100rem)
+			background-image: linear-gradient(270deg, rgba(195, 202, 211, 0) 4%, rgba(195, 202, 211, 0.95) 50%, rgba(195, 202, 211, 0) 96%)
+			@apply relative block bg-transparent pointer-events-none
+	.about-stat-text
+		@apply w-full md:w-auto md:flex-1 rem:mt-[12px] md:mt-0
+	.about-stat-label
+		@apply text-brand-navy mb-1

@@ -1,0 +1,43 @@
+@layer components
+	.section-subtitle
+		font-size: clamp(14px, calc(18/1920*100rem), calc(18/1920*100rem))
+		letter-spacing: 0.08em
+		box-shadow: 0 4px 12px -4px rgba(11, 31, 58, 0.06)
+		@apply relative inline-flex items-center gap-2.5 w-fit rounded-2 bg-white border border-brand-silver/80 text-brand-navy font-semibold uppercase leading-[1.2] rem:px-[16px] rem:py-[8px] md:rem:px-[20px] md:rem:py-[9px]
+		&::before
+			content: ""
+			width: clamp(8px, calc(10/1920*100rem), calc(10/1920*100rem))
+			height: clamp(8px, calc(10/1920*100rem), calc(10/1920*100rem))
+			border-radius: calc(2/1920*100rem)
+			animation: flickerAnimation 1s linear infinite
+			@apply relative block shrink-0 bg-brand-ember pointer-events-none
+		&.is-light
+			backdrop-filter: blur(calc(6/1920*100rem))
+			-webkit-backdrop-filter: blur(calc(6/1920*100rem))
+			@apply bg-white/10 border-white/30 text-white
+			&::before
+				@apply bg-brand-ember
+	@media (prefers-reduced-motion: reduce)
+		.section-subtitle::before
+			animation: none
+	.subpage-banner-glass
+		background: rgba(11, 31, 58, 0.20)
+		backdrop-filter: blur(12px) saturate(125%)
+		-webkit-backdrop-filter: blur(12px) saturate(125%)
+		border: 1px solid rgba(255, 255, 255, 0.28)
+		box-shadow: 0 8px 32px rgba(11, 31, 58, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.18)
+		@apply relative z-2 self-center flex flex-col items-center text-center rounded-4 px-6 py-4 md:rem:px-[44px] md:rem:py-[24px] max-w-full
+		@apply lg:rem:mt-[100px] xl:rem:mt-[140px]
+		h1
+			text-shadow: 0 2px 12px rgba(11, 31, 58, 0.32)
+	form.submitting
+		button
+			@apply pointer-events-none relative
+			&::before
+				content: ''
+				animation-duration: 0.5s
+				@apply w-5 h-5 border-3 border-primary-1/40 border-t-primary-1 rounded-full inline-block
+				@apply absolute animate-spin left-full ml-3
+	.product-card
+		.product-card-image
+			@apply pt-[146%]

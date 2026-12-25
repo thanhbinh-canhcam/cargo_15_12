@@ -1,0 +1,59 @@
+//- Nguồn dữ liệu bài viết duy nhất: lưới Blog trang chủ, danh sách tin, bài liên
+//- quan đều đọc từ đây qua +NewsCard(), không khai lại mảng riêng.
+//- Chữ, ảnh, tag lấy y nguyên từ site mẫu (spec home/blog, news-list/blog-list).
+//- `thumb` là ảnh 306x220 cho thẻ lưới, `img` là ảnh 850x468 cho thẻ danh sách.
+-
+	var BLOG_LIST_URL = './news-list.html'
+	var BLOG_DETAIL_URL = './news-detail.html'
+
+	var blogPosts = [
+		{
+			slug: '2-day-delivery-without-the-chaos',
+			title: '2-Day Delivery Without the Chaos: A Practical Playbook for Growing Brands',
+			readTime: '5 mins read',
+			category: 'Fulfillment Strategy',
+			thumb: './img/global/posts/post-1-thumb.webp',
+			img: './img/global/posts/post-1.webp',
+			alt: 'img1-blog'
+		},
+		{
+			slug: 'returns-that-retain-turning-rmas-into-repeat-customers',
+			title: 'Returns That Retain: Turning RMAs into Repeat Customers',
+			readTime: '12 mins read',
+			category: 'Reverse Logistics',
+			thumb: './img/global/posts/post-2-thumb.webp',
+			img: './img/global/posts/post-2.webp',
+			alt: 'img2-blog'
+		},
+		{
+			slug: 'the-inventory-truth',
+			title: 'The Inventory Truth: Forecasting, Safety Stock, and What to Fix First',
+			readTime: '8 mins read',
+			category: 'Inventory',
+			thumb: './img/global/posts/post-3-thumb.webp',
+			img: './img/global/posts/post-3.webp',
+			alt: 'img3-blog'
+		},
+		{
+			slug: 'cross-border-101',
+			title: 'Cross-Border 101: Incoterms, Duties, and the Paperwork Brands Forget',
+			readTime: '15 mins read',
+			category: 'Cross-Border',
+			thumb: './img/global/posts/post-4-thumb.webp',
+			img: './img/global/posts/post-4.webp',
+			alt: 'img4-blog'
+		}
+	]
+
+	blogPosts.forEach(function (p) {
+		p.url = BLOG_DETAIL_URL
+		p.tagUrl = BLOG_LIST_URL
+	})
+
+	var postBySlug = function (slug) {
+		return blogPosts.filter(function (p) { return p.slug === slug })[0]
+	}
+
+	var postsBy = function (field, value) {
+		return blogPosts.filter(function (p) { return p[field] === value })
+	}

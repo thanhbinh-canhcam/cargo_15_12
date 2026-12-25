@@ -1,0 +1,39 @@
+# Project Rules
+
+The coding guideline for this repo lives in **`docs/code-standards.md`**.
+Read it before writing any `.pug`, `.sass`, or Tailwind class.
+
+Then read **`tailwind.config.js`** for the actual token values. Do not rely on a
+config copy pasted into any rules file — this file used to carry one and it went
+stale.
+
+Non-negotiables:
+
+0. Solve with a library, never from scratch. Check `package.json` first —
+   `swiper` (sliders), `@fancyapps/ui` (lightbox/modal), `aos` (scroll reveal),
+   `lozad` (lazy-load), `chart.js`, `countup.js`, `jquery` are installed.
+   Hand-rolling a slider, lightbox, chart, or counter is a defect. Need
+   something new? `npm i` a maintained package; writing our own is a last
+   resort that must be justified.
+1. Every block inside `<main>` is `section.section-{name}`. All of its SASS
+   nests from that class down — never style a bare child class globally.
+2. All colors, sizes, radii, and breakpoints come from `tailwind.config.js`.
+   No raw hex values.
+3. Titles, headings, and body text ALWAYS take a class from the shared type
+   scale — `heading-banner`, `heading-1`–`heading-4`, `title-64`, `title-48`,
+   `title-40`, `title-32`, `title-28`, `title-24`, `title-20`, `body-1`–`body-5`.
+   Never invent a font-size, never `text-[36px]` a heading, never pick a raw
+   `text-*` token for a title. Responsive steps are already in the class. If the
+   design needs a size the scale lacks, add it to `tailwind.config.js`.
+4. No raw `px`. Use a theme token, the `rem:` variant (`rem:text-[18px]`), or
+   `calc(18/1920*100rem)` — the last two are identical. Root font-size is `1vw`
+   at ≥1200px and a fixed `17px` below, so text should prefer `fontSize` tokens
+   (they carry a `clamp()` floor) or pair `rem:` with a mobile override.
+5. Style with `@apply`. Tailwind classes go in the `class` attribute:
+   `div(class="flex gap-2")`, not `div.flex.gap-2`.
+6. Layout with `.row` / `.col(class="lg:w-6/12")`, grid, or flexbox.
+7. Images via `+PugImg()`. Icons via Font Awesome, never inline SVG.
+8. JS in `src/js/main.js`; sliders in `src/js/swiper.js`; selectors scoped to
+   the section.
+
+Full detail, examples, and the token index: `docs/code-standards.md`.

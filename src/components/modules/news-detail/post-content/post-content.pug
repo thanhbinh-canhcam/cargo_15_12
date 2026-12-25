@@ -1,0 +1,111 @@
+//- Nội dung bài viết + sidebar: cột nội dung (ảnh đại diện, đoạn mở đầu, các
+//- tiêu đề và danh sách chấm, khối trích dẫn, đoạn kết) và sidebar dính khi
+//- cuộn (thẻ Project Info, dòng Share this post với 3 nút mạng xã hội). Từ lg
+//- sidebar sang trái bằng order, dưới lg nằm dưới nội dung. Sidebar dính cách
+//- đỉnh 30; lúc thanh header-sticky (cao 61) đang hiện thì 61 + 30 như site mẫu.
+//- spec id: mỗi khối gồm tiêu đề (title), danh sách (list) và id từng mục (items).
+//- indent: danh sách lùi 9 từ mốc nhỏ nhất (site mẫu chỉ lùi khác ở khối này).
+-
+	var ndpcId = function (n) { return 'post-content-e' + n }
+	var ndpcShareUrl = 'https%3A%2F%2Fdemo.7iquid.com%2Fapexus%2Freturns-that-retain-turning-rmas-into-repeat-customers%2F'
+	var ndpcBlocks = [
+		{
+			title: 'Why Returns Matter (More Than You Think)', titleId: 7, size: 'lg', listId: 8,
+			items: [
+				{ id: 9, text: '60–80% of returns are preventable (size/fit, expectation gaps, broken packaging).' },
+				{ id: 10, text: 'Customers with a great return experience are 2–3× more likely to repurchase.' },
+				{ id: 11, text: 'The goal isn’t “zero returns”—it’s fast, fair, and brand-positive returns that convert into exchanges and store credit.', sub: 'List Item #3' }
+			]
+		},
+		{ title: 'The 5-Part Framework for Retention-First Returns', titleId: 12, size: 'lg' },
+		{
+			title: 'Policy that builds trust', titleId: 13, size: 'sm', listId: 14, indent: 'pl-2.25',
+			items: [
+				{ id: 15, text: 'Clear window (e.g., 30 days from delivery), condition rules, what’s non-returnable.' },
+				{ id: 16, text: 'Offer free exchanges (same item/size) and bonus credit (+10%) for store credit vs. refund.' }
+			]
+		},
+		{
+			title: 'Frictionless Portal UX', titleId: 17, size: 'sm', listId: 18,
+			items: [
+				{ id: 19, text: 'No login wall; lookup by order # + email.' },
+				{ id: 20, text: 'Reason codes drive ops insight (size/fit, defect, color, changed mind, shipping damage).' },
+				{ id: 21, text: 'One-click options: Exchange, Store Credit, Refund (refund last).' }
+			]
+		},
+		{
+			title: 'Closed-Loop Logistics', titleId: 22, size: 'sm', listId: 23,
+			items: [
+				{ id: 24, text: 'Prepaid labels, drop-off points, paperless returns where supported.' },
+				{ id: 25, text: 'Consolidate inbound (regional hubs) to cut reverse freight by 15–25%.' }
+			]
+		},
+		{
+			title: 'Lifecycle Messaging & Save Offers', titleId: 26, size: 'sm', listId: 27,
+			items: [
+				{ id: 28, text: 'Automated flows: RMA created → in transit → received → resolved.' },
+				{ id: 29, text: 'Exchange nudges (“Instant exchange: ship new size today”), credit boosters (“+10% if you choose store credit”).' }
+			]
+		}
+	]
+	var ndpcInfo = [
+		{ row: 39, label: 'Client:', labelId: 40, value: 'D2C Apparel', valueId: 41 },
+		{ row: 42, label: 'Categories:', labelId: 43, value: 'Fulfillment, Integrations', valueId: 44 },
+		{ row: 45, label: 'Date:', labelId: 46, value: '25 February, 2025', valueId: 47 }
+	]
+	var ndpcSocials = [
+		{ label: 'X', icon: 'fa-x-twitter', url: 'https://twitter.com/intent/tweet?original_referer=https://demo.7iquid.com/apexus/&url=' + ndpcShareUrl + '&text=Returns That Retain: Turning RMAs into Repeat Customers%20' },
+		{ label: 'Facebook', icon: 'fa-facebook-f', url: 'https://www.facebook.com/sharer/sharer.php?u=' + ndpcShareUrl },
+		{ label: 'LinkedIn', icon: 'fa-linkedin-in', url: 'https://www.linkedin.com/shareArticle?mini=true&url=' + ndpcShareUrl }
+	]
+	var ndpcTitleClass = {
+		lg: 'ndpc-title rem:text-[22px] md:rem:text-[32px] font-medium md:tracking-[-0.01em] leading-[1.125] text-brand-navy mt-8.75 md:rem:mt-[48px]',
+		sm: 'ndpc-subtitle text-lg md:rem:text-[20px] font-medium leading-[1.2] text-brand-navy mt-5 md:mt-6'
+	}
+
+section.section-news-detail-post-content(class="bg-pattern-light rem:py-[70px] md:rem:py-[110px] xl:py-30" data-spec=ndpcId(0))
+	.ndpc-frame(class="mx-auto px-3.75 xl:rem:max-w-[1326px]")
+		.ndpc-row(class="-mx-3.75 flex flex-wrap" data-spec=ndpcId(1))
+			.ndpc-main(class="w-full lg:w-[70%] px-3.75")
+				article.ndpc-content(class="lg:rem:pl-[42px]" data-spec=ndpcId(2))
+					.ndpc-content-inner(class="flex flex-col" data-spec=ndpcId(3))
+						+PugImg('./img/news-detail/post-content/img1-blogdetail.webp', '')(class="ndpc-media rounded-3 md:rem:rounded-[24px]" width="1284" height="720" data-spec=ndpcId(4))
+						.ndpc-lead(class="rem:mt-[50px] md:mt-20" data-spec=ndpcId(5))
+							p(class="body-1 font-medium text-brand-navy" data-spec=ndpcId(6)) Returns don’t have to be a margin killer. With the right policy, portal UX, and warehouse workflow, RMAs can become a loyalty engine that increases LTV, reduces support load, and protects contribution margin.
+						each block in ndpcBlocks
+							h4(class=ndpcTitleClass[block.size] data-spec=ndpcId(block.titleId))= block.title
+							if block.items
+								.ndpc-list(class="flex flex-col " + (block.indent || 'pl-1.25 md:pl-2.25') + ' ' + (block.size === 'lg' ? 'mt-5 md:mt-6' : 'mt-3.75 md:mt-4') data-spec=ndpcId(block.listId))
+									each item in block.items
+										.ndpc-list-item(class="relative gap-x-2.5" data-spec=ndpcId(item.id))
+											.ndpc-list-text(class="body-1 text-brand-ink")
+												| #{item.text}
+												if item.sub
+													| #{' '}
+													span.ndpc-list-sub(class="inline-block ml-3.75")= item.sub
+						blockquote.ndpc-quote(class="bg-pattern-silver border border-brand-silver-200 relative rem:pr-[25px] md:rem:pr-[80px] pl-3.75 md:rem:pl-[58px] mt-8.75 md:rem:mt-[48px] rounded-3 py-8.75 md:rem:py-[40px] flex flex-col" data-spec=ndpcId(30))
+							.ndpc-quote-mark(aria-hidden="true" class="opacity-15")
+								+PugImg('./img/news-detail/post-content/quote-mark.svg', '')(class="block w-full" width="185" height="190")
+							.ndpc-quote-body(class="border-l-2 border-primary-4 relative pl-3.75 md:rem:pl-[20px] flex flex-col" data-spec=ndpcId(32))
+								p.ndpc-quote-text(class="text-lg md:rem:text-[20px] font-medium leading-[1.2] text-brand-navy") “The goal isn’t fewer returns—it’s faster, friendlier resolutions that turn returners into repeat customers.”
+								footer.ndpc-quote-author(class="flex flex-col")
+									cite(class="body-3 font-medium not-italic text-brand-navy") Evelyn Ross
+									span(class="text-xs leading-[1.333] text-brand-ink-muted") COO, NovaWear
+						.ndpc-outro(class="mt-8.75 md:rem:mt-[48px]" data-spec=ndpcId(33))
+							p(class="body-1 text-brand-ink" data-spec=ndpcId(34)) NovaWear is a fast-growing direct-to-consumer apparel brand known for limited drops and seasonal collections. Before Apexus, they were fulfilling in-house from a single coastal warehouse, struggling with promo spikes, 2-day coverage gaps, and rising shipping costs. Apexus designed a multi-node fulfillment program, standardized pick/pack quality, and introduced real-time visibility—turning launch days from “all hands” crises into routine operations.
+			aside.ndpc-side(class="w-full lg:w-[30%] px-3.75 rem:mt-[70px] md:mt-20 lg:mt-0 lg:order-first")
+				.ndpc-side-sticky(class="sticky pr-0 xl:rem:pr-[61px] top-7.5 md:top-8 xl:top-7.5" data-spec=ndpcId(35))
+					.ndpc-info(class="relative rounded-4 p-3 border border-brand-silver-200" data-spec=ndpcId(36))
+						.ndpc-info-inner(class="bg-white rounded-3 px-6 md:px-6.5 lg:px-2.75 xl:px-6 py-8 md:py-8.5 xl:py-8" data-spec=ndpcId(37))
+							h4.ndpc-info-title(class="text-base font-semibold leading-[1.5] text-brand-navy relative pb-6 md:pb-6.5 xl:pb-6 mb-6 md:mb-6.5 xl:mb-6" data-spec=ndpcId(38)) Project Info
+							each info, i in ndpcInfo
+								.ndpc-info-row(class="flex justify-between items-center" + (i > 0 ? ' mt-4' : '') data-spec=ndpcId(info.row))
+									span(class="body-3 text-brand-ink-muted" data-spec=ndpcId(info.labelId))= info.label
+									span(class="body-3 font-medium text-brand-navy text-right" data-spec=ndpcId(info.valueId))= info.value
+					.ndpc-share(class="flex justify-between items-center rem:mt-[50px] md:mt-20" data-spec=ndpcId(48))
+						span.ndpc-share-label(class="text-base font-medium leading-[1.5] text-brand-navy" data-spec=ndpcId(49)) Share this post
+						.ndpc-share-list(class="-mx-3.75 flex flex-wrap px-3.75 gap-x-2" data-spec=ndpcId(50))
+							each social, i in ndpcSocials
+								a.ndpc-share-link(href=social.url target="_blank" rel="noopener" aria-label=social.label class="bg-brand-ice border border-primary-4/20 relative rounded-1 text-primary-4 hocus:text-white hocus:border-primary-4" data-spec=(i === 0 ? ndpcId(51) : null))
+									span.ndpc-share-icon(class="w-[50%] relative h-8 md:h-8.5 xl:h-8" data-spec=(i === 0 ? ndpcId(52) : null))
+										i.fa-brands(class=social.icon aria-hidden="true")

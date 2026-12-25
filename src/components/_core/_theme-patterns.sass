@@ -1,0 +1,22 @@
+$svg-dot-grid: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Ccircle cx='1.5' cy='1.5' r='1' fill='%239AA5B4' fill-opacity='0.18'/%3E%3C/svg%3E\")"
+$svg-flight-routes: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='560' viewBox='0 0 1200 560' fill='none'%3E%3Cpath d='M-60 440 C 260 170, 720 120, 1260 250' stroke='%239AA5B4' stroke-opacity='0.24' stroke-width='1.35' stroke-dasharray='7 9'/%3E%3Cpath d='M-40 130 C 340 310, 820 370, 1250 95' stroke='%231D55A0' stroke-opacity='0.09' stroke-width='1.1' stroke-dasharray='5 8'/%3E%3Ccircle cx='285' cy='232' r='3.5' fill='%23C3CAD3' fill-opacity='0.55'/%3E%3Ccircle cx='285' cy='232' r='10' stroke='%239AA5B4' stroke-opacity='0.25' stroke-width='1.1'/%3E%3Ccircle cx='910' cy='204' r='3.5' fill='%23C3CAD3' fill-opacity='0.55'/%3E%3Ccircle cx='910' cy='204' r='10' stroke='%239AA5B4' stroke-opacity='0.25' stroke-width='1.1'/%3E%3C/svg%3E\")"
+
+.bg-pattern-light
+	background-color: #F9FAFB
+	background-image: #{$svg-dot-grid}, linear-gradient(180deg, #FFFFFF 0%, #F9FAFB 100%)
+	background-size: 44px 44px, 100% 100%
+	background-repeat: repeat, no-repeat
+
+.bg-pattern-silver
+	background-color: #F1F3F6
+	background-image: #{$svg-flight-routes}, #{$svg-dot-grid}
+	background-size: min(1320px, 100%) auto, 44px 44px
+	background-position: center center, 0 0
+	background-repeat: no-repeat, repeat
+
+.bg-pattern-flight
+	background-color: #F9FAFB
+	background-image: #{$svg-flight-routes}, linear-gradient(180deg, #FFFFFF 0%, #F9FAFB 100%)
+	background-size: min(1360px, 100%) auto, 100% 100%
+	background-position: center 15%, 0 0
+	background-repeat: no-repeat, no-repeat

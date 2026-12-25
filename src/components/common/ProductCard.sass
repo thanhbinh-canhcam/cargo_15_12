@@ -1,0 +1,49 @@
+.product-card
+	@apply relative
+	@screen lg
+		&:hover
+			.product-card-image-hover
+				@apply opacity-100
+			.product-card-panel
+				@apply opacity-100 pointer-events-auto
+.product-card-media
+	@apply relative overflow-hidden
+.product-card-image
+	height: 0
+	@apply relative block overflow-hidden
+	img
+		@apply absolute top-0 left-0 w-full h-full object-cover
+.product-card-image-hover
+	@apply absolute top-0 left-0 w-full h-full opacity-0 transition-300
+	img
+		@apply w-full h-full object-cover
+.product-card-tag
+	@apply absolute top-0 rem:right-[11px] z-3 pointer-events-none
+	@apply body-5 font-secondary font-light italic bg-background-blush rem:py-[5px] rem:px-[8px] rounded-b-1
+.product-card-panel
+	@apply absolute bottom-0 inset-x-0 z-2 opacity-0 pointer-events-none transition-300
+	@apply bg-white/60 backdrop-blur rem:py-[15px] px-2.5
+.product-card-add
+	@apply text-cta text-center
+.product-card-info
+	@apply rem:mt-[12px]
+.product-card-head
+	@apply flex items-start justify-between gap-2
+.product-card-actions
+	@apply flex shrink-0
+.product-card-wishlist
+	@apply shrink-0 transition-300
+	&:hover
+		@apply opacity-60
+	i
+		@apply block text-sm
+.product-card-title
+	@apply body-36 font-secondary font-light leading-[1.15]
+	@screen md
+		@apply leading-[1.5]
+.product-card-price
+	@apply text-cta normal-case tracking-normal rem:mt-[6px]
+
+@media (prefers-reduced-motion: reduce)
+	.product-card-image-hover,.product-card-panel
+		transition: none

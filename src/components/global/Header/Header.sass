@@ -1,0 +1,204 @@
+.header
+	@apply sticky top-0 left-0 w-full z-[100]
+	@screen xl
+		@apply fixed top-0 left-0 w-full
+	.header-main
+		@apply relative rem:h-[80px] px-3.75
+	.header-sticky
+		@apply hidden
+	.header-frame
+		filter: drop-shadow(0 8px 24px rgba(11, 31, 58, 0.08))
+		@apply absolute top-0 left-0 w-full rem:h-[80px] pointer-events-none
+	.header-row
+		@apply relative flex items-start h-full pt-3.5
+	.header-brand
+		@apply flex flex-1 pt-0.5
+	.header-logo
+		transition: all .25s cubic-bezier(0.645, 0.045, 0.355, 1)
+		@apply block ml-14 h-auto text-primary-3 border-primary-3 hocus:text-primary-4 hocus:border-primary-4
+		img
+			transition: none
+			filter: brightness(0) saturate(100%) invert(24%) sepia(74%) saturate(1854%) hue-rotate(199deg) brightness(93%) contrast(94%)
+			@apply block rem:w-[108px] h-auto
+	.header-nav
+		@apply flex-none pt-4
+	.header-menu
+		@apply flex flex-wrap justify-center -mx-3
+	.header-menu-item
+		@apply relative flex items-center mx-2.75
+		&:hover:not(.is-suppressed), &:focus-within:not(.is-suppressed), &.is-open
+			.header-menu-toggle::before
+				transform: rotate(180deg)
+			.header-submenu
+				transform: perspective(calc(500/1920*100rem)) rotateY(0deg)
+				@apply opacity-100 visible
+		&.current-menu-item, &.current-menu-parent, &.current-menu-ancestor, &.current_page_item, &.current_page_parent, &.current_page_ancestor, &.is-active
+			&>.header-menu-link
+				.header-menu-title
+					background-size: 100% 100%
+	.header-menu-link
+		transition: all .25s cubic-bezier(0.645, 0.045, 0.355, 1)
+		@apply relative flex body-1 text-brand-navy hocus:text-primary-4
+		&:hover .header-menu-title
+			background-size: 100% 100%
+	.header-menu-title
+		+hover-underline(calc(100% - 2px), theme('colors.primary.4'))
+		@apply block body-1 text-brand-navy pb-0.5
+	.header-menu-toggle
+		transition: all .3s cubic-bezier(0.4, 0, 1, 1)
+		@apply flex items-center justify-center rem:w-[14px] rem:h-[14px] ml-1.5 rem:text-[13px] leading-none text-brand-navy cursor-pointer
+		&::before
+			transition: all .3s cubic-bezier(0.4, 0, 1, 1)
+			@apply relative inline-block rem:top-[-1px]
+	.header-submenu
+		transform: perspective(calc(500/1920*100rem)) rotateY(20deg)
+		box-shadow: rgba(27, 26, 26, 0.09) 0 calc(10/1920*100rem) calc(40/1920*100rem) 0
+		transition: transform .25s cubic-bezier(0, 0, 0.76, 1), opacity .25s cubic-bezier(0, 0, 0.76, 1)
+		@apply absolute top-7.5 -left-3.75 z-[99] rem:w-[250px] p-3.75 bg-white border border-brand-silver-200 rem:rounded-[6px] opacity-0 invisible
+		&>li:last-child>.header-submenu-link
+			@apply border-b-0
+		&>li
+			&.current-menu-item, &.current-menu-parent, &.current-menu-ancestor, &.current_page_item, &.current_page_parent, &.current_page_ancestor
+				&>.header-submenu-link
+					@apply text-primary-4
+					&::before
+						transform: scale(1)
+						transition: all .2s linear .2s
+					.header-submenu-title
+						transform: translateX(0)
+						@apply text-primary-4
+					.header-submenu-title::before
+						transform: translateX(calc(-2/1920*100rem))
+						transition: all .2s linear .3s
+	.header-submenu-link
+		transition: color .3s cubic-bezier(0.645, 0.045, 0.355, 1)
+		@apply flex items-center border-b border-brand-silver-200 body-2 text-brand-navy pl-2.5 pr-5 py-3.5
+		&::before
+			content: ''
+			transform: scale(0)
+			transition: none
+			@apply flex-none w-1 h-1 rounded-full bg-primary-4
+		&:hover, &.is-active
+			&::before
+				transform: scale(1)
+				transition: all .2s linear .2s
+			.header-submenu-title
+				transform: translateX(0)
+			.header-submenu-title::before
+				transform: translateX(calc(-2/1920*100rem))
+				transition: all .2s linear .3s
+		&.is-active
+			@apply text-primary-4
+			.header-submenu-title
+				@apply text-primary-4
+	.header-submenu-title
+		transform: translateX(calc(-23/1920*100rem))
+		transition: all .4s cubic-bezier(0.39, 0.58, 0.57, 1)
+		@apply inline-flex items-center ml-1.75 body-2 rem:leading-[21px] text-brand-navy
+		&::before
+			content: ''
+			transform: scale(0)
+			transition: none
+			@apply flex-none w-1 h-1 mr-2.5 rounded-full bg-primary-4
+	.header-action
+		@apply flex flex-1 justify-end pt-2
+	.header-lang
+		@apply mr-7 inline-flex items-center gap-1 rounded-2 bg-brand-warm border border-brand-silver/80 p-1
+	.header-lang-item
+		@apply inline-flex items-center justify-center rounded-1 px-3 py-1.5 body-2 font-semibold uppercase leading-none text-brand-ink-muted transition-colors duration-200 hocus:text-brand-navy
+		&.is-active
+			@apply bg-brand-ember text-white shadow-sm pointer-events-none
+	.header-mobile
+		box-shadow: rgba(11, 31, 58, 0.08) 0 4px 16px 0
+		@apply relative z-[9] bg-white/95 backdrop-blur-md border-b border-brand-silver-200
+	.header-mobile-inner
+		@apply flex items-center justify-between gap-3 px-3.75 py-3.5 md:py-4.5
+	.header-mobile-actions
+		@apply flex items-center gap-3
+		.header-lang
+			@apply mr-0
+		.header-lang-item
+			@apply px-2.5 py-1.25
+	.header-mobile-logo
+		@apply block h-auto text-brand-navy
+		img
+			filter: brightness(0) saturate(100%) invert(24%) sepia(74%) saturate(1854%) hue-rotate(199deg) brightness(93%) contrast(94%)
+			@apply block rem:w-[84px] md:rem:w-[96px] h-auto
+	.header-burger
+		@apply relative block rem:w-[32px] md:rem:w-[33px] rem:h-[28px] cursor-pointer
+	.header-burger-line
+		@apply absolute block h-0.5 rounded-sm bg-brand-navy w-4.5 md:w-6 top-1.25 md:top-0.75 left-3.5 md:left-2.25
+		&:nth-child(2)
+			@apply rem:w-[25px] md:w-7.5 top-3.25 left-1.75 md:left-0.75
+		&:nth-child(3)
+			@apply w-3 md:w-4.5 rem:top-[21px] md:rem:top-[23px] left-5 md:left-3.75
+	.header-offcanvas
+		transition: visibility 0s .4s
+		@apply fixed inset-0 z-[200] invisible pointer-events-none
+		&.is-open
+			transition: visibility 0s
+			@apply visible pointer-events-auto
+			.header-offcanvas-backdrop
+				@apply opacity-100
+			.header-offcanvas-panel
+				@apply translate-x-0
+	.header-offcanvas-backdrop
+		transition: opacity .4s
+		@apply absolute inset-0 bg-primary-13/60 opacity-0
+	.header-offcanvas-panel
+		transition: transform .4s ease
+		@apply absolute top-0 left-0 flex flex-col gap-8 h-full rem:w-[300px] max-w-[85vw] overflow-y-auto bg-brand-warm border-r border-brand-silver/70 px-7.5 py-6 -translate-x-full
+	.header-offcanvas-head
+		@apply flex items-center justify-between
+		img
+			filter: brightness(0) saturate(100%) invert(24%) sepia(74%) saturate(1854%) hue-rotate(199deg) brightness(93%) contrast(94%)
+			@apply block rem:w-[116px] h-auto
+	.header-offcanvas-close
+		@apply flex items-center justify-center rem:w-[36px] rem:h-[36px] rem:text-[22px] text-brand-navy cursor-pointer
+	.header-offcanvas-menu
+		@apply flex flex-col
+	.header-offcanvas-item
+		@apply border-b border-brand-silver-200
+		&.is-open
+			.header-offcanvas-toggle i
+				@apply rotate-180
+		&.current-menu-item, &.current-menu-parent, &.current-menu-ancestor, &.current_page_item, &.current_page_parent, &.current_page_ancestor, &.is-active
+			&>.header-offcanvas-row
+				.header-offcanvas-link::after
+					@apply scale-x-100
+	.header-offcanvas-row
+		@apply flex items-center justify-between py-3
+	.header-offcanvas-link
+		@apply relative body-5 text-brand-navy
+		&::after
+			content: ''
+			@apply absolute left-0 bottom-0 w-full h-0.5 bg-primary-4 scale-x-0 origin-left transition-transform duration-300 pointer-events-none
+	.header-offcanvas-toggle
+		@apply flex items-center justify-center rem:w-[32px] rem:h-[32px] text-brand-navy cursor-pointer
+		i
+			@apply transition-transform duration-300
+	.header-offcanvas-submenu
+		@apply hidden pb-3 pl-4
+		&>li
+			&.current-menu-item, &.current-menu-parent, &.current-menu-ancestor, &.current_page_item, &.current_page_parent, &.current_page_ancestor
+				&>.header-offcanvas-sublink
+					@apply text-primary-4
+					&::after
+						@apply scale-x-100
+	.header-offcanvas-sublink
+		@apply relative inline-block py-1.5 body-1 text-brand-ink-muted transition-colors duration-300 hocus:text-primary-4
+		&::after
+			content: ''
+			@apply absolute left-0 bottom-1 w-full h-0.5 bg-primary-4 scale-x-0 origin-left transition-transform duration-300 pointer-events-none
+		&:hover::after, &:focus-visible::after, &.is-active::after
+			@apply scale-x-100
+		&.is-active
+			@apply text-primary-4
+	.header-offcanvas-contact
+		@apply flex flex-col gap-5 mt-auto
+	.header-offcanvas-info
+		@apply flex flex-col gap-1
+	.header-offcanvas-label
+		@apply body-3 text-brand-ink-muted
+	.header-offcanvas-value
+		@apply body-6 text-brand-navy hocus:text-primary-4

@@ -1,0 +1,10 @@
+extends ./_layout/_default.pug
+
+block var
+	- var title = "Trang Danh sách dịch vụ"
+	- var bodyClass = 'service-list-page'
+block main
+	include ../components/modules/service-list/banner/banner
+	include ../components/modules/service-list/services-grid/services-grid
+	include ../components/modules/service-list/brand-logos/brand-logos
+	include ../components/modules/service-list/integrations/integrations

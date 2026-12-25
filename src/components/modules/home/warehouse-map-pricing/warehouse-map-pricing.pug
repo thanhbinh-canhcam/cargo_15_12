@@ -1,0 +1,74 @@
+-
+	var wmpSpec = function (n) { return n ? 'warehouse-map-pricing-e' + n : null }
+	var wmpMarkers = [
+		{ city: 'Mexico City', country: 'Mexico', img: 'img5-home-39x39', pos: 'left-[16%] top-[39%]', ids: [9, 10, 11, 12, 13] },
+		{ city: 'Sao Paulo', country: 'Brazil', img: 'img11-home-39x39', pos: 'left-[32%] top-[68%]', ids: [14, 15, 16, 17, 18] },
+		{ city: 'Accra', country: 'Ghana', img: 'img10-home-39x39', pos: 'left-[47%] top-[48%]', ids: [19, 20, 21, 22, 23] },
+		{ city: 'Johannesburg', country: 'South Africa', img: 'img9-home-39x39', pos: 'left-[59%] top-[72%]', ids: [24, 25, 26, 27, 28] },
+		{ city: 'Dubai', country: 'UAE', img: 'img8-home-39x39', pos: 'left-[65%] top-[34%]', ids: [29, 30, 31, 32, 33] },
+		{ city: 'Hong Kong', country: 'Hong Kong', img: 'img7-home-39x39', pos: 'left-[80%] top-[46%]', ids: [34, 35, 36, 37, 38] },
+		{ city: 'Singapore', country: 'Singapore', img: 'img6-home-39x39', pos: 'left-[73%] top-[58%]', ids: [39, 40, 41, 42, 43] }
+	]
+	var wmpPlans = [
+		{
+			icon: 'fa-rocket', iconSize: 'w-5 md:rem:w-[20px] h-5 md:rem:h-[20px]', title: 'Starter Plan', desc: 'For new or seasonal brands getting fulfillment off the ground.', currency: '$', value: '1,500', suffix: '/month', cta: 'Get Started',
+			ids: { card: 49, icon: 50, svg: 51, title: 52, desc: 53, currency: 54, value: 55, suffix: 56, btn: 57, btnText: 58, li: 59, check: 60, checkSvg: 61, label: 62, text: 63 },
+			features: [['Monthly Orders:', 'up to 500'], ['Fulfillment Fee:', 'from $3.20/order + $0.45/item'], ['Receiving:', '$12/pallet (compliant ASN)'], ['SLA:', 'Ship same business day by 2pm cutoff'], ['Integrations:', 'Shopify, Woo, Amazon (core)'], ['Support:', 'Email within 1 business day']]
+		},
+		{
+			icon: 'fa-chart-line', iconSize: 'w-6 md:w-6.5 xl:w-6 h-6 md:h-6.5 xl:h-6', title: 'Growth', desc: 'For new or seasonal brands getting fulfillment off the ground.', currency: '$', value: '2,500', suffix: '/month', cta: 'Get Started',
+			ids: { card: 89, icon: 90, svg: 91, title: 92, desc: 93, currency: 94, value: 95, suffix: 96, btn: 97, btnText: 98, li: 99, check: 100, checkSvg: 101, label: 102, text: 103 },
+			features: [['Monthly Orders:', '500–2,000'], ['Fulfillment Fee: from', '$2.80/order + $0.35/item'], ['Receiving:', '$10/pallet (compliant ASN)'], ['SLA:', 'Priority exception handling'], ['Integrations:', '50+ apps, returns portal included'], ['Support:', 'Success Manager (light)']]
+		},
+		{
+			icon: 'fa-layer-group', iconSize: 'w-6 md:w-6.5 xl:w-6 h-6 md:h-6.5 xl:h-6', title: 'Enterprise Plan', desc: 'Custom program for complex catalogs, B2B, and global scale.', currency: null, value: 'Custom', suffix: null, cta: 'Contact Sale',
+			ids: { card: 129, icon: 130, svg: 131, title: 132, desc: 133, value: 134, btn: 135, btnText: 136, li: 137, check: 138, checkSvg: 139, label: 140, text: 141 },
+			features: [['Monthly Orders:', '10,000+ or hybrid B2C/B2B'], ['Fulfillment Fee:', 'lane-based freight optimization'], ['Receiving:', 'Negotiated'], ['SLA:', 'Contracted OTIF, dock-to-stock ≤24h'], ['Integrations:', 'Shopify, Woo, Amazon (core)'], ['Support:', 'custom reporting & APIs']]
+		}
+	]
+section.section-home-warehouse-map-pricing(data-spec="warehouse-map-pricing-e0" class="relative")
+	.wmp-inner(data-spec="warehouse-map-pricing-e1" class="relative px-3.75 flex flex-col")
+		.wmp-divider(data-spec="warehouse-map-pricing-e2")
+		.wmp-map-head(data-spec="warehouse-map-pricing-e3" class="relative rem:mb-[-70px] md:rem:mb-[-110px] lg:rem:mb-[-200px] xl:rem:mb-[-281px] flex flex-col")
+			.wmp-subtitle.section-subtitle(data-spec="warehouse-map-pricing-e4") Warehouse Map
+			h2.wmp-title.wmp-map-title.section-title-ink.is-dark(data-spec="warehouse-map-pricing-e5" class="body-4 relative") Our Worldwide Warehouse Network
+		.wmp-map(data-spec="warehouse-map-pricing-e7" class="relative")
+			.wmp-map-ratio(class="img-ratio ratio:pt-[816_1420]")
+				+PugImg('./img/home/warehouse-map-pricing/img4-home.webp', 'shape')(data-spec="warehouse-map-pricing-e8")
+			each m in wmpMarkers
+				.wmp-marker-item(class=m.pos)
+					.wmp-marker(data-spec=wmpSpec(m.ids[0]) class="bg-primary-4 relative")
+					.wmp-tooltip
+						.wmp-tooltip-media
+							+PugImg('./img/home/warehouse-map-pricing/' + m.img + '.webp', m.img.replace('-39x39', ''))(data-spec=wmpSpec(m.ids[1]))
+						.wmp-tooltip-text(data-spec=wmpSpec(m.ids[2]) class="flex flex-col justify-center")
+							span(data-spec=wmpSpec(m.ids[3]) class="body-6 font-medium text-primary-4")= m.city
+							span(data-spec=wmpSpec(m.ids[4]) class="body-1 text-primary-10")= m.country
+		.wmp-pricing(data-spec="warehouse-map-pricing-e44" class="border-t border-primary-6 relative rem:pt-[70px] md:rem:pt-[110px] lg:pt-32 xl:pt-30 mt-3.75 md:mt-4.75 xl:mt-4.5 flex flex-col")
+			.wmp-pricing-head(class="flex flex-col items-center text-center")
+				.wmp-subtitle.section-subtitle(data-spec="warehouse-map-pricing-e45") Pricing Plans
+				h2.wmp-title.wmp-pricing-title.section-title-ink.is-dark(data-spec="warehouse-map-pricing-e46" class="body-4 relative") Choose a Plan That Fits Your Needs
+			.wmp-plans(data-spec="warehouse-map-pricing-e48" class="relative rem:mt-[50px] md:rem:mt-[80px] gap-y-6 md:gap-y-6.5 xl:gap-y-6 gap-x-6 md:gap-x-6.5 xl:gap-x-6")
+				each plan in wmpPlans
+					.wmp-plan(data-spec=wmpSpec(plan.ids.card) class="bg-white/95 border border-brand-silver-200 relative rounded-4 px-5 md:rem:px-[40px] py-7.5 md:rem:py-[40px]")
+						span.wmp-plan-icon(data-spec=wmpSpec(plan.ids.icon) class="bg-primary-4 mb-4 rounded-1 rem:w-[42px] md:rem:w-[48px] rem:h-[42px] md:rem:h-[48px]")
+							i(data-spec=wmpSpec(plan.ids.svg) class="fa-light " + plan.icon + " " + plan.iconSize)
+						h3(data-spec=wmpSpec(plan.ids.title) class="heading-1 text-primary-3 mb-1")= plan.title
+						.wmp-plan-desc(data-spec=wmpSpec(plan.ids.desc) class="body-1 text-primary-12 mb-5 md:rem:mb-[20px]")= plan.desc
+						.wmp-plan-price(class="flex items-baseline gap-2 mb-5")
+							if plan.currency
+								span(data-spec=wmpSpec(plan.ids.currency) class="rem:text-[35px] md:rem:text-[48px] font-medium tracking-[-0.041em] md:tracking-[-0.03em] leading-[1.25] text-primary-3")= plan.currency
+							span(data-spec=wmpSpec(plan.ids.value) class="rem:text-[35px] md:rem:text-[48px] font-medium tracking-[-0.041em] md:tracking-[-0.03em] leading-[1.25] text-primary-3")= plan.value
+							if plan.suffix
+								span(data-spec=wmpSpec(plan.ids.suffix) class="text-base leading-[1.5] text-primary-10")= plan.suffix
+						a.wmp-plan-btn.btn-swap(href="#" data-spec=wmpSpec(plan.ids.btn) class="text-base font-medium leading-[1.5] text-primary-3 bg-primary-7 border border-primary-1 relative rounded-2 px-6 md:px-6.5 xl:px-6 py-2.5 md:py-3.25 xl:py-3")
+							span.btn-swap-text(data-spec=wmpSpec(plan.ids.btnText) class="text-base font-medium leading-[1.5] relative")= plan.cta
+						ul.wmp-plan-features
+							each feature, f in plan.features
+								li(data-spec=f === 0 ? wmpSpec(plan.ids.li) : null class="gap-y-2 gap-x-2 flex items-center")
+									span.wmp-plan-check(data-spec=f === 0 ? wmpSpec(plan.ids.check) : null class="bg-brand-ice rounded-1 w-5 md:rem:w-[20px] h-5 md:rem:h-[20px] p-0.75")
+										i(data-spec=f === 0 ? wmpSpec(plan.ids.checkSvg) : null class="fa-regular fa-check w-full h-3.5")
+									span.wmp-plan-feature
+										span(data-spec=f === 0 ? wmpSpec(plan.ids.label) : null class="body-3 font-medium text-primary-3")= feature[0]
+										|  
+										span(data-spec=f === 0 ? wmpSpec(plan.ids.text) : null class="body-3 text-primary-3/70")= feature[1]

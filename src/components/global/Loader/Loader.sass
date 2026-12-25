@@ -1,0 +1,35 @@
+.loader
+	transition: all 1s
+	@apply fixed top-0 left-0 w-full h-screen bg-brand-silver-50 z-[999999]
+	&.is-hidden
+		@apply opacity-0 invisible pointer-events-none
+	&.is-instant
+		transition: none
+	.loader-text
+		@apply flex items-center justify-center w-full h-full rem:leading-[100px]
+	.loader-letter
+		filter: blur(0)
+		animation: loader-blur 1.5s linear infinite alternate
+		@apply inline-block mx-1.25 text-primary-4
+		&:nth-child(2)
+			animation-delay: .2s
+		&:nth-child(3)
+			animation-delay: .4s
+		&:nth-child(4)
+			animation-delay: .6s
+		&:nth-child(5)
+			animation-delay: .8s
+		&:nth-child(6)
+			animation-delay: 1s
+		&:nth-child(7)
+			animation-delay: 1.2s
+
+@keyframes loader-blur
+	0%
+		filter: blur(0)
+	100%
+		filter: blur(calc(4/1920*100rem))
+
+@media (prefers-reduced-motion: reduce)
+	.loader .loader-letter
+		animation: none

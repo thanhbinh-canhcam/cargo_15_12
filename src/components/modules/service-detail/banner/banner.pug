@@ -1,0 +1,20 @@
+//- Banner tiêu đề trang chi tiết dịch vụ: khung bo góc đáy, ảnh nền bãi xe tải,
+//- lớp phủ tối, H1 và breadcrumb căn giữa, dải mờ ở đáy. Ảnh nền là LCP nên
+//- nạp ngay (src + data-loaded), không chờ lozad.
+- var serviceDetailBannerBg = './img/service-detail/banner/bg-service.webp'
+section.section-service-detail-banner(class="relative pt-3.75 px-3.75" data-spec="banner-e0")
+	.service-detail-banner-inner(class="relative px-3.75 flex flex-col justify-center" data-spec="banner-e1")
+		+PugImg(serviceDetailBannerBg, '')(class="service-detail-banner-img" src=serviceDetailBannerBg data-loaded="true")
+		.service-detail-banner-overlay(data-spec="banner-e2")
+		.subpage-banner-glass
+			h1.service-detail-banner-title(class="heading-2 text-primary-1 lg:rem:max-w-[937px] relative pb-1.5" data-spec="banner-e3") Services Detail
+			nav.service-detail-banner-breadcrumb(class="flex flex-wrap justify-center" aria-label="Breadcrumb" data-spec="banner-e4")
+				.service-detail-banner-crumb(class="flex items-center" data-spec="banner-e5")
+					a.service-detail-banner-link(href="index.html" class="body-3 text-primary-1/70 relative transition-all duration-200" data-spec="banner-e6") Home
+					span(class="text-xs md:text-sm font-medium leading-[1.429] text-primary-1/70 mx-2" data-spec="banner-e7") /
+				.service-detail-banner-crumb(class="flex items-center")
+					a.service-detail-banner-link(href="service-list.html" class="body-3 text-primary-1/70 relative transition-all duration-200") Services
+					span(class="text-xs md:text-sm font-medium leading-[1.429] text-primary-1/70 mx-2") /
+				.service-detail-banner-crumb(class="flex items-center")
+					span.service-detail-banner-current(class="body-3 font-medium text-primary-1" aria-current="page") Services Detail
+		.service-detail-banner-mask(data-spec="banner-e12")

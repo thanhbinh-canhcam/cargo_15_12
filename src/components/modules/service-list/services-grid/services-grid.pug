@@ -1,0 +1,29 @@
+//- Lưới dịch vụ: nhãn có chấm nhấp nháy, tiêu đề tô màu theo cuộn (tách dòng
+//- trong src/js/service-list-services-grid.js), 3 hàng ô số + ô dịch vụ, hàng
+//- giữa đảo chiều. Rê chuột vào hàng thì ảnh trong ô số hiện dần và thu về cỡ thật.
+-
+	var servicesGridItems = [
+		{ number: '01', img: 'img3-service.webp', alt: 'img3-service', tag: 'Safe, Secure, and Scalable', title: 'Warehousing & Storage', desc: 'Store your inventory in climate-controlled, strategically located warehouses for faster delivery and maximum security.' },
+		{ number: '02', img: 'img2-service.webp', alt: 'img2-service', tag: 'Pick, Pack & Ship - Simplified', title: 'Order Fulfillment', desc: 'From receiving to packaging and shipping, we handle every step of your order fulfillment process with speed and accuracy.' },
+		{ number: '03', img: 'img1-service.webp', alt: 'img1-service', tag: 'Flexible Shipping Solutions', title: 'Freight & Transportation', desc: 'Enjoy optimized shipping options, discounted carrier rates, and reliable transportation for domestic and international deliveries.' }
+	]
+	var servicesGridSpec = (id, i) => (i === 0 ? `services-grid-${id}` : null)
+
+section.section-service-list-services-grid(class="relative rem:mt-[70px] md:rem:mt-[110px] lg:mt-32 xl:mt-30" data-spec="services-grid-e0")
+	.services-grid-inner(class="relative px-3.75 flex flex-col mx-auto xl:rem:max-w-[1326px]" data-spec="services-grid-e1")
+		.services-grid-label.section-subtitle(class="self-center mb-4.5 md:mb-6" data-spec="services-grid-e2") Our Services
+		h2.services-grid-title.section-title-ink.is-lines-flush-sm(class="body-4 relative text-center self-center w-fit rem:max-w-[310px] md:max-w-none lg:max-w-2xl xl:rem:max-w-[700px]" data-line-spec="services-grid-e3") Solutions to Keep Your Business Moving
+		.services-grid-list(class="rem:mt-[50px] md:mt-20")
+			each item, i in servicesGridItems
+				.services-grid-item(class=(i % 2 ? 'is-reverse md:flex-row-reverse ' : 'md:flex-row ') + (i ? 'mt-5 md:mt-6 ' : '') + 'relative gap-y-5 md:gap-y-0 gap-x-5 md:gap-x-0 -mx-3.75 flex flex-col md:flex-wrap transition-all duration-1000' data-spec=servicesGridSpec('e6', i))
+					.services-grid-col-media
+						.services-grid-media(class="bg-pattern-silver border border-brand-silver-200 relative rounded-4" data-spec=servicesGridSpec('e7', i))
+							.services-grid-photo
+								+PugImg(`./img/service-list/services-grid/${item.img}`, item.alt)(class="services-grid-photo-img")
+							span.services-grid-number(class="rem:text-[160px] md:rem:text-[300px] lg:rem:text-[400px] font-light tracking-[-0.06em] md:tracking-[-0.04em] lg:tracking-[-0.03em] leading-[0.662] text-primary-4/25 rem:bottom-[-15px] md:rem:bottom-[-25px] absolute -left-8.75 md:-left-16 lg:rem:left-[-85px]" data-spec=servicesGridSpec('e8', i))= item.number
+					.services-grid-col-content
+						.services-grid-box(class="bg-white border border-brand-silver-200 shadow-sm relative gap-y-7.5 md:gap-y-8 xl:gap-y-7.5 gap-x-7.5 md:gap-x-8 xl:gap-x-7.5 rounded-4 px-3.75 md:px-8 lg:px-15 xl:px-14 rem:py-[50px] md:py-15 xl:py-14 flex flex-col justify-between" data-spec=servicesGridSpec('e9', i))
+							.services-grid-tag(class="body-6 text-primary-4 bg-brand-ice border border-primary-4/15 font-medium rounded-2 px-3.75 md:px-6.5 xl:px-6 py-1.5 md:py-2.25" data-spec=servicesGridSpec('e10', i))= item.tag
+							.services-grid-text
+								h3.services-grid-name(class="heading-3 text-brand-navy mb-4.5 md:mb-6.5 xl:mb-6" data-spec=servicesGridSpec('e11', i))= item.title
+								.services-grid-desc(class="body-1 text-brand-ink-muted md:rem:max-w-[526px]" data-spec=servicesGridSpec('e12', i))= item.desc

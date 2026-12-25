@@ -1,0 +1,46 @@
+.section-home-shipment-tracking
+	@apply z-[1]
+	.shipment-inner
+		@apply w-full mx-auto px-3.75 xl:rem:max-w-[1326px]
+	.shipment-card
+		box-shadow: 0 20px 50px -16px rgba(11, 31, 58, 0.12)
+		@apply bg-white border border-brand-silver/70
+	.shipment-tab
+		@apply w-full md:w-auto md:flex-1 cursor-pointer
+		&::after
+			content: ""
+			height: calc(4/1920*100rem)
+			border-radius: calc(8/1920*100rem) calc(8/1920*100rem) 0 0
+			opacity: 0
+			@apply absolute inset-x-0 bottom-0 bg-brand-ember pointer-events-none transition-opacity duration-300
+		&.active::after
+			opacity: 1
+		&:not(.active)
+			.shipment-tab-text, .shipment-tab-icon
+				@apply text-primary-10
+	.shipment-tab-icon
+		@apply flex-center text-brand-navy
+		i
+			@apply flex-center rem:text-[18px]
+	.shipment-form
+		@apply hidden flex-col gap-3.75 md:gap-4 rem:mt-[40px] lg:flex-row
+		&.active
+			@apply flex
+	.shipment-field
+		transition: all 350ms ease
+		@apply flex items-center lg:flex-1 min-w-0 bg-brand-warm rounded-2 rem:h-[52px] md:rem:h-[58px] border border-brand-silver/70 focus-within:border-primary-4
+		&:hover
+			@apply border-primary-4/60
+	.shipment-label
+		@apply shrink-0 flex items-center h-full rem:px-[21px] border-r border-brand-silver/70 text-base font-medium text-brand-navy whitespace-nowrap
+	.shipment-input
+		@apply flex-1 min-w-0 h-full bg-transparent rem:px-[16px] text-base text-brand-ink outline-none placeholder:text-brand-silver-400
+		&[data-aos]:not(.aos-animate)
+			opacity: 1
+			visibility: hidden
+	.shipment-submit
+		box-shadow: theme('colors.white / 0.25') 0 calc(4/1920*100rem) calc(4/1920*100rem) 0 inset
+		transition: all 350ms ease-in-out
+		@apply flex-center shrink-0 rem:h-[50px] md:rem:h-[56px] lg:rem:w-[223px] rounded-2 bg-grad-blue-brand hocus:bg-grad-blue-brand-hover text-base font-medium text-primary-1
+		&:hover, &:focus-visible
+			box-shadow: theme('colors.white / 0.25') 0 calc(-4/1920*100rem) calc(4/1920*100rem) 0 inset

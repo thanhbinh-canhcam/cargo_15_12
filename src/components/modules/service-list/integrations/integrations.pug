@@ -1,0 +1,38 @@
+-
+	var integrationsFeatures = [
+		{ icon: 'fa-arrows-rotate', title: 'Real-time', text: 'Sync' },
+		{ icon: 'fa-arrow-pointer', title: 'One-click', text: 'Setup' },
+		{ icon: 'fa-lock', title: 'Secure', text: 'Rest API' }
+	]
+	var integrationsLogos = [
+		{ file: 'img16-service.webp', size: 'rem:w-[48px] rem:h-[29px]' },
+		{ file: 'img15-service.webp', size: 'rem:w-[40px] rem:h-[48px]' },
+		{ file: 'img14-service.webp', size: 'rem:w-[48px] rem:h-[48px]' },
+		{ file: 'img13-service.webp', size: 'rem:w-[56px] rem:h-[56px]' },
+		{ file: 'img12-service.webp', size: 'rem:w-[46px] rem:h-[48px]' },
+		{ file: 'img11-service.webp', size: 'rem:w-[46px] rem:h-[48px]' },
+		{ file: 'img10-service.webp', size: 'rem:w-[48px] rem:h-[48px]' }
+	]
+	var integrationsSlides = integrationsLogos.concat(integrationsLogos)
+
+section.section-service-list-integrations(class="relative -mt-4 pt-17.5 pb-17.5 md:rem:pt-[94px] md:pb-27.5 lg:rem:pt-[104px] lg:pb-30" data-spec="integrations-e0")
+	.integrations-inner(class="relative mx-auto rem:max-w-[1138px] px-3.75 flex flex-col" data-spec="integrations-e1")
+		.integrations-label.section-subtitle(class="self-center mb-4.5 md:mb-6" data-spec="integrations-e2") Integration
+		h2.integrations-title.section-title-ink.is-dark.is-lines-flush-sm(class="body-4 relative text-center mb-7.5 md:mb-10" data-spec="integrations-e3") Connect Your Marketplaces and #[span.whitespace-nowrap Back-Office] Tools Easily
+		.integrations-features(class="gap-y-3.75 md:gap-y-0 -mx-2.5 md:-mx-3.25 flex flex-wrap justify-center md:flex-nowrap mb-12.5 md:mb-20" data-spec="integrations-e5")
+			each item, i in integrationsFeatures
+				.integrations-feature(class="relative gap-x-2 flex items-center mx-2.5 md:mx-3" data-spec=`integrations-e${6 + i * 6}`)
+					span.integrations-feature-icon(class="bg-primary-3/[0.05] relative rounded-1 w-5 h-5 shrink-0 flex-center text-primary-2" data-spec=`integrations-e${7 + i * 6}`)
+						span(class="w-3.5 h-3.5 flex-center" data-spec=`integrations-e${8 + i * 6}`)
+							i(class=`fa-regular ${item.icon} w-full h-3.5 relative flex-center rem:text-[11px]` data-spec=`integrations-e${9 + i * 6}`)
+					span.integrations-feature-text
+						span(class="body-3 font-medium text-primary-3" data-spec=`integrations-e${10 + i * 6}`)= item.title
+						= ' '
+						span(class="body-3 text-primary-3/70" data-spec=`integrations-e${11 + i * 6}`)= item.text
+		.integrations-slider(class="w-full min-w-0")
+			.swiper
+				.swiper-wrapper(class="relative flex items-center" data-spec="integrations-e24")
+					each logo in integrationsSlides
+						.swiper-slide
+							a.integrations-logo(href="javascript:;")
+								+PugImg('./img/service-list/integrations/' + logo.file, '')(class=logo.size)

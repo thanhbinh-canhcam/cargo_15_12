@@ -1,0 +1,81 @@
+//- Thông tin liên hệ và form gửi yêu cầu: cột trái nhãn "Contact Us" chấm nhấp nháy,
+//- tiêu đề chữ gradient, hai ô email / điện thoại; cột phải khung form 2 tab
+//- (Request a Quote, Support Message). Ô chọn kiểu nice-select, đổi tab và mở
+//- danh sách do src/js/contact-contact-form.js điều khiển.
+-
+	var contactQuoteFields = [
+		{ label: 'Name', id: 'contact-quote-name', type: 'text', placeholder: 'Enter your name' },
+		{ label: 'E-mail', id: 'contact-quote-email', type: 'email', placeholder: 'Enter your email' },
+		{ label: 'Weight', id: 'contact-quote-weight', type: 'text', placeholder: 'Enter weight in kg' },
+		{ label: 'Service', id: 'contact-quote-service', select: ['Choose type of service', 'Choose type of service 1', 'Choose type of service 2'] },
+		{ label: 'Pickup City', id: 'contact-quote-pickup', full: true, select: ['Choose pickup city', 'Choose pickup city 1', 'Choose pickup city 2'] },
+		{ label: 'Delivery City', id: 'contact-quote-delivery', full: true, select: ['Choose delivery city', 'Choose delivery city 1', 'Choose delivery city 2'] }
+	]
+	var contactSupportFields = [
+		{ label: 'Name', id: 'contact-support-name', type: 'text', placeholder: 'Enter your name' },
+		{ label: 'E-mail', id: 'contact-support-email', type: 'email', placeholder: 'Enter your email' }
+	]
+
+mixin ContactFormField(field, spec)
+	- spec = spec || {}
+	.contact-form-field(class=field.full ? 'is-full' : undefined, data-spec=spec.field)
+		label.contact-form-label(for=field.id, data-spec=spec.label)=field.label
+		if field.select
+			+NiceSelect(field)
+		else
+			input.contact-form-input(id=field.id, type=field.type, name=field.id, placeholder=field.placeholder, data-spec=spec.input)
+
+section.section-contact-contact-form(class="relative" data-spec="contact-form-e0")
+	.contact-form-inner
+		.contact-form-row(class="relative px-3.75 flex flex-col xl:flex-row" data-spec="contact-form-e1")
+			.contact-form-info(class="relative pt-0 xl:rem:pt-[65px] rem:pb-[40px] md:rem:pb-[48px] xl:rem:pb-[63px] gap-y-8.75 md:rem:gap-y-[36px] xl:rem:gap-y-[50px] flex flex-col justify-between" data-spec="contact-form-e2")
+				.contact-form-heading(class="md:max-w-[520px] xl:rem:max-w-[350px] flex flex-col-reverse rem:gap-y-[12px] md:rem:gap-y-[18px]" data-spec="contact-form-e3")
+					h2.contact-form-title(class="text-40 md:text-64 font-medium tracking-[-0.03em] leading-[1] text-primary-1" data-spec="contact-form-e4") Count On Us For Answers
+					div
+						.contact-form-subtitle.section-subtitle(data-spec="contact-form-e5") Contact Us
+				.contact-form-items(class="relative rem:gap-y-[25px] gap-x-10 md:rem:gap-x-[40px] flex flex-wrap md:flex-nowrap" data-spec="contact-form-e6")
+					.contact-form-item(class="relative gap-y-3.75 gap-x-4 flex flex-wrap items-center md:flex-nowrap md:items-stretch" data-spec="contact-form-e7")
+						a.contact-form-icon(href="mailto:info@apexus.com" aria-label="E-mail Address" data-spec="contact-form-e8")
+							.contact-form-icon-inner(class="relative rounded-1" data-spec="contact-form-e9")
+								span.contact-form-icon-glyph(class="w-4 md:rem:w-[20px] h-4 md:rem:h-[20px]" data-spec="contact-form-e10")
+									i.fa-light.fa-envelope(class="w-full relative h-4 md:rem:h-[20px]" data-spec="contact-form-e11")
+						.contact-form-text(data-spec="contact-form-e12")
+							p.contact-form-label-text(class="body-1 text-brand-ink-muted" data-spec="contact-form-e13")
+								| E-mail Address
+								br
+								a.contact-form-link(href="mailto:info@apexus.com" class="body-1 font-medium text-brand-navy" data-spec="contact-form-e14") info@apexus.com
+					.contact-form-item(class="relative gap-y-3.75 gap-x-4 flex flex-wrap items-center md:flex-nowrap md:items-stretch" data-spec="contact-form-e15")
+						.contact-form-icon
+							.contact-form-icon-inner(class="relative rounded-1" data-spec="contact-form-e16")
+								span.contact-form-icon-glyph(class="w-4 md:rem:w-[20px] h-4 md:rem:h-[20px]" data-spec="contact-form-e17")
+									i.fa-light.fa-phone(class="relative" data-spec="contact-form-e18")
+						.contact-form-text(data-spec="contact-form-e19")
+							p.contact-form-label-text(class="body-1 text-brand-ink-muted" data-spec="contact-form-e20")
+								| Phone Number
+								br
+								a.contact-form-link(href="tel:123456789" class="body-1 font-medium text-brand-navy" data-spec="contact-form-e21") +123 – 456 – 789
+			.contact-form-box
+				.contact-form-tabs(class="rounded-4 p-2.5 md:p-4" data-spec="contact-form-e22")
+					.contact-form-tabs-nav(class="relative pb-0 md:pb-1.75 flex" role="tablist" data-spec="contact-form-e23")
+						span.contact-form-tab.is-active(class="text-base md:rem:text-[20px] font-medium leading-[1.2] relative p-2.5 md:p-3.5" role="tab" tabindex="0" aria-selected="true" aria-controls="contact-tab-quote" data-spec="contact-form-e24") Request a Quote
+						span.contact-form-tab(class="text-base md:rem:text-[20px] font-medium leading-[1.2] relative p-2.5 md:p-3.5" role="tab" tabindex="0" aria-selected="false" aria-controls="contact-tab-support" data-spec="contact-form-m1-trigger") Support Message
+						span.contact-form-tabs-nav-bg(class="w-full h-full absolute z-0" data-spec="contact-form-e26")
+					#contact-tab-quote.contact-form-pane.is-active(class="relative" role="tabpanel" data-spec="contact-form-e27")
+						form.contact-form-form(action="javascript:;")
+							.contact-form-grid
+								each field in contactQuoteFields
+									+ContactFormField(field)
+								.contact-form-actions
+									button.contact-form-submit.btn-swap(type="submit")
+										span.contact-form-submit-text.btn-swap-text Send Request
+					#contact-tab-support.contact-form-pane.is-alt(class="relative" role="tabpanel" data-spec="contact-form-m1-e0")
+						form.contact-form-form(action="javascript:;")
+							.contact-form-grid(data-spec="contact-form-m1-e1")
+								each field, i in contactSupportFields
+									+ContactFormField(field, i === 0 ? { field: 'contact-form-m1-e2', label: 'contact-form-m1-e3', input: 'contact-form-m1-e4' } : {})
+								.contact-form-message
+									label.contact-form-message-label(for="contact-support-message" data-spec="contact-form-m1-e8") Message
+									textarea.contact-form-textarea#contact-support-message(name="contact-support-message" placeholder="Write your message" data-spec="contact-form-m1-e9")
+								.contact-form-actions
+									button.contact-form-submit.btn-swap(type="submit" data-spec="contact-form-m1-e10")
+										span.contact-form-submit-text.btn-swap-text(data-spec="contact-form-m1-e11") Send Message

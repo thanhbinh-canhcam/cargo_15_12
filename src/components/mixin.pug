@@ -1,0 +1,236 @@
+//- Data dùng chung include ở đây: `block mixin` chạy trước `block main`, nên
+//- mảng và helper có mặt ở scope của mọi template.
+include ./data/products.pug
+include ./data/posts.pug
+
+mixin subscribeForm()
+	.subscribe
+		.subscribefrm
+			input.subscribeemail(type="text", placeholder="Nhập email của bạn...")
+			button.subscribebutton Gửi
+//- `&attributes` forwards every caller attribute, so a section can pass
+//- data-srcset / sizes / width / height for a CMS to fill in later. Pug merges
+//- the class attribute additively, so `.lozad` survives a caller-supplied class
+//- instead of being string-concatenated (which emitted "lozad undefined" when
+//- no class was passed).
+mixin PugImg(url="./img/1.jpg", alt="")
+	img.lozad(data-src=url, alt=alt)&attributes(attributes)
+//- Ô chọn kiểu nice-select: `field` = { id, label, select: [chữ mục] }, mục đầu là
+//- nhãn chờ (giá trị rỗng). Select gốc ẩn giữ giá trị khi gửi form; khối hiển thị do
+//- niceSelect() (src/js/nice-select.js) điều khiển, style ở common/NiceSelect.sass.
+mixin NiceSelect(field)
+	.nice-select
+		select.nice-select-native(id=field.id, name=field.id, tabindex="-1", aria-hidden="true")
+			each option, i in field.select
+				option(value=i === 0 ? '' : option)=option
+		.nice-select-box(tabindex="0", role="button", aria-haspopup="listbox", aria-expanded="false", aria-label=field.label)
+			span.nice-select-current=field.select[0]
+			i.fa-light.fa-chevron-down.nice-select-arrow
+		ul.nice-select-list(role="listbox")
+			each option, i in field.select
+				li.nice-select-option(class=i === 0 ? 'is-selected' : undefined, role="option", data-value=i === 0 ? '' : option)=option
+mixin btnViewAll(text="Xem thêm")
+	a(href="javascript:;" x-link class='btn-primary-2 btn ' + attributes.class)
+		span=text
+		img(src=imgButton, alt="", class="w-5 h-5 svg")
+mixin HeaderLanguageVertical()
+	ul 
+		li.wpml-ls-item
+			a(href="javascript:;") 
+				span.wpml-ls-native VN
+		ul 
+			li 
+				a(href="javascript:;") 
+					span EN
+mixin HeaderLanguageHorizontal()
+	ul 
+		li.wpml-ls-item
+			a(href="javascript:;") 
+				span.wpml-ls-native VN
+		li.wpml-ls-item
+			a(href="javascript:;") 
+				span.wpml-ls-native VN
+mixin BtnPrimary(text="")
+	a(href="javascript:;", class='btn-primary btn ' + attributes.class)
+		span=text
+mixin HeaderMenu()
+	.header-menu 
+		ul 
+			-var menu = ['Giới thiệu','Sản phẩm','Dự án', 'Dịch vụ','Thông tin','Tuyển dụng']
+			each item in menu
+				li.menu-item-has-children
+					a(href="javascript:;")=item
+mixin HeaderLanguage()
+	.header-language 
+		.header-language-active
+			ul 
+				li.wpml-ls-current-language
+					a(href="javascript:;") 
+						span.wpml-ls-native VN
+				ul 
+					li 
+						a(href="javascript:;") 
+							span EN
+		.header-language-list
+			ul
+				li.wpml-ls-current-language
+					a(href="javascript:;")
+						span.wpml-ls-native VN
+				ul
+					li
+						a(href="javascript:;")
+							span EN
+//- Thẻ sản phẩm dùng chung (home-3 tabs, collection, và trang sau này).
+//- Mặc định = đúng bản home-3 cũ: ảnh 3:2, panel "Xem chi tiết", 1 nút wishlist.
+//- Mọi thứ thêm đều opt-in qua `opts` hoặc field tuỳ chọn
+//- của `product` (tag) nên trang cũ không đổi hành vi.
+//- Cả 2 param đều có default `{}` nên `+ProductCard()` gọi trống vẫn render
+//- được (ảnh/tên/giá rơi về placeholder) — dùng cho markup tĩnh chưa có data.
+//- Style ở src/components/common/ProductCard.sass; khác biệt theo trang thì
+//- override từ section root (specificity 0,2,0 > 0,1,0).
+mixin ProductCard(product = {}, opts = {})
+	-
+		var o = opts || {};
+		var ratioClass = o.ratio || 'ratio:pt-[3_2]';
+		var name = product.name || 'Tên tranh';
+		var price = product.price || '0₫';
+		var ctaLabel = o.ctaLabel || 'Xem chi tiết';
+		var wishlistIcon = o.wishlistIcon || 'fa-bookmark';
+		var sizes = product.sizes && product.sizes.length ? product.sizes : null;
+		var mobileSheet = !!o.mobileSheet;
+		var mobileCtaLabel = o.mobileCtaLabel || 'Chọn kích thước';
+		//- `minimal`: bản rút gọn cho carousel "Better paired with" — chỉ ảnh, tên,
+		//- giá. Mặc định false nên home và collection giữ nguyên hành vi.
+		var minimal = !!o.minimal;
+	.product-card
+		.product-card-media
+			a.product-card-image(href="javascript:;", class=ratioClass)
+				+PugImg(product.img || './img/1.jpg', name)(class="img-full")
+				if !minimal
+					span.product-card-image-hover(class="-lg:hidden")
+						+PugImg(product.hoverImg || './img/1.jpg', '')(class="img-full")
+			if product.tag
+				span.product-card-tag= product.tag
+			//- `mobileSheet` keeps the panel in the DOM below lg so it can act as the
+			//- bottom-sheet; without it the panel stays desktop-hover-only, which is
+			//- the home-3 behaviour. `minimal` bỏ hẳn panel khỏi DOM.
+			if !minimal
+				.product-card-panel(class=mobileSheet ? false : '-lg:hidden')
+					p.product-card-add
+						if mobileSheet
+							span(class="-lg:hidden")= ctaLabel
+							span(class="lg:hidden")= mobileCtaLabel
+						else
+							| #{ctaLabel}
+		.product-card-info
+			.product-card-head
+				h3.product-card-title
+					a(href="javascript:;")= name
+				if !minimal
+					.product-card-actions
+						button.product-card-wishlist(type="button", aria-label="Lưu " + name, aria-pressed=o.wishlistToggle ? 'false' : false)
+							i(class="fa-light " + wishlistIcon)
+						if mobileSheet
+							button.product-card-mobile-add(type="button", aria-expanded="false", aria-label=mobileCtaLabel + " " + name, class="lg:hidden")
+								i.fa-light.fa-plus
+			p.product-card-price= price
+//- Một ô trong nhóm chọn thuộc tính. `input[type=radio]` thật chứ KHÔNG phải
+//- button[aria-pressed]: trình duyệt lo sẵn luật một-lựa-chọn-mỗi-nhóm và mũi
+//- tên chuyển giữa các ô, nên không phải viết một dòng JS bàn phím nào.
+//- sr-only chứ không display:none — display:none làm input rơi khỏi thứ tự Tab
+//- và Space không đổi được state. Cùng khuôn với .facets-drawer__input.
+//- `ns`/`name` tách id và nhóm radio cho bản thứ hai của cùng một thuộc tính
+//- (buybar), trong khi `data-group` giữ nguyên key để JS đồng bộ hai nơi.
+mixin ProductOptionInput(opt, item, i)
+	-
+		var ns = opt.ns || opt.key;
+		var groupName = opt.name || ('pd-' + opt.key);
+	if opt.media
+		//- Wrapper chỉ để neo icon kính lúp. Anchor PHẢI là anh em của label, không
+		//- được nằm trong nó: click vào <a> bên trong <label> sẽ tick luôn radio.
+		.product-detail-media-item
+			+ProductOptionLabel(opt, item, i, ns, groupName)
+			if item.album && item.album.length
+				a.product-detail-media-zoom(href=item.album[0], data-fancybox=item.group, data-caption=item.caption, aria-label='Xem ảnh khung ' + item.label)
+					i.fa-light.fa-magnifying-glass-plus
+				//- Ảnh còn lại nạp vào cùng album qua anchor ẩn, đúng cách frame-card
+				//- ở trang Khung đang làm.
+				each src in item.album.slice(1)
+					a.product-detail-media-extra.hidden(href=src, data-fancybox=item.group, data-caption=item.caption, aria-hidden="true", tabindex="-1")
+	else
+		+ProductOptionLabel(opt, item, i, ns, groupName)
+
+//- Tách riêng để nhánh media và nhánh chữ dùng chung một markup label: input và
+//- .product-detail-media-box / .product-detail-size-box phải là anh em KỀ NHAU,
+//- selector `:checked + …` và `:focus-visible + …` phụ thuộc vào đó.
+mixin ProductOptionLabel(opt, item, i, ns, groupName)
+	label.product-detail-size(for=ns + '-' + i)
+		input.product-detail-option-input(type="radio", id=ns + '-' + i, name=groupName, data-group=opt.key, value=item.label, checked=(i === opt.active), class="sr-only")
+		if opt.media
+			span.product-detail-media-box
+				//- Width thuộc về .product-detail-media-box, KHÔNG đặt lên thẻ
+				//- .img-ratio (§5). Ảnh khung vuông (~1242×1243) nên tỉ lệ 1_1.
+				if item.img
+					span(class="img-ratio ratio:pt-[1_1]")
+						//- Truyền thẳng `src` cạnh data-src, đúng cách productDetail.pug
+						//- đang làm cho ảnh gallery đầu tiên: đây là thumbnail ~82px,
+						//- luôn nằm trong khung nhìn ở cột sticky, nên hoãn tải không
+						//- được lợi gì mà lại phụ thuộc lozad.
+						+PugImg(item.img, item.alt)(src=item.img)
+				else
+					span.product-detail-media-blank(class="img-ratio ratio:pt-[1_1]", aria-hidden="true")
+				span.product-detail-media-cap
+					= item.label
+					if item.sub
+						span.product-detail-media-sub= item.sub
+		else
+			span.product-detail-size-box= item.short
+//- Nhóm chọn thuộc tính sản phẩm trên trang chi tiết: Material, Size, Frame.
+//- opt  = { key, legend, label, guide, media, active, items, ns, name }
+//- item = { label, short, sub, img, alt }
+//- `media: true` -> hàng ô ảnh cuộn ngang bằng Swiper (§1: dùng thư viện đã cài,
+//- không tự viết cuộn). Ngược lại là hàng ô chữ xếp flex-wrap.
+mixin ProductOption(opt)
+	fieldset.product-detail-options(data-option=opt.key)
+		legend(class="sr-only")= opt.legend
+		if !opt.bare
+			.product-detail-option-head
+				p.product-detail-option-title
+					| #{opt.label}:&nbsp;
+					span.product-detail-option-value(data-value=opt.key)= opt.items[opt.active].label
+				//- Có guideHref -> link điều hướng (trang Khung). Không có -> nút tĩnh
+				//- như cũ, giữ nguyên cho nhóm size.
+				if opt.guideHref
+					a.product-detail-option-guide(href=opt.guideHref)= opt.guide
+				else if opt.guide
+					button.product-detail-option-guide(type="button")= opt.guide
+		if opt.media
+			.product-detail-rail
+				.swiper
+					.swiper-wrapper
+						each item, i in opt.items
+							.swiper-slide
+								+ProductOptionInput(opt, item, i)
+				button.product-detail-rail-next(type="button", aria-label='Xem thêm ' + opt.label)
+					i.fa-light.fa-angle-right
+		else
+			ul.product-detail-size-list
+				each item, i in opt.items
+					li
+						+ProductOptionInput(opt, item, i)
+//- Thẻ bài viết dùng chung, đọc từ data/posts.pug (blogPosts).
+//- opts.variant: 'grid' (mặc định, lưới Blog trang chủ, ảnh thumb 360:259)
+//- hoặc 'list' (danh sách tin, ảnh lớn đổi tỉ lệ theo mốc).
+//- opts.spec: { link, img, tags, tag, title } là data-spec, chỉ truyền ở thẻ đầu.
+mixin NewsCard(post = {}, opts = {})
+	- var isList = opts.variant === 'list'
+	- var spec = opts.spec || {}
+	- var ratio = isList ? 'ratio:pt-[400_360] md:ratio:pt-[616_738] lg:ratio:pt-[616_645] xl:ratio:pt-[616_856]' : 'ratio:pt-[259_360]'
+	article.news-card(class=isList ? 'news-card-list' : null)
+		a.news-card-thumb(href=post.url, class="img-ratio " + ratio, aria-label=post.title, data-spec=spec.link)
+			+PugImg(isList ? post.img : post.thumb, post.alt)(data-spec=spec.img)
+		.news-card-tags(data-spec=spec.tags)
+			a.news-card-tag(href=post.tagUrl, data-spec=spec.tag)= post.readTime
+			a.news-card-tag(href=post.tagUrl)= post.category
+		h3.news-card-title
+			a(href=post.url, data-spec=spec.title)= post.title

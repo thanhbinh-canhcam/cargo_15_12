@@ -1,0 +1,19 @@
+extends ./_layout/_default.pug
+
+block var
+	- var title = "Trang chủ"
+	- var bodyClass = 'home-page'
+block main
+	include ../components/modules/home/banner/banner
+	include ../components/modules/home/shipment-tracking/shipment-tracking
+	include ../components/modules/home/services/services
+	include ../components/modules/home/brand-logos/brand-logos
+	include ../components/modules/home/mission-quote/mission-quote
+	include ../components/modules/home/about-stats/about-stats
+	include ../components/modules/home/awards/awards
+	include ../components/modules/home/how-it-works/how-it-works
+	include ../components/modules/home/portfolio/portfolio
+	include ../components/modules/home/integrations/integrations
+	include ../components/modules/home/warehouse-map-pricing/warehouse-map-pricing
+	include ../components/modules/home/testimonials/testimonials
+	include ../components/modules/home/blog/blog

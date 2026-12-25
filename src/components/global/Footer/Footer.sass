@@ -1,0 +1,312 @@
+@keyframes icon-bounce_footer
+	0%, 20%, 50%, 80%, 100%
+		transform: translateY(0)
+	40%
+		transform: translateY(calc(-6/1920*100rem))
+	60%
+		transform: translateY(calc(-3/1920*100rem))
+
+.footer
+	@apply relative block
+	.footer-contact
+		@apply bg-pattern-light relative
+	.footer-contact-media
+		@apply absolute inset-0 overflow-hidden opacity-[0.03] pointer-events-none
+		img
+			@apply block w-full h-full object-cover
+		.footer-contact-bg-pc
+			@apply hidden md:block
+		.footer-contact-bg-mb
+			@apply block md:hidden
+	.footer-contact-bg
+		@apply w-full h-full
+	.footer-contact-inner
+		@apply relative z-1 mx-auto xl:rem:max-w-[1326px] rem:pt-[70px] md:rem:pt-[110px] lg:rem:pt-[119px] rem:pb-[70px] md:rem:pb-[110px] lg:rem:pb-[121px] flex flex-col
+	.footer-contact-row
+		@apply relative px-3.75 flex flex-col xl:flex-row
+	.footer-contact-info
+		@apply relative pt-0 xl:rem:pt-[65px] rem:pb-[50px] md:rem:pb-[70px] xl:rem:pb-[63px] gap-y-8.75 md:rem:gap-y-[50px] flex flex-col justify-between xl:rem:w-[531px] xl:shrink-0
+	.footer-contact-heading
+		@apply relative flex flex-col
+	.footer-contact-subtitle
+		@apply self-start
+	.footer-contact-title
+		@apply rem:mt-[12px] md:rem:mt-[18px]
+		@screen -md
+			@apply leading-[0]
+	.footer-contact-title-line
+		background-image: linear-gradient(to right, rgb(11, 31, 58) 50%, rgba(11, 31, 58, 0.45) 50%)
+		background-size: 200% 100%
+		background-position: 100% 0
+		-webkit-background-clip: text
+		@apply body-36 relative inline text-transparent bg-clip-text
+		@screen -md
+			&+.footer-contact-title-line
+				@apply leading-[1.025]
+		@screen md
+			@apply block
+			&+.footer-contact-title-line
+				@apply rem:-mt-[16px]
+	.footer-contact-items
+		@apply relative rem:gap-y-[25px] gap-x-10 md:rem:gap-x-[40px] flex flex-wrap md:flex-nowrap
+	.footer-contact-item
+		@apply relative gap-y-3.75 gap-x-4 flex flex-wrap items-center w-full md:w-auto md:flex-nowrap md:items-stretch
+	.footer-contact-icon
+		transition: all .25s cubic-bezier(0.645, 0.045, 0.355, 1)
+		@apply block shrink-0 text-primary-4 hocus:text-brand-navy hocus:border-primary-4
+	.footer-contact-icon-inner
+		@apply bg-white border border-brand-silver/80 relative rounded-1 flex-center w-10 h-10 md:w-12 md:h-12
+	.footer-contact-icon-glyph
+		@apply flex-center text-primary-4 w-4 md:rem:w-[20px] h-4 md:rem:h-[20px]
+		i
+			@apply w-full relative flex-center h-4 md:rem:h-[20px] rem:text-[16px] md:rem:text-[20px] leading-none
+	.footer-contact-label
+		@apply body-1 text-brand-ink-muted
+	.footer-contact-link
+		transition: all .25s cubic-bezier(0.645, 0.045, 0.355, 1)
+		@apply body-1 font-medium text-brand-navy hocus:text-primary-4
+		+hover-underline(calc(100% - 1px), currentColor)
+	.footer-contact-form
+		@apply relative rem:pl-[2px] xl:flex-1
+	.footer-tabs
+		background-image: linear-gradient(180deg, #FFFFFF 0%, #F9FAFB 100%)
+		box-shadow: 0 24px 48px -16px rgba(11, 31, 58, 0.12), 0 0 0 1px rgba(195, 202, 211, 0.85)
+		@apply relative rounded-4 p-2.5 md:p-4
+		&.is-alt
+			.footer-tabs-nav-bg
+				background-image: none
+				@apply rounded-tl-none rounded-tr-3
+	.footer-tabs-nav
+		@apply relative pb-0 md:pb-1.75 flex border-b border-brand-silver/70
+	.footer-tabs-nav-bg
+		@apply w-full h-full absolute inset-0 z-0 pointer-events-none rounded-tl-3 opacity-0
+	.footer-tab-title
+		@apply text-base md:rem:text-[20px] font-medium leading-[1.2] text-brand-ink-muted relative z-1 p-2.5 md:p-3.5 w-1/2 text-center cursor-pointer select-none transition-colors duration-300 hocus:text-brand-navy
+		&::after
+			content: ''
+			background-image: linear-gradient(270deg, rgba(228, 87, 46, 0) 3.98%, rgba(228, 87, 46, 0.95) 49.67%, rgba(228, 87, 46, 0) 95.35%)
+			@apply absolute left-0 right-0 bottom-0 h-[2px] opacity-0 transition-opacity duration-300 pointer-events-none
+		&.is-active
+			@apply text-brand-navy font-semibold
+			&::after
+				@apply opacity-100
+	.footer-tab-pane
+		@apply relative hidden rem:pt-[33px] md:rem:pt-[57px] px-2.5 md:px-8 rem:pb-[40px] md:pb-16
+		&::after
+			content: none
+		&.is-alt::after
+			content: none
+		&.is-active
+			@apply block
+	.footer-form
+		@apply relative z-1
+		&.invalid, &.failed
+			.footer-form-grid
+				@apply gap-y-7
+		.wpcf7-not-valid-tip
+			@apply absolute left-0 top-full mt-1 text-xs leading-[1.3] text-optional-3 pointer-events-none
+		.wpcf7-response-output
+			margin: 1rem 0 0 !important
+			padding: 0.75rem 1rem !important
+			border-width: 1px !important
+			@apply rounded-2 text-sm leading-[1.4] text-center bg-brand-silver-50 text-brand-navy border-brand-silver-300
+		&.invalid .wpcf7-response-output,
+		&.failed .wpcf7-response-output,
+		&.aborted .wpcf7-response-output,
+		&.spam .wpcf7-response-output
+			border-color: theme('colors.optional.3 / 0.6') !important
+			background-color: theme('colors.optional.3 / 0.1') !important
+			color: theme('colors.optional.3') !important
+		&.sent .wpcf7-response-output
+			border-color: theme('colors.success') !important
+			background-color: theme('colors.success / 0.2') !important
+			color: theme('colors.primary.1') !important
+	.footer-form-grid
+		@apply grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-4 items-start
+	.footer-form-field
+		@apply relative bg-brand-silver-50 border border-brand-silver-200 focus-within:border-primary-4 rounded-2 flex items-center min-w-0
+		&.is-full
+			@apply md:col-span-2
+		.wpcf7-form-control-wrap
+			@apply relative block flex-1 min-w-0
+		.nice-select .wpcf7-form-control-wrap
+			@apply static
+	.footer-form-label
+		@apply shrink-0 whitespace-nowrap text-sm md:rem:text-[16px] font-medium leading-[1.5] text-brand-navy border-r border-brand-silver-200 px-3 md:rem:px-[20px] py-2
+	.footer-form-input
+		transition: all .3s cubic-bezier(0.4, 0, 1, 1)
+		@apply bg-transparent relative w-full flex-1 min-w-0 rem:h-[50px] md:h-15 xl:h-14 px-4 py-2 rounded-r-2 text-brand-ink placeholder:text-brand-silver-400 border-0 hocus:border-primary-4
+	.footer-form-message
+		@apply relative md:col-span-2
+		.wpcf7-form-control-wrap
+			@apply block w-full
+	.footer-form-message-label
+		@apply text-sm md:rem:text-[16px] font-medium leading-[1.5] text-brand-navy absolute z-1 top-4 left-5 md:rem:left-[20px]
+	.footer-form-textarea
+		transition: all .3s cubic-bezier(0.4, 0, 1, 1)
+		@apply block bg-brand-silver-50 relative rem:pt-[50px] md:rem:pt-[63px] pb-2 rounded-2 w-full rem:h-[175px] md:rem:h-[200px] px-4 resize-none text-brand-ink placeholder:text-brand-silver-400 border border-brand-silver-200 focus:border-primary-4 hocus:border-primary-4
+	.footer-form-actions
+		@apply md:col-span-2
+	.footer-form-submit
+		box-shadow: rgba(255, 255, 255, 0.25) 0px calc(4/1920*100rem) calc(4/1920*100rem) 0px inset
+		transition: all .3s cubic-bezier(0.46, 0.23, 1, 1)
+		@apply text-base font-medium leading-[1.5] text-primary-1 bg-brand-ember hocus:bg-brand-ember-hover relative overflow-hidden flex-center mt-3.5 md:mt-6.5 xl:mt-6 rounded-2 w-full h-12 md:rem:h-[48px] px-6 md:px-6.5 xl:px-6 py-3
+	.footer-form-submit-text
+		@apply block text-base font-medium leading-[1.5] text-primary-1
+	.footer-main
+		background-image: linear-gradient(155deg, #133970 0%, #0B1F3A 58%, #071529 100%)
+		@apply relative border-t border-white/10 text-brand-silver
+	.footer-main-inner
+		@apply mx-auto xl:rem:max-w-[1326px] flex flex-col
+	.footer-divider
+		background-image: linear-gradient(270deg, rgba(195, 202, 211, 0) 3.98%, rgba(195, 202, 211, 0.35) 49.67%, rgba(195, 202, 211, 0) 95.35%)
+		@apply w-full h-[1px]
+	.footer-main-top
+		@apply relative px-3.75 rem:my-[70px] md:rem:my-[110px] lg:my-32 xl:my-30 flex flex-col lg:flex-row
+	.footer-brand
+		@apply flex flex-col items-start shrink-0 lg:rem:w-[320px] xl:rem:w-[360px]
+	.footer-logo
+		transition: all .25s cubic-bezier(0.645, 0.045, 0.355, 1)
+		@apply block self-start shrink-0 text-white
+	.footer-logo-img
+		filter: brightness(0) invert(1)
+		@apply block h-auto rem:max-w-[170px] md:rem:max-w-[180px] xl:max-w-none xl:rem:w-[210px]
+	.footer-office
+		@apply mt-6 md:mt-7 flex flex-col gap-y-2.5
+	.footer-office-name
+		@apply body-1 font-semibold text-white
+	.footer-office-list
+		@apply flex flex-col gap-y-2 list-none p-0 m-0
+	.footer-office-item
+		@apply flex items-start gap-x-2.5 body-1 text-brand-silver
+		a
+			@apply text-brand-silver hover:text-white
+			+hover-underline(calc(100% - 1px), currentColor)
+	.footer-office-icon
+		@apply shrink-0 rem:mt-[3px] text-brand-ember rem:text-[16px] w-4 text-center
+	.footer-office-text
+		@apply leading-[1.5]
+	.footer-office-link
+		transition: color .25s cubic-bezier(0.645, 0.045, 0.355, 1)
+		@apply text-brand-silver hocus:text-white
+		+hover-underline(calc(100% - 1px), currentColor)
+	.footer-menus
+		@apply relative rem:pt-[50px] md:rem:pt-[70px] lg:pt-0 pl-0 lg:rem:pl-[64px] xl:rem:pl-[120px] flex flex-wrap md:flex-nowrap lg:flex-1
+	.footer-menu
+		@apply relative flex flex-col w-full md:w-[30%]
+		&+.footer-menu
+			@apply ml-0 my-8.75 md:my-0 md:w-[29%]
+	.footer-menu-heading
+		@apply body-1 font-semibold text-white
+	.footer-menu-body
+		@apply mt-5 md:mt-8
+	.footer-menu-link,
+	.footer-policy-link,
+	.footer-menu-list li a
+		transition: all .25s cubic-bezier(0.645, 0.045, 0.355, 1)
+		@apply relative text-brand-silver hocus:text-white hocus:border-white
+		&::after
+			content: ''
+			border-bottom: 1px solid currentColor
+			transition: all .35s ease
+			@apply absolute left-0 bottom-0 w-0 pointer-events-none
+		&:hover::after,
+		&:focus::after,
+		&.current-menu-item::after,
+		&.current-menu-parent::after,
+		&.current-menu-ancestor::after,
+		&.current_page_item::after,
+		&.current_page_parent::after,
+		&.current_page_ancestor::after,
+		&.is-active::after
+			@apply w-full
+		&.current-menu-item,
+		&.current-menu-parent,
+		&.current-menu-ancestor,
+		&.current_page_item,
+		&.current_page_parent,
+		&.current_page_ancestor,
+		&.is-active
+			@apply text-white border-white
+	.footer-menu-list
+		li
+			&.current-menu-item,
+			&.current-menu-parent,
+			&.current-menu-ancestor,
+			&.current_page_item,
+			&.current_page_parent,
+			&.current_page_ancestor,
+			&.is-active
+				> a
+					@apply text-white border-white
+					&::after
+						@apply w-full
+	.footer-menu-link
+		@apply body-1 font-medium leading-[2.5]
+	.footer-newsletter
+		@apply relative pl-0 md:pl-0.75 flex flex-col w-full md:w-[41%]
+	.footer-newsletter-title
+		@apply heading-1 font-secondary text-white mt-6 md:mt-10
+	.footer-newsletter-desc
+		@apply body-3 text-brand-silver mt-2
+	.footer-newsletter-form
+		@apply mt-6
+	.footer-newsletter-field
+		@apply relative
+	.footer-newsletter-label
+		@apply block mb-1.25
+	.footer-newsletter-input
+		transition: all .3s cubic-bezier(0.4, 0, 1, 1)
+		@apply block bg-white/10 w-full relative pr-14 md:rem:pr-[55px] pl-4 rounded-2 rem:h-[50px] md:h-15 xl:h-14 py-1 md:py-2.25 text-white placeholder:text-brand-silver/75 border border-white/20 hocus:border-white/50 focus:border-white/60
+	.footer-newsletter-submit
+		box-shadow: rgba(255, 255, 255, 0.25) 0px calc(4/1920*100rem) calc(4/1920*100rem) 0px inset
+		transition: all .3s cubic-bezier(0.46, 0.23, 1, 1)
+		@apply text-base font-medium leading-[1.5] text-primary-1 bg-brand-ember hocus:bg-brand-ember-hover top-1/2 rem:right-[5px] md:rem:right-[8px] absolute overflow-hidden rounded-2 w-10 md:rem:w-[40px] h-10 md:rem:h-[40px] -translate-y-1/2 flex justify-center items-center focus-visible:bg-white focus-visible:outline-none
+		&:hover
+			.footer-newsletter-submit-text
+				@apply opacity-0
+			.footer-newsletter-arrow
+				@apply translate-x-full
+				&.is-next
+					@apply opacity-100 -translate-x-1/2
+	.footer-newsletter-submit-text
+		transition: all .35s ease
+		@apply sr-only
+	.footer-newsletter-arrow
+		transition: all .35s ease
+		@apply top-1/2 left-1/2 absolute flex-center w-5 md:w-6.5 xl:w-6 h-5 md:h-6.5 xl:h-6 -translate-x-1/2 -translate-y-1/2 rem:text-[20px] md:rem:text-[26px] xl:rem:text-[24px] leading-none text-primary-1
+		&.is-next
+			@apply opacity-0 -translate-x-[200%]
+	.footer-bottom-wrap
+		@apply px-3.75
+	.footer-bottom
+		@apply border-t border-white/15 relative gap-y-3.75 md:gap-y-0 rem:gap-x-[25px] md:gap-x-0 py-5 md:py-7.5 xl:py-7 flex flex-col md:flex-row md:items-center md:justify-between
+	.footer-policies
+		@apply relative gap-y-2.5 gap-x-6 md:gap-x-6.5 xl:gap-x-6 flex flex-wrap md:flex-nowrap
+	.footer-policy-link
+		@apply body-1
+	.footer-copyright
+		@apply xl:rem:mr-[60px]
+	.footer-copyright-text
+		@apply body-1 text-brand-silver
+	.footer-copyright-link
+		transition: all .25s cubic-bezier(0.645, 0.045, 0.355, 1)
+		@apply body-1 text-brand-silver hocus:text-white
+	.footer-to-top
+		@apply gap-y-2 gap-x-2 flex flex-row-reverse items-center self-start md:self-auto
+	.footer-to-top-icon
+		@apply flex-center shrink-0 text-brand-ember rem:w-[24px] h-6 md:h-6.5 xl:h-6
+		i
+			animation: icon-bounce_footer 2s linear infinite
+			@apply w-full relative flex-center h-6 md:h-6.5 xl:h-6 rem:text-[22px] leading-none
+	.footer-to-top-text
+		@apply text-base font-medium leading-[1.5] text-white
+
+	.footer-divider
+		background-image: linear-gradient(270deg, rgba(195, 202, 211, 0) 3.98%, rgba(195, 202, 211, 0.35) 49.67%, rgba(195, 202, 211, 0) 95.35%)
+		@apply w-full h-[1px]
+
+@media (prefers-reduced-motion: reduce)
+	.footer
+		.footer-to-top-icon i
+			animation: none

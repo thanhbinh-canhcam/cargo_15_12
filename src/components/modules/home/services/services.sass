@@ -1,0 +1,77 @@
+.section-home-services
+	@apply bg-pattern-flight rem:py-[70px] md:rem:py-[110px] lg:py-30
+	.services-inner
+		@apply w-full mx-auto xl:rem:max-w-[1326px]
+	.services-head
+		@apply flex flex-col items-center text-center
+	.services-title
+		@apply mt-4 md:mt-6 w-full rem:max-w-[305px] md:rem:max-w-[720px]
+		.fill-line
+			width: fit-content
+			@apply relative mx-auto
+	.services-list
+		@apply flex flex-col gap-y-4 md:gap-y-5 rem:mt-[40px] md:rem:mt-[60px]
+	.services-media-col
+		@apply flex px-3.75 md:pl-3.75 md:pr-2.5 md:w-4/12
+	.services-card-col
+		@apply flex px-3.75 md:pl-2.5 md:pr-3.75 md:w-8/12
+	.is-reverse
+		.services-media-col
+			@apply md:pl-2.5 md:pr-3.75
+		.services-card-col
+			@apply md:pl-3.75 md:pr-2.5
+	.services-media
+		@apply w-full overflow-hidden rem:h-[180px] md:h-auto xl:rem:min-h-[220px]
+	.services-media-img
+		opacity: 0
+		transform: scale(1.1)
+		transition: opacity 0.6s ease, transform 0.6s ease
+		@apply absolute inset-0
+		@screen -md
+			opacity: 1
+			transform: scale(1)
+		&::after
+			content: ""
+			transition: opacity 0.5s ease
+			@apply absolute inset-0 bg-brand-navy/25 pointer-events-none
+			@screen -md
+				opacity: 0
+		img
+			@apply w-full h-full object-cover
+			
+	.services-num
+		background-image: linear-gradient(180deg, #6E7B8B 0%, #A9B4C2 42%, #C3CAD3 75%, #E5E9EF 100%)
+		-webkit-background-clip: text
+		background-clip: text
+		-webkit-text-fill-color: transparent
+		filter: drop-shadow(0 2px 6px rgba(11, 31, 58, 0.08))
+		transition: opacity 0.5s ease
+		@apply whitespace-nowrap leading-[0.82] rem:left-[-12px] rem:bottom-[-18px] rem:text-[130px] md:rem:left-[-24px] md:rem:bottom-[-32px] md:rem:text-[190px] lg:rem:left-[-32px] lg:rem:bottom-[-40px] lg:rem:text-[230px] tracking-[-0.05em]
+		@screen -md
+			opacity: 0.45
+	.services-row
+		&:hover, &:focus-within
+			.services-media-img
+				opacity: 1
+				transform: scale(1)
+				&::after
+					opacity: 0
+			.services-num
+				opacity: 0.35
+	.services-card
+		box-shadow: 0 14px 36px -14px rgba(11, 31, 58, 0.1)
+		@apply w-full xl:rem:min-h-[220px] bg-white border border-brand-silver-200 transition-all duration-300 hover:border-primary-4/35 justify-center gap-y-3.5 px-5 py-6 md:px-10 md:py-8 xl:px-12 xl:py-8
+		&::before
+			content: ""
+			background-image: url('../img/home/services/overlay.jpg')
+			@apply absolute inset-0 bg-no-repeat bg-cover pointer-events-none rounded-4 opacity-[0.1]
+		&>*
+			@apply relative
+	.services-tag
+		@apply self-start bg-brand-warm border-brand-silver/80 text-primary-4 #{!important}
+.services-body
+	@apply my-0
+	h3
+		@apply mb-2.5 md:mb-3
+	a
+		+hover-underline(calc(100% - 1px), currentColor)

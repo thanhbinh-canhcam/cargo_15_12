@@ -1,0 +1,16 @@
+//- Banner tiêu đề trang Services: khung bo góc đáy cách mép, ảnh nền xe tải,
+//- lớp phủ tối, H1 hiện bằng fadeInUp lúc tải, breadcrumb căn giữa, dải mờ
+//- blur ở đáy. Ảnh nền đặt bằng background trong banner.sass: từ xl site mẫu
+//- ghim nền theo màn (background-attachment fixed), thẻ img không làm được.
+section.section-service-list-banner(class="relative pt-3.75 px-3.75" data-spec="banner-e0")
+	.service-list-banner-inner(class="relative px-3.75 flex flex-col justify-center" data-spec="banner-e1")
+		.service-list-banner-overlay(data-spec="banner-e2")
+		.subpage-banner-glass
+			h1.service-list-banner-title(class="heading-2 text-primary-1 lg:rem:max-w-[937px] relative pb-1.5" data-spec="banner-e3") Services Grid
+			nav.service-list-banner-breadcrumb(class="flex flex-wrap justify-center" aria-label="Breadcrumb" data-spec="banner-e4")
+				.service-list-banner-crumb(class="flex items-center" data-spec="banner-e5")
+					a.service-list-banner-link(href="index.html" class="body-3 text-primary-1/70 relative" data-spec="banner-e6") Home
+					span(class="text-xs md:text-sm font-medium leading-[1.429] text-primary-1/70 mx-2" data-spec="banner-e7") /
+				.service-list-banner-crumb(class="flex items-center")
+					span.service-list-banner-current(class="body-3 font-medium text-primary-1" aria-current="page") Services Grid
+		.service-list-banner-mask(data-spec="banner-e9")

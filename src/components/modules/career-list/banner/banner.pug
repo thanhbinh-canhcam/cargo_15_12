@@ -1,0 +1,17 @@
+//- Banner tiêu đề trang Career: khung bo góc đáy cách mép, ảnh nền nhân viên kho,
+//- lớp phủ tối, H1 hiện bằng fadeInUp lúc tải, breadcrumb căn giữa, dải mờ blur
+//- ở đáy. Ảnh nền đặt bằng background trong banner.sass: từ xl site mẫu ghim nền
+//- theo màn (background-attachment fixed, ảnh đo khớp ở 1920 là cỡ gốc, lệch
+//- -14px theo màn), thẻ img không làm được.
+section.section-career-list-banner(class="relative pt-3.75 px-3.75" data-spec="banner-e0")
+	.career-list-banner-inner(class="relative px-3.75 flex flex-col justify-center" data-spec="banner-e1")
+		.career-list-banner-overlay(data-spec="banner-e2")
+		.subpage-banner-glass
+			h1.career-list-banner-title(class="heading-2 text-primary-1 lg:rem:max-w-[937px] relative pb-1.5" data-spec="banner-e3") Career
+			nav.career-list-banner-breadcrumb(class="flex flex-wrap justify-center" aria-label="Breadcrumb" data-spec="banner-e4")
+				.career-list-banner-crumb(class="flex items-center" data-spec="banner-e5")
+					a.career-list-banner-link(href="index.html" class="body-3 text-primary-1/70 relative" data-spec="banner-e6") Home
+					span(class="text-xs md:text-sm font-medium leading-[1.429] text-primary-1/70 mx-2" data-spec="banner-e7") /
+				.career-list-banner-crumb(class="flex items-center")
+					span.career-list-banner-current(class="body-3 font-medium text-primary-1" aria-current="page") Career
+		.career-list-banner-mask(data-spec="banner-e9")

@@ -1,0 +1,8 @@
+{
+	"_comment": "Chép file này thành config-wp.json rồi điền themeDir. config-wp.json git-ignored vì mỗi máy một đường dẫn.",
+	"themeDir": "",
+	"mappings": [
+		{ "from": "dist/css", "to": "styles", "ext": [".css", ".map"] },
+		{ "from": "dist/js", "to": "scripts", "ext": [".js", ".map"] }
+	]
+}

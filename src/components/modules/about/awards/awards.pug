@@ -1,0 +1,25 @@
+//- Giải thưởng: nhãn, tiêu đề tô màu theo cuộn từng dòng (about-awards.js tách
+//- dòng), Swiper thẻ giải thưởng tràn mép phải màn hình với cặp mũi tên. Danh
+//- sách lặp hai lần để Swiper loop đủ slide ở mốc hiện 4 thẻ.
+-
+	var aboutAwards = [
+		{ icon: 'award-icon-1.svg', year: '2025', title: 'Best 3PL Provider', desc: 'For outstanding service, innovation, and customer satisfaction', org: 'Logistics Excellence Awards' },
+		{ icon: 'award-icon-2.svg', year: '2024', title: 'Top Supply Chain Innovator', desc: 'For implementing cutting-edge technology that streamlines fulfillment operations.', org: 'Global Logistics Magazine' },
+		{ icon: 'award-icon-3.svg', year: '2025', title: 'Sustainability in Logistics Award', desc: 'Reducing our carbon footprint through eco-friendly shipping practices.', org: 'Green Transport Network' },
+		{ icon: 'award-icon-4.svg', year: '2024', title: 'Customer Choice Award', desc: 'For exceptional reliability, communication, and on-time delivery performance.', org: 'Apexus’s Clients' }
+	]
+section.section-about-awards(class="bg-pattern-silver border-y border-brand-silver-200/80 relative" data-spec="awards-e0")
+	.about-awards-inner(class="relative px-3.75 flex flex-col" data-spec="awards-e1")
+		.about-awards-label.section-subtitle(class="self-start" data-spec="awards-e2") Awards & Recognition
+		h2.about-awards-title.section-title-ink.is-dark(class="body-36 relative" data-spec="awards-e3") Solutions to Keep Your Business Moving
+		.about-awards-grid(data-spec="awards-e6")
+			each award in aboutAwards
+				.about-awards-card
+					.about-awards-card-body
+						.about-awards-card-head
+							span.about-awards-icon
+								+PugImg('./img/about/awards/' + award.icon, '')(class="about-awards-icon-img")
+							span.about-awards-year= award.year
+						h3.about-awards-card-title(class="heading-5 text-brand-navy")= award.title
+						.about-awards-card-desc(class="body-1 text-brand-ink-muted")= award.desc
+					.about-awards-card-org(class="body-3 text-brand-navy font-medium")= award.org

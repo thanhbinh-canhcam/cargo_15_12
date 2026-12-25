@@ -1,0 +1,26 @@
+.section-about-awards
+	overflow-x: clip
+	@apply rem:pt-[70px] rem:pb-[70px] md:rem:pt-[100px] md:rem:pb-[100px] lg:rem:pt-[110px] lg:rem:pb-[110px]
+	.about-awards-inner
+		@apply mx-auto xl:rem:max-w-[1326px]
+	.about-awards-title
+		@apply mt-4 md:mt-5 w-full xl:whitespace-nowrap
+	.about-awards-title-line
+		@apply block
+	.about-awards-grid
+		@apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5 xl:gap-6 w-full rem:mt-[36px] md:rem:mt-[52px]
+	.about-awards-card
+		box-shadow: 0 10px 28px -12px rgba(11, 31, 58, 0.08)
+		@apply flex flex-col justify-between h-full bg-white border border-brand-silver-200 rounded-4 rem:min-h-[260px] md:rem:min-h-[320px] rem:px-[20px] rem:py-[24px] md:rem:px-[24px] md:rem:py-[28px] xl:rem:p-[28px] transition-all duration-300 hover:border-primary-4/35
+	.about-awards-card-head
+		@apply flex items-center justify-between rem:mb-[24px] md:rem:mb-[28px]
+	.about-awards-icon
+		@apply flex-center flex-none rounded-full bg-brand-silver-50 border border-brand-silver-200 rem:w-[52px] rem:h-[52px] md:rem:w-[60px] md:rem:h-[60px]
+	.about-awards-icon-img
+		@apply object-contain rem:w-[28px] rem:h-[28px] md:rem:w-[34px] md:rem:h-[34px]
+	.about-awards-year
+		@apply body-3 rounded-2 bg-brand-silver-50 border border-brand-silver-200 text-brand-navy font-semibold px-3.5 py-1 md:px-4 md:py-1.5
+	.about-awards-card-title
+		@apply mb-2.5
+	.about-awards-card-org
+		@apply border-t border-brand-silver-200 pt-4 mt-6

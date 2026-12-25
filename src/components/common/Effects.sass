@@ -1,0 +1,24 @@
+// aos-distance: trạng thái đầu của AOS theo --aos-distance, --aos-scale do src/js/effects.js đặt
+// (px thiết kế đổi rem). Chỉ phần tử có data-aos-distance / data-aos-scale, phần tử khác giữ mặc
+// định 100px, scale .6 của AOS. Không đụng .aos-animate nên trạng thái cuối vẫn của AOS.
+[data-aos="fade-up"][data-aos-distance]:not(.aos-animate)
+	transform: translate3d(0, var(--aos-distance), 0)
+[data-aos="fade-down"][data-aos-distance]:not(.aos-animate)
+	transform: translate3d(0, calc(-1 * var(--aos-distance)), 0)
+[data-aos="fade-left"][data-aos-distance]:not(.aos-animate)
+	transform: translate3d(var(--aos-distance), 0, 0)
+[data-aos="fade-right"][data-aos-distance]:not(.aos-animate)
+	transform: translate3d(calc(-1 * var(--aos-distance)), 0, 0)
+[data-aos="zoom-in"][data-aos-scale]:not(.aos-animate)
+	transform: scale(var(--aos-scale))
+[data-aos="zoom-in-up"]:is([data-aos-distance], [data-aos-scale]):not(.aos-animate)
+	transform: translate3d(0, var(--aos-distance), 0) scale(var(--aos-scale))
+[data-aos="zoom-in-down"]:is([data-aos-distance], [data-aos-scale]):not(.aos-animate)
+	transform: translate3d(0, calc(-1 * var(--aos-distance)), 0) scale(var(--aos-scale))
+[data-aos="zoom-in-left"]:is([data-aos-distance], [data-aos-scale]):not(.aos-animate)
+	transform: translate3d(var(--aos-distance), 0, 0) scale(var(--aos-scale))
+[data-aos="zoom-in-right"]:is([data-aos-distance], [data-aos-scale]):not(.aos-animate)
+	transform: translate3d(calc(-1 * var(--aos-distance)), 0, 0) scale(var(--aos-scale))
+
+[data-parallax-x], [data-parallax-y], [data-parallax-scale], [data-parallax-rotate]
+	will-change: transform

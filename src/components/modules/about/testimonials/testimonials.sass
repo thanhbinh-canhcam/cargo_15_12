@@ -1,0 +1,69 @@
+.section-about-testimonials
+	.testimonials-inner
+		@apply w-full mx-auto xl:rem:max-w-[1326px]
+	.testimonials-head
+		@apply gap-y-4 md:gap-y-6 lg:gap-y-0
+	.testimonials-title-col
+		@apply lg:w-7/12 lg:pl-3.75
+	.testimonials-title
+		@apply rem:max-w-[600px]
+	.testimonials-box
+		background-image: linear-gradient(145deg, #164484 0%, #0B1F3A 100%) !important
+		border-color: rgba(255, 255, 255, 0.14) !important
+		box-shadow: 0 24px 56px -16px rgba(11, 31, 58, 0.25)
+		@apply relative rem:mt-[50px] md:mt-20
+	.testimonials-thumbs-col,
+	.testimonials-main-col
+		@apply w-full px-3.75
+	.testimonials-thumbs-col
+		@apply lg:w-5/12
+		.swiper
+			@screen lg
+				@apply h-full
+		.swiper-wrapper
+			@apply lg:h-full
+		.swiper-slide
+			@apply h-auto lg:h-full
+	.testimonials-main-col
+		@apply order-first lg:order-none lg:w-7/12
+		.swiper-slide
+			@apply transition-opacity duration-500
+			&:not(.swiper-slide-active)
+				@apply opacity-0
+	.testimonials-thumb
+		@apply flex flex-col justify-between h-full rem:pt-[50px] rem:gap-y-[25px] lg:rem:py-[32px] lg:rem:gap-y-[35px]
+	.testimonials-logo
+		@apply block self-start rem:w-[120px] h-auto md:w-auto md:rem:h-[32px]
+	.testimonials-person
+		@apply flex items-center gap-4
+	.testimonials-avatar
+		@apply block shrink-0 rounded-full bg-primary-4 rem:w-[50px] rem:h-[50px] md:rem:w-[56px] md:rem:h-[56px]
+	.testimonials-name
+		@apply mb-0.5 text-white #{!important}
+	.testimonials-position
+		@apply text-base leading-[1.5] text-brand-silver #{!important}
+	.testimonials-rating
+		@apply inline-flex text-brand-ember
+	.testimonials-star
+		@apply block rem:text-[18px] md:rem:text-[24px] leading-none
+	.testimonials-quote
+		@apply text-brand-navy
+	.testimonials-btn
+		box-shadow: rgba(255, 255, 255, 0.25) 0px calc(4/1920*100rem) calc(4/1920*100rem) 0px inset
+		@apply inline-flex items-center justify-center overflow-hidden transition-all duration-300 ease-in-out bg-grad-blue-brand hocus:bg-grad-blue-brand-hover #{!important}
+		&:hover, &:focus-visible
+			box-shadow: rgba(255, 255, 255, 0.25) 0px calc(-4/1920*100rem) calc(4/1920*100rem) 0px inset
+	.testimonials-arrows
+		@apply z-[2]
+	.testimonials-arrow
+		@apply flex flex-1 h-full items-center justify-center cursor-pointer text-white/75 transition-colors duration-300 hocus:text-brand-ember
+		&, *
+			border-color: currentColor
+			fill: currentColor
+			stroke: currentColor
+		&.swiper-button-disabled
+			@apply cursor-not-allowed
+	.testimonials-arrow-icon
+		@apply flex items-center justify-center
+		i
+			@apply flex items-center justify-center rem:text-[15px] md:rem:text-[17px] leading-none

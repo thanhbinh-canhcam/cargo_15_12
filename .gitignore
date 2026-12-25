@@ -1,0 +1,6 @@
+node_modules
+dist
+config-wp.json
+config-ftp.json
+_cook/
+.build/

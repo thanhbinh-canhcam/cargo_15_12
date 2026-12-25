@@ -1,0 +1,19 @@
+//- Banner tiêu đề trang Blog: khung bo góc đáy cách mép, ảnh nền kho hàng,
+//- lớp phủ tối, H1 và breadcrumb căn giữa, dải mờ ở đáy. Ảnh nền là LCP nên
+//- nạp ngay (src + data-loaded), không chờ lozad.
+- var newsListBannerBg = './img/news-list/banner/bg-blog.webp'
+section.section-news-list-banner(class="relative pt-3.75 xl:pt-4" data-spec="banner-e0")
+	.news-list-banner-fill(class="bg-brand-navy w-full h-full absolute inset-0" data-spec="banner-e1")
+	.news-list-banner-overlay(class="bg-primary-15/50 w-full h-full absolute inset-0 z-[-1]" data-spec="banner-e2")
+	.news-list-banner-inner(class="relative px-3.75 flex flex-col justify-center" data-spec="banner-e3")
+		+PugImg(newsListBannerBg, '')(class="news-list-banner-img" src=newsListBannerBg data-loaded="true")
+		.news-list-banner-shade(data-spec="banner-e4")
+		.subpage-banner-glass
+			h1.news-list-banner-title(class="heading-2 text-primary-1 lg:rem:max-w-[937px] relative pb-1.5" data-spec="banner-e5") Blog
+			nav.news-list-banner-breadcrumb(class="flex flex-wrap justify-center" aria-label="Breadcrumb" data-spec="banner-e6")
+				.news-list-banner-crumb(class="flex items-center" data-spec="banner-e7")
+					a.news-list-banner-link(href="index.html" class="body-3 text-primary-1/70 relative transition-all duration-200" data-spec="banner-e8") Home
+					span(class="text-xs md:text-sm font-medium leading-[1.429] text-primary-1/70 mx-2" data-spec="banner-e9") /
+				.news-list-banner-crumb(class="flex items-center")
+					span.news-list-banner-current(class="body-3 font-medium text-primary-1" aria-current="page") Blog Left Sidebar
+		.news-list-banner-mask(data-spec="banner-e11")

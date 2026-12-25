@@ -1,0 +1,46 @@
+-
+	var bannerSlides = [
+		{ src: './img/home/banner/bg-home1.webp', alt: 'Smart Logistics Seamless Growth' },
+		{ src: './img/home/banner/img1-home1.webp', alt: 'Global Air Cargo Network' }
+	]
+	var bannerFeatures = [
+		{ icon: 'fa-bolt', strong: 'Your Growth,', soft: 'Our Logistics', spec: { item: 'banner-e6', box: 'banner-e7', iconWrap: 'banner-e8', icon: 'banner-e9', strongWrap: 'banner-e10', strongText: 'banner-e11', softWrap: 'banner-e12', softText: 'banner-e13' } },
+		{ icon: 'fa-map-location-dot', strong: 'Nationwide Reach,', soft: 'Local Care', spec: { item: 'banner-e14', box: 'banner-e15', iconWrap: 'banner-e16', icon: 'banner-e17', strongWrap: 'banner-e18', strongText: 'banner-e19', softWrap: 'banner-e20', softText: 'banner-e21' } }
+	]
+section.section-home-banner(class="bg-transparent relative pt-4 px-4" data-spec="banner-e0")
+	.banner-frame(class="relative flex flex-col justify-center" data-spec="banner-e1")
+		.banner-bg
+			.swiper.banner-bg-swiper
+				.swiper-wrapper
+					each slide, idx in bannerSlides
+						.swiper-slide
+							+PugImg(slide.src, slide.alt)(src=slide.src data-loaded="true" fetchpriority=idx === 0 ? 'high' : null)
+		.banner-shade(data-spec="banner-e2")
+		.banner-content(class="relative px-3.75 flex flex-col" data-spec="banner-e3")
+			h1.banner-heading(class="rem:text-[38px] md:rem:text-[58px] lg:rem:text-[60px] font-medium tracking-[-0.053em] md:tracking-[-0.034em] lg:tracking-[-0.03em] leading-[1] text-primary-1" data-spec="banner-e4") Smart Logistics Seamless Growth
+			.banner-features(class="relative mt-5 md:mt-6 gap-y-3.75 gap-x-6 md:gap-x-6.5 xl:gap-x-6 flex flex-wrap items-center md:flex-nowrap" data-spec="banner-e5")
+				each item in bannerFeatures
+					.banner-feature(class="relative flex flex-wrap items-center md:flex-nowrap" data-spec=item.spec.item)
+						.banner-feature-box(class="bg-primary-1/[0.25] relative rounded-1" data-spec=item.spec.box)
+							span.banner-feature-icon(class="w-[70%] h-3.5 text-white" data-spec=item.spec.iconWrap)
+								i(class="fa-light " + item.icon + " w-full relative h-3.5" data-spec=item.spec.icon)
+						.banner-feature-strong(data-spec=item.spec.strongWrap)
+							p(class="body-3 font-medium text-primary-1" data-spec=item.spec.strongText)= item.strong
+						.banner-feature-soft(data-spec=item.spec.softWrap)
+							p(class="body-3 font-medium text-primary-1/70" data-spec=item.spec.softText)= item.soft
+			.banner-actions(class="relative mt-8.75 md:rem:mt-[48px] gap-y-3 gap-x-2 flex flex-wrap md:flex-nowrap" data-spec="banner-e22")
+				.banner-action(data-aos="fade-up" data-aos-distance="35" data-aos-duration="1250" data-aos-once="true")
+					a.banner-btn.banner-btn-quote(href="contact.html" data-text="Get a Free Quote" class="text-base font-medium leading-[1.5] text-primary-1 bg-brand-ember relative pr-1.5 pl-5 md:pl-6.5 xl:pl-6 rounded-2 py-1.5 flex justify-center items-center" data-spec="banner-e23")
+						span.banner-btn-text(class="text-base font-medium leading-[1.5] text-primary-1" data-spec="banner-e24" data-aos="fade" data-aos-duration="350" data-aos-once="true") Get a Free Quote
+						span.banner-btn-icon(class="relative ml-3 w-8 md:w-9.5 xl:w-9 h-8 md:h-9.5 xl:h-9" data-spec="banner-e25" data-aos="fade" data-aos-duration="300" data-aos-once="true")
+							span.banner-btn-face(class="bg-primary-1 w-full relative rounded-1 h-8 md:h-9.5 xl:h-9" data-spec="banner-e26")
+								i(class="fa-light fa-angle-right w-5 md:rem:w-[20px] h-5 md:rem:h-[20px]" data-spec="banner-e27")
+							span.banner-btn-face.is-next(class="bg-primary-1 w-full rounded-1 h-8 md:h-9.5 xl:h-9" aria-hidden="true")
+								i(class="fa-light fa-angle-right w-5 md:rem:w-[20px] h-5 md:rem:h-[20px]")
+				.banner-action(data-aos="fade-down" data-aos-distance="35" data-aos-duration="1250" data-aos-once="true")
+					a.banner-btn.banner-btn-explore(href="service-list.html" data-text="Explore Services" class="text-base font-medium leading-[1.5] text-brand-navy bg-primary-1 relative rounded-2 px-5 md:px-6.5 xl:px-6 py-2.5 md:py-3.25" data-spec="banner-e28")
+						span.banner-btn-text(class="text-base font-medium leading-[1.5] text-brand-navy" data-spec="banner-e29" data-aos="fade" data-aos-duration="350" data-aos-once="true") Explore Services
+		.banner-strip(class="relative gap-y-3.75 md:rem:gap-y-[35px] gap-x-3.75 md:rem:gap-x-[35px] flex items-center" data-spec="banner-e30" data-marquee aria-hidden="true")
+			- for (var i = 0; i < 4; i++)
+				.banner-strip-item(class="relative" data-spec=i === 0 ? 'banner-e31' : null)
+					span.banner-strip-text(data-spec=i === 0 ? 'banner-e32' : null) apexus

@@ -1,0 +1,8 @@
+extends ./_layout/_default.pug
+
+block var
+	- var title = "Trang Danh sách tin tức"
+	- var bodyClass = 'news-list-page'
+block main
+	include ../components/modules/news-list/banner/banner
+	include ../components/modules/news-list/blog-list/blog-list

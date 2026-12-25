@@ -1,0 +1,32 @@
+.section-about-banner
+	.about-banner-inner
+		background-color: #0B1F3A
+		background-image: url("../img/about/banner/bg-about.webp")
+		background-size: cover
+		background-position: center
+		@apply overflow-hidden rounded-b-4 rem:min-h-[400px] md:rem:min-h-[550px] lg:rem:min-h-[600px]
+	.about-banner-shade
+		background-image: linear-gradient(180deg, rgba(11, 31, 58, 0.18) 0%, rgba(11, 31, 58, 0.12) 100%)
+		@apply absolute inset-0 pointer-events-none
+	.about-banner-heading
+		--aos-distance: calc(35/1920*100rem)
+		@apply relative z-1 flex justify-center text-center
+	.about-banner-title
+		@apply text-white
+	.about-banner-breadcrumb
+		@apply relative z-1 mt-2.75
+	.about-banner-link
+		&::after
+			content: ""
+			transition: width .35s ease
+			@apply absolute left-0 w-0 border-b border-primary-1/70 pointer-events-none rem:top-[17px] rem:bottom-[2px]
+		&:hover, &:focus-visible
+			&::after
+				@apply w-full
+	.about-banner-mask
+		backdrop-filter: blur(calc(6/1920*100rem))
+		-webkit-backdrop-filter: blur(calc(6/1920*100rem))
+		mask-image: linear-gradient(to bottom, transparent 0%, black 80%, black 100%)
+		-webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 80%, black 100%)
+		background-image: linear-gradient(180deg, rgba(11, 31, 58, 0) 0%, rgba(11, 31, 58, 0.32) 100%)
+		@apply absolute inset-x-0 bottom-0 pointer-events-none rem:h-[60px] md:rem:h-[80px]

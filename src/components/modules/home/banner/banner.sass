@@ -1,0 +1,106 @@
+.section-home-banner
+	.banner-frame
+		@apply overflow-hidden rounded-b-4 rem:min-h-[510px] md:rem:min-h-[689px] lg:rem:min-h-[832px] xl:rem:min-h-[851px]
+	.banner-bg
+		@apply absolute inset-0 z-0 overflow-hidden
+		&::after
+			content: ""
+			background: linear-gradient(180deg, rgba(11, 31, 58, 0.78) 0%, rgba(21, 62, 120, 0.50) 55%, rgba(29, 85, 160, 0.22) 100%)
+			@apply absolute inset-0 z-1 pointer-events-none opacity-65
+			@screen md
+				background: linear-gradient(115deg, rgba(11, 31, 58, 0.82) 0%, rgba(21, 62, 120, 0.46) 52%, rgba(29, 85, 160, 0.12) 100%)
+		.banner-bg-swiper,
+		.swiper-wrapper,
+		.swiper-slide
+			@apply w-full h-full
+		img
+			@apply w-full h-full object-cover object-top
+	.banner-shade
+		backdrop-filter: blur(calc(20/1920*100rem))
+		-webkit-backdrop-filter: blur(calc(20/1920*100rem))
+		mask-image: linear-gradient(to bottom, transparent 0%, black 75%, black 100%)
+		-webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 75%, black 100%)
+		background-image: linear-gradient(180deg, rgba(11, 31, 58, 0) 0%, rgba(11, 31, 58, 0.55) 100%)
+		@apply absolute inset-x-0 bottom-0 pointer-events-none rem:h-[140px] md:rem:h-[280px]
+	.banner-content
+		@apply relative z-1 w-full mx-auto rem:mt-[70px] md:rem:mt-[110px] lg:rem:mt-[144px] xl:rem:max-w-[1326px]
+	.banner-heading
+		background-image: linear-gradient(theme('colors.primary.1 / 0.7') 0%, theme('colors.primary.1') 100%)
+		-webkit-background-clip: text
+		background-clip: text
+		-webkit-text-fill-color: transparent
+		@apply max-w-[10.5em]
+	.banner-feature-box
+		@apply flex-center w-5 h-5 mr-2 bg-brand-ember/90 #{!important}
+	.banner-feature-icon
+		@apply flex-center
+		i
+			@apply flex-center rem:text-[12px] text-white
+	.banner-feature-strong
+		@apply mr-1
+	.banner-btn-text, .banner-btn-icon
+		&[data-aos]:not(.aos-animate)
+			opacity: 1
+			visibility: hidden
+	.banner-actions
+		@apply items-stretch
+	.banner-action
+		@apply flex
+	.banner-btn
+		perspective: calc(300/1920*100rem)
+		transition: all 0.3s cubic-bezier(0.46, 0.23, 1, 1)
+		@apply h-full min-h-[44px]
+		&::before
+			content: attr(data-text)
+			opacity: 0
+			transform: translateY(calc(-36/1920*100rem))
+			transition: all 0.3s cubic-bezier(0.46, 0.23, 1, 1)
+			@apply absolute top-1/2 pointer-events-none
+		.banner-btn-text
+			transition: all 0.35s ease-in-out
+		&:hover
+			&::before
+				opacity: 1
+				transform: translateY(calc(-12/1920*100rem))
+			.banner-btn-text
+				opacity: 0
+				transform: translateY(calc(24/1920*100rem))
+	.banner-btn-quote
+		box-shadow: theme('colors.white / 0.25') 0 calc(4/1920*100rem) calc(4/1920*100rem) 0 inset
+		@apply bg-brand-ember hocus:bg-brand-ember-hover
+		&::before
+			@apply left-5 md:left-6.5 xl:left-6
+		.banner-btn-icon
+			transform-style: preserve-3d
+		.banner-btn-face
+			box-shadow: rgba(228, 87, 46, 0.2) calc(2/1920*100rem) calc(2/1920*100rem) calc(4/1920*100rem) 0 inset
+			transition: all 0.5s ease
+			@apply flex-center text-brand-ember
+			i
+				@apply flex-center rem:text-[20px]
+			&.is-next
+				opacity: 0
+				transform: translateX(calc(-18/1920*100rem)) rotateY(-90deg)
+				@apply absolute inset-0
+		&:hover
+			.banner-btn-face
+				opacity: 0
+				transform: translateX(calc(18/1920*100rem)) rotateY(90deg)
+				&.is-next
+					opacity: 1
+					transform: translate(0, 0)
+	.banner-btn-explore
+		box-shadow: rgba(11, 31, 58, 0.12) 0 calc(4/1920*100rem) calc(4/1920*100rem) 0 inset
+		@apply inline-flex items-center text-brand-navy hocus:text-primary-4
+		&::before
+			@apply left-5 md:left-6.5 xl:left-6
+	.banner-strip
+		@apply mt-auto shrink-0 w-full min-w-0
+	.banner-strip-item
+		@apply shrink-0
+	.banner-strip-text
+		background-image: linear-gradient(180deg, theme('colors.primary.1 / 0.7') 0%, theme('colors.primary.1 / 0.3') 50%, theme('colors.primary.1 / 0') 100%)
+		-webkit-background-clip: text
+		background-clip: text
+		-webkit-text-fill-color: transparent
+		@apply block text-transparent whitespace-nowrap select-none pointer-events-none font-primary font-semibold leading-[0.78] tracking-[-0.02em] rem:text-[60px] md:rem:text-[114px] lg:rem:text-[140px] xl:rem:text-[160px]

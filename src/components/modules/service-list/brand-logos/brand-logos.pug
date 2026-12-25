@@ -1,0 +1,20 @@
+//- Logo đối tác: nhãn có chấm nhấp nháy, dải logo chạy ngang liên tục, hai mép
+//- mờ dần. Dải chạy bằng helper chung src/js/marquee.js (gọi trong
+//- src/js/service-list-brand-logos.js), mục ra khỏi mép trái vòng về cuối dải.
+-
+	var brandLogos = [
+		{ file: 'img4-service.webp', w: 172 },
+		{ file: 'img5-service.webp', w: 103 },
+		{ file: 'img6-service.webp', w: 119 },
+		{ file: 'img7-service.webp', w: 144 },
+		{ file: 'img8-service.webp', w: 105 },
+		{ file: 'img9-service.webp', w: 137 }
+	]
+
+section.section-service-list-brand-logos(class="bg-pattern-silver border-y border-brand-silver-200/80 relative z-1 rounded-bl-4 rem:py-[60px] md:rem:py-[90px]" data-spec="brand-logos-e0")
+	.brand-logos-inner(class="relative px-3.75 flex flex-col gap-y-16 mx-auto xl:rem:max-w-[1326px]" data-spec="brand-logos-e1")
+		.brand-logos-label.section-subtitle(class="self-center" data-spec="brand-logos-e2") Trusted By Top-tier Brands
+		.brand-logos-marquee(class="relative rem:gap-y-[70px] md:gap-y-32 xl:gap-y-30 rem:gap-x-[70px] md:gap-x-32 xl:gap-x-30 flex items-center" data-spec="brand-logos-e3" data-marquee)
+			each logo, i in brandLogos
+				.brand-logos-item(class="relative" data-spec=(i === 0 ? 'brand-logos-e4' : null))
+					+PugImg(`./img/service-list/brand-logos/${logo.file}`, '')(class="brand-logos-img" width=logo.w height="27" data-spec=(i === 0 ? 'brand-logos-e5' : null))

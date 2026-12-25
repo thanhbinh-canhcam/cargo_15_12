@@ -1,0 +1,8 @@
+extends ./_layout/_default.pug
+
+block var
+	- var title = "Trang Chi tiết tin tức"
+	- var bodyClass = 'news-detail-page'
+block main
+	include ../components/modules/news-detail/banner/banner
+	include ../components/modules/news-detail/post-content/post-content

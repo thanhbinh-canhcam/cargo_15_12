@@ -1,0 +1,5 @@
+//- Màn chờ lúc tải: header.js thêm .is-hidden khi window load (ngay khi DOM sẵn sàng ở ?qa=1 và reduced motion).
+.loader(aria-hidden="true")
+	.loader-text
+		each letter in ['L', 'O', 'A', 'D', 'I', 'N', 'G']
+			span.loader-letter= letter

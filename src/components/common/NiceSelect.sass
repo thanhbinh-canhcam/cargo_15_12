@@ -1,0 +1,23 @@
+.nice-select
+	@apply relative flex-1 min-w-0 self-stretch
+	&.is-open
+		.nice-select-list
+			@apply opacity-100 pointer-events-auto translate-y-0
+		.nice-select-arrow
+			@apply rotate-180
+.nice-select-native
+	@apply hidden
+.nice-select-box
+	transition: border-color .3s, background-color .3s
+	@apply flex items-center justify-between gap-2 w-full rem:h-[50px] md:h-15 xl:h-14 px-4 rounded-r-2 cursor-pointer text-brand-ink border-0 border-stroke-E0 hocus:border-primary-4
+.nice-select-current
+	@apply truncate
+.nice-select-arrow
+	@apply shrink-0 text-brand-ink-muted rem:text-[14px] leading-none transition-transform duration-300
+.nice-select-list
+	@apply absolute z-10 left-0 right-0 top-full mt-1 py-2 bg-white rounded-2 shadow-dropshadow-light opacity-0 pointer-events-none translate-y-2 transition-all duration-300
+.nice-select-option
+	transition: all .2s cubic-bezier(0.4, 0.5, 0.6, 0.7)
+	@apply px-4 py-2 text-sm text-primary-9 cursor-pointer border-primary-9 hocus:text-primary-14 hocus:border-primary-14
+	&.is-selected
+		@apply font-medium

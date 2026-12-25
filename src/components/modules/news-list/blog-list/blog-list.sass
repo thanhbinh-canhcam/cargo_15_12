@@ -1,0 +1,52 @@
+.section-news-list-blog-list
+	.news-list-blog-posts
+		.news-card
+			@apply rem:mb-[50px] md:rem:mb-[61.5px]
+			&:last-child
+				@apply mb-0
+		.news-card-thumb, .news-card-title a
+			@apply border-current duration-[250ms] ease-[cubic-bezier(.645,.045,.355,1)]
+		.news-card-thumb img
+			@apply border-current
+	.news-list-blog-pagination
+		@apply rem:mt-[50px] md:rem:mt-[78px]
+	body:has(.header-sticky.is-shown) & .news-list-blog-sticky
+		@screen xl
+			@apply rem:top-[91px]
+	.news-list-search
+		@apply relative block w-full border-0 border-stroke-E0 transition-colors duration-300 hover:border-primary-1
+		@screen md
+			@apply rem:max-w-[738px]
+		@screen lg
+			@apply rem:max-w-[277px]
+		@screen xl
+			@apply rem:max-w-[307px]
+	.news-list-search-input
+		@apply bg-white relative rem:pr-[50px] pl-4 rounded-2 w-full rem:h-[50px] py-2 text-base leading-[1.5] text-brand-ink border border-brand-silver-300 placeholder:text-brand-silver-400 placeholder:italic transition-colors duration-300 hocus:border-primary-4
+		@screen md
+			@apply h-15
+		@screen xl
+			@apply h-14
+	.news-list-search-submit
+		@apply right-0 top-0 absolute flex items-center justify-center rounded-2 rem:w-[50px] rem:h-[50px] text-brand-ink-muted transition-colors duration-300 hocus:text-primary-4
+		@screen md
+			@apply w-15 h-15
+		@screen xl
+			@apply w-14 h-14
+	.news-list-categories-title
+		&::after
+			content: ""
+			position: absolute
+			top: calc(67/1920*100rem)
+			right: 0
+			bottom: 0
+			left: 0
+			background-image: linear-gradient(270deg, rgba(29, 85, 160, 0) 3.98%, rgba(29, 85, 160, 0.3) 49.67%, rgba(29, 85, 160, 0) 95.35%)
+			pointer-events: none
+	.news-list-cat-link
+		@apply transition-colors duration-300
+		.news-list-cat-title, .news-list-cat-count
+			@apply transition-colors duration-300
+		&:hover, &:focus-visible
+			.news-list-cat-title, .news-list-cat-count
+				@apply text-primary-4

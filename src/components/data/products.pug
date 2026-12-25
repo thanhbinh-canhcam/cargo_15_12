@@ -1,0 +1,208 @@
+//- Nguồn dữ liệu sản phẩm duy nhất của source mẫu. Mọi nơi hiển thị sản phẩm
+//- (home-3, HeaderMinicart, HeaderSearch…) đọc từ đây, không khai lại mảng riêng.
+//- Dự án mới thay mảng `products` bằng data của dự án, giữ nguyên tên helper.
+//-
+//- Ảnh đang là placeholder ./img/1.jpg. Khi có ảnh thật thì chỉ sửa productImg().
+-
+	var PRODUCT_PRICE = '4.500.000₫'
+
+	var products = [
+		{
+			slug: 'chim-hoa-dat-vang',
+			name: 'Thọ Đới Nghênh Xuân',
+			materials: ['Dát vàng', 'Sơn dầu vẽ tay'],
+			imgCount: 5
+		},
+		{
+			slug: 'hoa-lan-1',
+			name: 'Ngọc Tuyết Kim Đường',
+			materials: ['Đắp nổi', 'Sơn dầu vẽ tay'],
+			imgCount: 6
+		},
+		{
+			slug: 'hoa-trang-xanh',
+			name: 'Nhất Thụ Thanh Hoa',
+			materials: ['Đắp nổi', 'Sơn dầu vẽ tay'],
+			imgCount: 9
+		},
+		{
+			slug: 'phat-giao',
+			name: 'Nhất Diệp Bồ Đề',
+			materials: ['Sơn dầu vẽ tay'],
+			imgCount: 13
+		},
+		{
+			slug: 'tranh-bo-van-gogh-xanh',
+			name: 'Mùa Xanh Van Gogh',
+			materials: ['Sơn dầu vẽ tay'],
+			imgCount: 5
+		},
+		{
+			slug: 'tranh-ca-chep-dat-vang',
+			name: 'Cửu Ngư Quần Hội',
+			materials: ['Dát vàng', 'Đắp nổi', 'Sơn dầu vẽ tay'],
+			imgCount: 7
+		},
+		{
+			slug: 'tranh-ca-chep-hoa-sen',
+			name: 'Ngư Hí Liên Trì',
+			materials: ['Đắp nổi', 'Sơn dầu vẽ tay'],
+			imgCount: 6
+		},
+		{
+			slug: 'tranh-cay-tung',
+			name: 'Bách Niên Thanh Tùng',
+			materials: ['Sơn dầu vẽ tay'],
+			imgCount: 8
+		},
+		{
+			slug: 'tranh-chim-cong-bay-2',
+			name: 'Nhất Lộ Bình An',
+			materials: ['Đắp nổi', 'Sơn dầu vẽ tay'],
+			imgCount: 6
+		},
+		{
+			slug: 'tranh-chim-cong-xanh',
+			name: 'Nhất Lộ Thanh Vân',
+			materials: ['Đắp nổi', 'Sơn dầu vẽ tay'],
+			imgCount: 5
+		},
+		{
+			slug: 'tranh-chim-dat-vang',
+			name: 'Kim Mai Thọ Điểu',
+			materials: ['Dát vàng', 'Sơn dầu vẽ tay'],
+			imgCount: 7
+		},
+		{
+			slug: 'tranh-chim-hac-bay',
+			name: 'Ngũ Hạc Đằng Không',
+			materials: ['Đắp nổi', 'Sơn dầu vẽ tay'],
+			imgCount: 5
+		},
+		{
+			slug: 'tranh-chim-hac-bay-2',
+			name: 'Yến Vũ Thanh Điền',
+			materials: ['Đắp nổi', 'Sơn dầu vẽ tay'],
+			imgCount: 7
+		},
+		{
+			slug: 'tranh-chim-hac-bay-vang',
+			name: 'Hoàng Lâm Quần Hạc',
+			materials: ['Đắp nổi', 'Sơn dầu vẽ tay'],
+			imgCount: 8
+		},
+		{
+			slug: 'tranh-doi-chim-vang',
+			name: 'Kim Đình Song Điểu',
+			materials: ['Dát vàng', 'Sơn dầu vẽ tay'],
+			imgCount: 7
+		},
+		{
+			slug: 'tranh-hoa-lan',
+			name: 'Hương Phù Lục Thuỷ',
+			materials: ['Đắp nổi', 'Sơn dầu vẽ tay'],
+			imgCount: 9
+		},
+		{
+			slug: 'tranh-hoa-sen',
+			name: 'Nhất Phẩm Thanh Liên',
+			materials: ['Sơn dầu vẽ tay'],
+			imgCount: 10
+		},
+		{
+			slug: 'tranh-hoa-sen-thuy-mac',
+			name: 'Liên Hồ Hiểu Sắc',
+			materials: ['Sơn dầu vẽ tay'],
+			imgCount: 20
+		},
+		{
+			slug: 'tranh-mat-phat-3d',
+			name: 'Phật Diện Từ Quang',
+			materials: ['Đắp nổi'],
+			imgCount: 8
+		},
+		{
+			slug: 'tranh-phat-sang-tac',
+			name: 'Vân Trung Thuyết Pháp',
+			materials: ['Đắp nổi', 'Sơn dầu vẽ tay'],
+			imgCount: 6
+		},
+		{
+			slug: 'xanh-1',
+			name: 'Bạch Lộ Thanh Khê',
+			materials: ['Đắp nổi', 'Sơn dầu vẽ tay'],
+			imgCount: 7
+		}
+	]
+
+	products.forEach(function (p) {
+		p.price = PRODUCT_PRICE
+	})
+
+	//- Placeholder. Dự án có ảnh thật thì trả './img/products/' + p.slug + '/' + (i + 1) + '.jpg'
+	var productImg = function (p, i) {
+		return './img/1.jpg'
+	}
+
+	//- Gallery suy số ảnh từ imgCount thật, KHÔNG hardcode 6 — hardcode là cách
+	//- thumbnail trỏ vào file 404.
+	var productGallery = function (p) {
+		var out = []
+		for (var i = 0; i < p.imgCount; i++) {
+			out.push({ img: productImg(p, i), alt: p.name })
+		}
+		return out
+	}
+
+	//- Object đúng shape mixin +ProductCard() cần. Ảnh hover là ảnh thứ 2 của
+	//- chính sản phẩm, rơi về ảnh 1 khi slug chỉ có một ảnh.
+	var productCard = function (p) {
+		return {
+			name: p.name,
+			price: PRODUCT_PRICE,
+			img: productImg(p, 0),
+			hoverImg: productImg(p, p.imgCount > 1 ? 1 : 0)
+		}
+	}
+
+	var productsBy = function (field, value) {
+		return products.filter(function (p) {
+			return (p[field] || []).indexOf(value) !== -1
+		})
+	}
+
+	var productBySlug = function (slug) {
+		return products.filter(function (p) { return p.slug === slug })[0]
+	}
+
+	//- 3.200.000₫ — dấu chấm phân nghìn, không phụ thuộc ICU của Node.
+	var formatVnd = function (n) {
+		return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + '₫'
+	}
+
+	//- Giá biến thể dùng cho dialog Thanh toán. Đây là SỐ DEMO: WooCommerce render
+	//- bảng giá variation thật vào li.header-checkout-line[data-variations].
+	var CHECKOUT_SIZES = [
+		{ value: '400x600', label: '400 × 600 mm', price: 3200000 },
+		{ value: '600x900', label: '600 × 900 mm', price: 4500000 },
+		{ value: '800x1200', label: '800 × 1200 mm', price: 6800000 },
+		{ value: '1000x1500', label: '1000 × 1500 mm', price: 9500000 }
+	]
+	var CHECKOUT_FRAMES = [
+		{ value: 'none', label: 'Không khung', price: 0 },
+		{ value: 'pl456b', label: 'PL 456B · nâu chỉ vàng', price: 850000 },
+		{ value: 'oak', label: 'Gỗ sồi tự nhiên', price: 650000 }
+	]
+
+	//- Bảng giá demo: { 'size|khung': [giá gốc, giá bán] }, khoá ghép theo thứ tự
+	//- select trong dòng — giống hệt cách backend sinh data-variations.
+	var checkoutVariations = function (sale) {
+		var map = {}
+		CHECKOUT_SIZES.forEach(function (size) {
+			CHECKOUT_FRAMES.forEach(function (frame) {
+				var regular = size.price + frame.price
+				map[size.value + '|' + frame.value] = [regular, Math.round((regular * (1 - (sale || 0))) / 1000) * 1000]
+			})
+		})
+		return map
+	}

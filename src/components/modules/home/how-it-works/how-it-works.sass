@@ -1,0 +1,73 @@
+.section-home-how-it-works
+	@apply relative z-[2] rounded-t-4 rem:py-[44px] md:rem:py-[52px] xl:rem:py-[60px] -mt-4
+	.hiw-inner
+		@apply flex flex-col w-full mx-auto px-3.75 md:px-7.5 xl:px-8 xl:rem:max-w-[1326px]
+	.hiw-head
+		@apply rem:mb-[24px] md:rem:mb-[32px]
+	.hiw-subtitle
+		@apply mb-2.5 md:mb-3
+	.hiw-title
+		@apply mb-2.5 md:mb-3
+	.hiw-desc
+		@apply mb-4 md:mb-5
+	.hiw-btn
+		box-shadow: rgba(255, 255, 255, 0.25) 0 calc(4/1920*100rem) calc(4/1920*100rem) 0 inset
+		@apply inline-flex items-center justify-center overflow-hidden transition-all duration-[350ms] ease-in-out bg-grad-blue-brand hocus:bg-grad-blue-brand-hover #{!important}
+		&:hover
+			box-shadow: rgba(255, 255, 255, 0.25) 0 calc(-4/1920*100rem) calc(4/1920*100rem) 0 inset
+	.hiw-stage
+		@apply flex flex-col lg:flex-row items-center gap-8 lg:gap-12 xl:gap-16
+	.hiw-steps-col
+		@apply w-full lg:w-5/12 order-2 lg:order-1
+	.hiw-steps
+		@apply relative flex flex-col
+		&::before
+			content: ""
+			width: 1px
+			@apply absolute rem:left-[35px] md:rem:left-[39px] rem:top-[38px] rem:bottom-[44px] bg-brand-silver-200 pointer-events-none
+	.hiw-step
+		@apply relative z-[1] flex items-start rem:gap-[16px] md:rem:gap-[20px] rem:py-[14px] md:rem:py-[18px] rem:px-[14px] md:rem:px-[16px] rounded-3 cursor-pointer transition-all duration-300 ease-out
+		&:focus-visible
+			@apply outline outline-2 outline-primary-4/40
+		&:hover
+			.hiw-step-num
+				@apply border-primary-4 text-primary-4
+			.hiw-step-title
+				@apply text-brand-navy
+		&:not(:last-child)::after
+			content: ""
+			height: 1px
+			@apply absolute bottom-0 rem:left-[74px] md:rem:left-[84px] rem:right-[14px] md:rem:right-[16px] bg-brand-silver-200/80 pointer-events-none
+		&.active
+			@apply bg-white/80 shadow-dropshadow-light
+			&:not(:last-child)::after
+				@apply opacity-0
+			.hiw-step-num
+				@apply bg-primary-4 border-primary-4 text-white scale-105
+			.hiw-step-title
+				@apply text-brand-navy
+			.hiw-step-desc
+				@apply text-brand-ink-muted opacity-100
+	.hiw-step-num
+		@apply shrink-0 flex items-center justify-center rem:w-[44px] rem:h-[44px] md:rem:w-[48px] md:rem:h-[48px] rounded-full border border-brand-silver-300 bg-white text-brand-ink-muted text-15px md:text-base font-semibold transition-all duration-300 ease-out
+	.hiw-step-body
+		@apply flex flex-col rem:pt-[2px]
+	.hiw-step-title
+		@apply heading-5 text-brand-ink-muted font-semibold mb-1.5 md:mb-2 transition-colors duration-300 ease-out
+	.hiw-step-desc
+		@apply body-1 text-brand-ink-muted opacity-75 transition-opacity duration-300 ease-out
+	.hiw-media-col
+		@apply w-full lg:w-7/12 order-1 lg:order-2
+	.hiw-media-frame
+		@apply relative rounded-4 overflow-hidden shadow-dropshadow-light bg-white
+	.hiw-media-ratio
+		@apply overflow-hidden
+	.hiw-slide
+		transform: scale(1.03)
+		@apply absolute inset-0 opacity-0 transition-all duration-500 ease-out pointer-events-none
+		&.active
+			transform: scale(1)
+			@apply opacity-100 pointer-events-auto
+		img
+			object-position: 50% 20%
+			@apply block w-full h-full object-cover

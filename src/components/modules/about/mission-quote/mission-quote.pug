@@ -1,0 +1,13 @@
+//- Sứ mệnh: video nền cảng container phủ tối, nhãn, câu trích dẫn tô màu theo
+//- cuộn từng dòng (about-mission-quote.js tách dòng), gạch mảnh, tên và chức danh.
+- var aboutMissionVideo = './img/about/mission-quote/video-about.mp4'
+section.section-about-mission-quote(class="relative rounded-4 px-3.75 lg:px-0 z-[2] rem:mt-[70px] md:rem:mt-[110px] lg:mt-32 xl:mt-30" data-spec="mission-quote-e0")
+	.about-mission-quote-media(class="w-full h-full absolute rounded-4 z-0" data-spec="mission-quote-e2")
+		video.about-mission-quote-video.lozad(class="w-full top-1/2 left-1/2 absolute rem:h-[510px] md:rem:h-[767px] lg:rem:h-[801px] xl:rem:h-[1080px] -translate-x-1/2 -translate-y-1/2" autoplay muted loop playsinline preload="none" aria-hidden="true" data-spec="mission-quote-e3")
+			source(data-src=aboutMissionVideo type="video/mp4")
+	.about-mission-quote-inner(class="mx-auto lg:rem:max-w-[886px] rem:pt-[70px] md:pt-40 lg:rem:pt-[196px] rem:pb-[90px] md:rem:pb-[200px] lg:rem:pb-[236px] flex flex-col" data-spec="mission-quote-e1")
+		.about-mission-quote-label.section-subtitle.is-light(data-spec="mission-quote-e4") Our Mission
+		blockquote.about-mission-quote-text.section-title-ink.is-light.is-lines-flush(class="body-36 tracking-[-0.048em] md:tracking-[-0.032em] lg:tracking-[-0.03em] leading-[1] relative" data-spec="mission-quote-e5") “From day one, our mission was simple: turn complex supply chains into repeatable wins.”
+		.about-mission-quote-divider(data-spec="mission-quote-e8")
+		h2.about-mission-quote-name(class="text-lg md:rem:text-[18px] font-medium leading-[1.556] text-primary-1" data-spec="mission-quote-e9") Liam Parker
+		.about-mission-quote-role(class="body-3 text-primary-2" data-spec="mission-quote-e10") Founder & CEO, Apexus

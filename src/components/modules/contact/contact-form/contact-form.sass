@@ -1,0 +1,103 @@
+.section-contact-contact-form
+	.contact-form-inner
+		@apply relative mx-auto xl:rem:max-w-[1326px] rem:pt-[70px] md:rem:pt-[110px] lg:rem:pt-[119px] rem:pb-[70px] md:rem:pb-[110px] lg:rem:pb-[121px] flex flex-col
+	.contact-form-info
+		@apply w-full xl:w-[41%] shrink-0
+	.contact-form-title
+		background-image: linear-gradient(180deg, rgb(11, 31, 58) 0%, rgba(11, 31, 58, 0.55) 100%)
+		-webkit-text-fill-color: transparent
+		@apply bg-clip-text
+	.contact-form-item
+		@apply w-full md:w-auto
+	.contact-form-icon
+		@apply block shrink-0 text-primary-4 transition-colors duration-[250ms] ease-[cubic-bezier(.645,.045,.355,1)] hocus:text-brand-navy hocus:border-primary-4
+	.contact-form-icon-inner
+		@apply flex-center w-10 h-10 md:w-12 md:h-12 bg-brand-warm border border-brand-silver/80
+	.contact-form-icon-glyph
+		@apply flex-center text-primary-4
+		i
+			@apply flex-center rem:text-[16px] md:rem:text-[20px] leading-none
+	.contact-form-link
+		@apply transition-colors duration-200 hocus:text-primary-4
+	.contact-form-box
+		@apply relative w-full xl:w-[59%] xl:rem:pl-[2px]
+	.contact-form-tabs
+		background-image: linear-gradient(180deg, #FFFFFF 0%, #F9FAFB 100%)
+		box-shadow: 0 24px 48px -16px rgba(11, 31, 58, 0.12), 0 0 0 1px rgba(195, 202, 211, 0.85)
+		@apply relative
+		&.is-alt
+			.contact-form-tabs-nav-bg
+				background-image: none
+				@apply rounded-tl-none rounded-tr-3
+	.contact-form-tabs-nav-bg
+		@apply inset-0 pointer-events-none rounded-tl-3 opacity-0
+	.contact-form-tab
+		@apply text-brand-ink-muted z-1 w-1/2 text-center cursor-pointer select-none transition-colors duration-300 hocus:text-brand-navy focus:outline-none
+		&::after
+			content: ''
+			background-image: linear-gradient(270deg, rgba(228, 87, 46, 0) 3.98%, rgba(228, 87, 46, 0.95) 49.67%, rgba(228, 87, 46, 0) 95.35%)
+			@apply absolute left-0 right-0 bottom-0 h-[2px] opacity-0 transition-opacity duration-300 pointer-events-none
+		&.is-active
+			@apply text-brand-navy font-semibold
+			&::after
+				@apply opacity-100
+	.contact-form-pane
+		@apply hidden rem:pt-[33px] md:rem:pt-[57px] px-2.5 md:px-8 rem:pb-[40px] md:pb-16
+		&::after
+			content: none
+		&.is-alt::after
+			content: none
+		&.is-active
+			@apply block
+	.contact-form-form
+		@apply relative z-1
+		&.invalid, &.failed
+			.contact-form-grid
+				@apply gap-y-7
+		.wpcf7-not-valid-tip
+			@apply absolute left-0 top-full mt-1 text-xs leading-[1.3] text-optional-3 pointer-events-none
+		.wpcf7-response-output
+			margin: 1rem 0 0 !important
+			padding: 0.75rem 1rem !important
+			border-width: 1px !important
+			@apply rounded-2 text-sm leading-[1.4] text-center bg-primary-8 text-primary-1 border-primary-5
+		&.invalid .wpcf7-response-output,
+		&.failed .wpcf7-response-output,
+		&.aborted .wpcf7-response-output,
+		&.spam .wpcf7-response-output
+			border-color: theme('colors.optional.3 / 0.6') !important
+			background-color: theme('colors.optional.3 / 0.1') !important
+			color: theme('colors.optional.3') !important
+		&.sent .wpcf7-response-output
+			border-color: theme('colors.success') !important
+			background-color: theme('colors.success / 0.2') !important
+			color: theme('colors.primary.1') !important
+	.contact-form-grid
+		@apply grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-4 items-start
+	.contact-form-field
+		@apply relative bg-brand-silver-50 border border-brand-silver-200 focus-within:border-primary-4 rounded-2 flex items-center min-w-0
+		&.is-full
+			@apply md:col-span-2
+		.wpcf7-form-control-wrap
+			@apply relative block flex-1 min-w-0
+		.nice-select .wpcf7-form-control-wrap
+			@apply static
+	.contact-form-label
+		@apply shrink-0 whitespace-nowrap text-sm md:rem:text-[16px] font-medium leading-[1.5] text-brand-navy border-r border-brand-silver-200 px-3 md:rem:px-[20px] py-2
+	.contact-form-input
+		@apply bg-transparent relative w-full flex-1 min-w-0 rem:h-[50px] md:h-15 xl:h-14 px-4 py-2 rounded-r-2 text-brand-ink placeholder:text-brand-silver-400 border-0 transition-colors duration-300
+	.contact-form-message
+		@apply relative md:col-span-2
+		.wpcf7-form-control-wrap
+			@apply block w-full
+	.contact-form-message-label
+		@apply text-sm md:rem:text-[16px] font-medium leading-[1.5] text-brand-navy absolute z-1 top-4 left-5 md:rem:left-[20px]
+	.contact-form-textarea
+		@apply block bg-brand-silver-50 relative rem:pt-[50px] md:rem:pt-[63px] pb-2 rounded-2 w-full rem:h-[175px] md:rem:h-[200px] px-4 resize-none text-brand-ink placeholder:text-brand-silver-400 border border-brand-silver-200 transition-colors duration-300 focus:border-primary-4 hocus:border-primary-4
+	.contact-form-actions
+		@apply md:col-span-2
+	.contact-form-submit
+		box-shadow: rgba(255, 255, 255, 0.25) 0px calc(4/1920*100rem) calc(4/1920*100rem) 0px inset
+		@apply text-base font-medium leading-[1.5] text-primary-1 bg-brand-ember hocus:bg-brand-ember-hover relative overflow-hidden flex-center mt-3.5 md:mt-6.5 xl:mt-6 rounded-2 w-full h-12 md:rem:h-[48px] px-6 md:px-6.5 xl:px-6 py-3
+	.contact-form-submit-text
+		@apply block text-base font-medium leading-[1.5] text-primary-1

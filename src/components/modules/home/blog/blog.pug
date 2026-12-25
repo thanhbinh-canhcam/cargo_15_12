@@ -1,0 +1,12 @@
+section.section-home-blog(data-spec="blog-e0" class="relative")
+	.blog-inner(data-spec="blog-e1" class="relative px-3.75 flex flex-col")
+		.blog-head(class="flex flex-col items-center text-center")
+			.blog-subtitle.section-subtitle(data-spec="blog-e2") Blog
+			h2.blog-title.section-title-ink(data-spec="blog-e3" class="body-4 relative") Built for Your Industry
+		.blog-grid(data-spec="blog-e4" class="relative -mt-8.75 md:rem:mt-[-35px] -mx-2.5 md:-mx-3.25 xl:-mx-3 row")
+			each post, i in blogPosts
+				.col-12.col-md-6.col-xl-3
+					+NewsCard(post, i === 0 ? { spec: { link: 'blog-e5', img: 'blog-e6', tags: 'blog-e7', tag: 'blog-e8', title: 'blog-e10' } } : {})
+		.blog-action(class="flex justify-center")
+			a.blog-btn.btn-swap(href=BLOG_LIST_URL data-spec="blog-e29" class="bg-primary-4 relative gap-y-2.5 gap-x-2.5 rounded-2 px-4.75 md:px-5 py-2.5")
+				span.blog-btn-text.btn-swap-text(data-spec="blog-e30" class="text-base font-medium leading-[1.5] text-primary-1 relative") See More

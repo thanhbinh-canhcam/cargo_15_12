@@ -1,0 +1,131 @@
+@keyframes home-warehouse-pulse
+	0%
+		transform: scale(1)
+		opacity: 1
+	100%
+		transform: scale(1.8)
+		opacity: 0
+
+.section-home-warehouse-map-pricing
+	overflow-x: clip
+	@apply bg-pattern-silver border-t border-brand-silver-200/80 rem:pb-[86px] md:rem:pb-[126px] lg:rem:pb-[201px]
+	.wmp-inner
+		@apply w-full mx-auto xl:rem:max-w-[1326px]
+	.wmp-divider
+		@apply w-full border-t border-brand-silver/80
+	.wmp-map-head
+		@apply z-[2] items-start pointer-events-none rem:mt-[50px] md:rem:mt-[90px] lg:mt-30
+	.wmp-subtitle
+		@apply mb-4 md:mb-6
+	.wmp-title
+		&.wmp-map-title
+			@apply rem:max-w-[600px]
+		&.wmp-pricing-title
+			@apply rem:max-w-[700px]
+	.wmp-map
+		@apply w-full rem:mt-[40px]
+		@screen md
+			@apply rem:w-[calc(100%+144px)] rem:ml-[-72px]
+		&::before
+			content: ""
+			background-image: linear-gradient(rgba(241, 243, 246, 0.95) 6.28%, rgba(241, 243, 246, 0) 39.67%)
+			@apply absolute inset-0 z-1 pointer-events-none
+	.wmp-marker-item
+		transition: all 0.3s ease
+		@apply absolute z-2 cursor-pointer rem:ml-[-6px] rem:mt-[-12px]
+		@screen sm
+			@apply rem:ml-[-8px] rem:mt-[-16px]
+		&:hover
+			.wmp-tooltip
+				transform: translate(50%, calc(-15/1920*100rem)) scale(1)
+				@apply opacity-100
+	.wmp-marker
+		backdrop-filter: blur(calc(18/1920*100rem))
+		transition: all 400ms cubic-bezier(0.39, 0.58, 0.57, 1)
+		@apply rem:w-[12px] rem:h-[12px] rounded-full bg-brand-ember #{!important}
+		@screen sm
+			@apply rem:w-[16px] rem:h-[16px]
+		&::after
+			content: ""
+			animation: home-warehouse-pulse 1s linear infinite
+			@apply absolute inset-0 bg-brand-ember rounded-full pointer-events-none #{!important}
+	.wmp-tooltip
+		transform: translate(50%, 0) scale(0.8)
+		transition: all 300ms ease-in-out
+		filter: drop-shadow(0 calc(3/1920*100rem) calc(7/1920*100rem) rgba(92, 92, 92, 0.1)) drop-shadow(0 calc(30/1920*100rem) calc(18/1920*100rem) rgba(92, 92, 92, 0.05)) drop-shadow(0 calc(53/1920*100rem) calc(21/1920*100rem) rgba(92, 92, 92, 0.01))
+		@apply absolute bottom-full right-1/2 flex w-max bg-primary-1 rounded-2 opacity-0 pointer-events-none rem:gap-[8px] rem:pt-[10px] rem:pr-[8px] rem:pb-[10px] rem:pl-[5px]
+		@screen sm
+			@apply rem:gap-[13px] rem:pt-[12px] rem:pr-[12px] rem:pb-[12px] rem:pl-[14px]
+		&::after
+			content: ""
+			transform: translateX(-50%) rotate(180deg)
+			mask: url('../img/home/warehouse-map-pricing/arrow-down-map.webp') no-repeat center
+			-webkit-mask: url('../img/home/warehouse-map-pricing/arrow-down-map.webp') no-repeat center
+			@apply absolute left-1/2 rem:bottom-[-10px] rem:w-[24px] rem:h-[12px] bg-primary-1
+	.wmp-tooltip-media
+		@apply flex items-center
+		img
+			@apply block rounded-full rem:w-[32px] rem:h-[32px]
+			@screen sm
+				@apply rem:w-[39px] rem:h-[39px]
+	.wmp-plans
+		@apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3
+	.wmp-plan
+		@apply transition-all duration-[350ms] ease-in-out bg-white border-brand-silver/70
+		&:not(:nth-child(2)):hover
+			@apply bg-white border-primary-4/50
+			.wmp-plan-btn
+				box-shadow: rgba(255, 255, 255, 0.25) 0 calc(4/1920*100rem) calc(4/1920*100rem) 0 inset
+				@apply text-primary-1 bg-grad-blue-brand border-transparent #{!important}
+		.wmp-plan-desc
+			@apply rem:min-h-[98px]
+		&:nth-child(2)
+			background-image: linear-gradient(145deg, #164484 0%, #0B1F3A 100%) !important
+			box-shadow: 0 24px 56px -16px rgba(11, 31, 58, 0.35)
+			@apply border-white/15 #{!important}
+			h3
+				@apply text-white #{!important}
+			.wmp-plan-desc
+				@apply text-brand-silver #{!important}
+				
+			.wmp-plan-price
+				span.text-primary-3
+					@apply text-white #{!important}
+				span.text-primary-10
+					@apply text-brand-silver #{!important}
+			.wmp-plan-icon
+				background-image: none !important
+				@apply bg-white/15 border border-white/20 #{!important}
+			.wmp-plan-check
+				@apply bg-white/15 border border-white/20 #{!important}
+				i::before
+					@apply text-brand-ember #{!important}
+			.wmp-plan-feature
+				> span:first-child
+					@apply text-white #{!important}
+				> span:last-child
+					@apply text-brand-silver #{!important}
+			.wmp-plan-btn
+				@apply bg-brand-ember text-white border-transparent hocus:bg-brand-ember-hover #{!important}
+	.wmp-plan-icon
+		@apply flex-center bg-grad-blue-brand #{!important}
+		i
+			@apply flex-center text-primary-2 rem:text-[20px] leading-none
+			&::before
+				@apply text-white
+	.wmp-plan-btn
+		box-shadow: none
+		@apply flex justify-center w-full transition-all duration-[350ms] ease-in-out bg-white text-brand-navy border-brand-silver hocus:bg-grad-blue-brand hocus:text-white hocus:border-transparent #{!important}
+		span
+			border-color: currentColor
+	.wmp-plan-features
+		@apply flex flex-col gap-3 sm:gap-4 rem:mt-[30px] sm:mt-10
+	.wmp-plan-check
+		@apply flex-center bg-brand-warm border border-brand-silver/70 #{!important}
+		i
+			@apply flex-center rem:text-[11px] leading-none text-primary-2
+			&::before
+				@apply text-primary-4
+	@media (prefers-reduced-motion: reduce)
+		.wmp-marker::after
+			animation: none

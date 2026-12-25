@@ -1,0 +1,22 @@
+.button-to-top
+	--scroll-progress: 0
+	transition: all .25s cubic-bezier(.645, .045, .355, 1)
+	@apply fixed z-[99] rem:right-[30px] rem:bottom-[24px] rem:w-[45px] rem:h-[45px] rounded-full bg-white/95 text-brand-navy hocus:text-brand-ember border border-brand-silver/80 shadow-lg flex-center opacity-0 invisible
+	@screen md
+		@apply rem:w-[52px] rem:h-[52px]
+	&.is-shown
+		@apply opacity-100 visible rem:bottom-[44px]
+	.button-to-top-progress
+		@apply absolute inset-0 w-full h-full -rotate-90 pointer-events-none
+	.button-to-top-track
+		fill: none
+		stroke-width: 1.5
+		@apply stroke-brand-silver/60
+	.button-to-top-bar
+		fill: none
+		stroke-width: 1.5
+		stroke-dasharray: 157.08
+		stroke-dashoffset: calc(157.08 * (1 - var(--scroll-progress)))
+		@apply stroke-brand-ember
+	.button-to-top-icon
+		@apply relative rem:text-[20px] leading-none

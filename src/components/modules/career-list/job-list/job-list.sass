@@ -1,0 +1,27 @@
+.section-career-list-job-list
+	@apply pb-10
+	.career-job-count-text
+		&::before
+			content: ""
+			@apply relative inline-block align-baseline rem:w-[10px] rem:h-[10px] rem:mr-[8px] bg-brand-ember rem:rounded-[2px] pointer-events-none
+	.career-job-title
+		background-image: linear-gradient(rgba(0, 0, 0, 0) calc(100% - 1/1920*100rem), rgb(250, 250, 250) calc(1/1920*100rem))
+		background-size: 0 100%
+		background-position: 100% 0
+		background-repeat: no-repeat
+		transition: all .25s cubic-bezier(0.645, 0.045, 0.355, 1)
+		&:hover, &:focus-visible
+			background-size: 100% 100%
+			background-position: 0 100%
+	.career-job-apply
+		box-shadow: rgba(255, 255, 255, 0.25) 0 calc(4/1920*100rem) calc(4/1920*100rem) 0 inset
+		@apply inline-flex items-center justify-center self-start overflow-hidden rem:h-[44px] transition-all duration-[350ms] ease-in-out bg-brand-ember hocus:bg-brand-ember-hover #{!important}
+		@screen md
+			@apply self-auto
+		&:hover, &:focus-visible
+			box-shadow: rgba(255, 255, 255, 0.25) 0 calc(-4/1920*100rem) calc(4/1920*100rem) 0 inset
+
+@media (prefers-reduced-motion: reduce)
+	.section-career-list-job-list
+		.career-job-title,.career-job-apply
+			transition: none

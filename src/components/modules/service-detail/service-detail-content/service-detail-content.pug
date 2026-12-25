@@ -1,0 +1,112 @@
+//- Nội dung chi tiết dịch vụ: sidebar trái (danh sách dịch vụ, thẻ tải brochure,
+//- liên hệ) và cột nội dung phải (ảnh, tiêu đề, mô tả, Key Benefits / What's
+//- Included, FAQs dạng accordion). Dưới lg cột nội dung lên trước bằng order.
+//- spec id của khối lặp: mỗi mục có id gốc k, các phần con lần lượt k+1..k+5.
+-
+	var sdcId = function (n) { return 'service-detail-content-e' + n }
+	var sdcMapUrl = 'https://www.google.com/maps?q=ApexusInc.1InfiniteLoopCupertino,CA95014UnitedStates'
+	var sdcSolutions = [
+		{ id: 6, text: 'Warehousing & Storage', url: 'service-detail.html' },
+		{ id: 11, text: 'Order Fulfillment', url: 'service-detail.html' },
+		{ id: 16, text: 'Freight & Transportation', url: 'service-detail.html' }
+	]
+	var sdcFeatures = [
+		{
+			col: 63, title: 'Key Benefits', titleId: 64, listId: 65, align: 'lg:justify-center',
+			items: [
+				{ id: 66, title: 'Fast Fulfillment', text: '- Same-day processing cutoff with smart batching.' },
+				{ id: 72, title: 'Accuracy You Can Trust', text: '- Barcode flows, scan-to-pack, QA at handoff.' },
+				{ id: 78, title: 'Lower Shipping Spend', text: '- Carrier mix optimization and packaging right-sizing.' },
+				{ id: 84, title: 'Seamless Integrations', text: '- Shopify, Amazon, Woo, BigCommerce + 50+ apps.' }
+			]
+		},
+		{
+			col: 90, title: 'What’s Included', titleId: 91, listId: 92, align: 'md:justify-center',
+			items: [
+				{ id: 93, title: 'Receiving & Putaway', text: '- ASN support, dock appointments, dock-to-stock SLAs.' },
+				{ id: 99, title: 'Pick & Pack', text: '- Wave/zone/batch picking; kitting, inserts, gift notes.' },
+				{ id: 105, title: 'Packaging', text: '- Branded unboxing, sustainable options, DIM optimization.' },
+				{ id: 111, title: 'Shipping', text: '- National + regional carriers, international labels, DDP/DDU workflows.' }
+			]
+		}
+	]
+	var sdcFaqs = [
+		{ q: 'What types of products can be stored and distributed?', a: 'We handle a wide range of goods, including consumer products, electronics, apparel, and cold chain items. Hazardous materials may be restricted depending on regulations.' },
+		{ q: 'Is insurance available?' },
+		{ q: 'What happens if a shipment is delayed?' },
+		{ q: 'Do facilities include temperature‑controlled storage?' },
+		{ q: 'How fast is onboarding?' }
+	]
+	var sdcContacts = [
+		{ row: 32, label: 'Our Address', value: 'Apexus Inc. 1 Infinite Loop Cupertino, CA 95014 United States', url: sdcMapUrl, icon: 'fa-solid fa-location-dot', iconBox: 'w-2.75 md:w-3.75 xl:w-3.5 h-4 md:rem:h-[20px]', text: 'rem:max-w-[260px] lg:rem:max-w-[190px]', mt: '' },
+		{ row: 40, label: 'E-mail Address', value: 'info@apexus.com', url: 'mailto:info@apexus.com', icon: 'fa-light fa-envelope', iconBox: 'w-4 md:rem:w-[20px] h-4 md:rem:h-[20px]', text: 'rem:max-w-[190px]', mt: 'rem:mt-[25px] md:mt-8.5 xl:mt-8' },
+		{ row: 48, label: 'Phone Number', value: '+123 – 456 – 789', url: 'tel:123456789', icon: 'fa-light fa-phone', iconBox: 'w-4 md:rem:w-[20px] h-4 md:rem:h-[20px]', text: 'rem:max-w-[190px]', mt: 'rem:mt-[25px] md:mt-8.5 xl:mt-8' }
+	]
+
+section.section-service-detail-service-detail-content(class="relative" data-spec=sdcId(0))
+	.sdc-inner(class="mx-auto xl:rem:max-w-[1326px] flex flex-col lg:flex-row" data-spec=sdcId(1))
+		aside.sdc-sidebar(class="relative pr-3.75 lg:pr-0 xl:pr-19 pl-3.75 rem:mt-[70px] lg:mt-0 flex flex-col order-2 lg:order-none" data-spec=sdcId(2))
+			h2.sdc-side-title(class="rem:text-[26px] md:rem:text-[32px] font-medium tracking-[-0.012em] leading-[1.125] text-brand-navy" data-spec=sdcId(3)) Logistic Solutions
+			.sdc-divider(data-spec=sdcId(4))
+			.sdc-solutions(class="flex flex-col" data-spec=sdcId(5))
+				each item, i in sdcSolutions
+					.sdc-solution(class="relative gap-x-2.5 md:gap-x-4.25 flex items-center" + (i < sdcSolutions.length - 1 ? ' pb-2.5' : '') + (i > 0 ? ' mt-2.5' : '') data-spec=sdcId(item.id))
+						span.sdc-solution-icon(class="relative w-4 md:w-4.75 h-4 md:h-4.75" data-spec=sdcId(item.id + 1))
+							span.sdc-solution-icon-inner(class="w-full h-4 md:h-4.75" data-spec=sdcId(item.id + 2))
+								i.sdc-solution-glyph.fa-solid.fa-play(class="relative" data-spec=sdcId(item.id + 3) aria-hidden="true")
+						.sdc-solution-label(class="body-1")
+							a.sdc-solution-link(href=item.url class="text-lg md:rem:text-[20px] leading-[1.2] text-brand-ink-muted hocus:text-primary-4 hocus:border-primary-4 transition-colors duration-200" data-spec=sdcId(item.id + 4))= item.text
+			.sdc-brochure(class="relative rem:mt-[50px] md:rem:mt-[80px] rounded-4 p-3 flex flex-col bg-brand-silver-100 border border-brand-silver-200" data-spec=sdcId(21))
+				.sdc-brochure-bg(data-spec=sdcId(22))
+				.sdc-brochure-box(class="bg-white border border-brand-silver-200 relative pl-3.75 md:pl-6.5 xl:pl-6 mb-3 rounded-3 py-7.5 md:rem:py-[40px]" data-spec=sdcId(23))
+					.sdc-brochure-heading(class="rem:max-w-[161px] flex flex-col-reverse" data-spec=sdcId(24))
+						h2.sdc-brochure-title(class="heading-1 text-brand-navy" data-spec=sdcId(25)) Our Services Brochure
+						.sdc-brochure-label(class="body-1 text-primary-4" data-spec=sdcId(26)) Download Brochure
+				a.sdc-brochure-download.btn-swap(href="https://file-examples.com/storage/fe13f36fe668f9923979faf/2017/10/file-sample_150kB.pdf" target="_blank" rel="noopener" class="body-1 text-primary-3 bg-primary-4 gap-y-3.5 gap-x-3.5 rounded-2 px-5 md:px-6.5 xl:px-6 py-2.5 md:py-3.25 flex justify-between items-center hocus:text-primary-4 hocus:border-primary-4 transition-all duration-200" data-spec=sdcId(27))
+					span.sdc-brochure-download-text.btn-swap-text(class="text-base font-medium leading-[1.5] text-primary-1" data-spec=sdcId(28)) Download PDF
+					i.sdc-brochure-download-icon.fa-light.fa-arrow-down-to-line(class="w-5 md:rem:w-[20px] h-5 md:rem:h-[20px]" data-spec=sdcId(29) aria-hidden="true")
+			h2.sdc-side-title(class="rem:text-[26px] md:rem:text-[32px] font-medium tracking-[-0.012em] leading-[1.125] text-brand-navy relative rem:max-w-[250px] rem:mt-[50px] md:mt-20" data-spec=sdcId(30)) Where can you find Apexus
+			.sdc-divider(data-spec=sdcId(31))
+			each c in sdcContacts
+				.sdc-contact(class="relative gap-y-3.75 gap-x-4 flex flex-wrap items-center md:flex-nowrap md:items-stretch " + c.mt data-spec=sdcId(c.row))
+					a.sdc-contact-icon(class="text-primary-3" href=c.url target=(c.url === sdcMapUrl ? '_blank' : null) rel=(c.url === sdcMapUrl ? 'noopener' : null) aria-label=c.label data-spec=sdcId(c.row + 1))
+						.sdc-contact-icon-inner(class="bg-brand-ice border border-primary-4/20 relative rounded-1" data-spec=sdcId(c.row + 2))
+							span.sdc-contact-glyph(class=c.iconBox data-spec=sdcId(c.row + 3))
+								i(class=c.icon + (c.row === 40 ? ' w-full relative h-4 md:rem:h-[20px] text-primary-4' : ' relative text-primary-4') data-spec=sdcId(c.row + 4) aria-hidden="true")
+					.sdc-contact-text(class=c.text data-spec=sdcId(c.row + 5))
+						p(class="body-1 text-brand-ink-muted" data-spec=sdcId(c.row + 6))
+							| #{c.label}
+							br
+							a(href=c.url target=(c.url === sdcMapUrl ? '_blank' : null) rel=(c.url === sdcMapUrl ? 'noopener' : null) class="body-1 font-medium text-brand-navy" data-spec=sdcId(c.row + 7))= c.value
+		.sdc-main(class="relative pr-3.75 pl-3.75 lg:rem:pl-[57px] flex flex-col order-1 lg:order-none" data-spec=sdcId(56))
+			.sdc-media
+				+PugImg('./img/service-detail/service-detail-content/img1-servicedetail.webp', '')(class="sdc-media-img rounded-4 md:rem:rounded-[24px]" width="856" height="480" data-spec=sdcId(57))
+			.sdc-intro(class="rem:mt-[50px] md:mt-20")
+				h2.sdc-heading(class="text-40 md:text-64 lg:rem:text-[64px] font-medium md:tracking-[-0.032em] lg:tracking-[-0.03em] leading-[1] text-brand-navy pb-4 md:pb-8.5 xl:pb-8" data-spec=sdcId(58)) Order Fulfillment, Done Right
+				.sdc-lead(class="body-1 text-brand-ink-muted" data-spec=sdcId(59)) Apexus provides end-to-end order fulfillment for D2C and B2B: real-time channel sync, fast receiving, accurate pick/pack, and carrier-optimized shipping. With multi-warehouse placement and live tracking, you’ll cut transit times, reduce costs, and keep CX consistent—at any scale.
+			.sdc-text(class="mt-5 md:mt-6" data-spec=sdcId(60))
+				p(class="body-1 text-brand-ink-muted" data-spec=sdcId(61)) Behind the scenes, barcode-driven processes, scan-to-pack verification, and carrier rate optimization ensure each parcel leaves on time with the right packaging and the best service level for its route. We support branded unboxing, kitting and assembly, inserts by segment, and returns with QA grading and restock logic—so CX stays consistent from first shipment to reverse logistics. Multi-warehouse inventory placement expands 2-day coverage, while smart batching, wave picking, and DIM right-sizing reduce both labor touches and shipping spend.
+			.sdc-features(class="relative gap-y-7.5 md:rem:gap-y-[50px] gap-x-7.5 md:rem:gap-x-[40px] xl:gap-x-15 rem:my-[50px] md:rem:my-[80px] flex flex-col md:flex-row" data-spec=sdcId(62))
+				each group in sdcFeatures
+					.sdc-feature(class="relative flex flex-col md:flex-1 md:min-w-0" + (group.col === 90 ? ' pl-0 xl:pl-5.5' : '') data-spec=sdcId(group.col))
+						h2.sdc-feature-title(class="text-2xl md:text-38 xl:text-4xl font-medium tracking-[-0.015em] md:tracking-[-0.01em] leading-[1.333] md:leading-[1.333] text-primary-1" data-spec=sdcId(group.titleId))= group.title
+						.sdc-feature-list(class="gap-y-3.75 md:gap-y-4.25 flex flex-col mt-6" data-spec=sdcId(group.listId))
+							each item in group.items
+								.sdc-feature-item(class="relative gap-x-2.5 md:gap-x-4.25 flex items-center " + group.align data-spec=sdcId(item.id))
+									span.sdc-feature-icon(class="relative w-3 h-3" data-spec=sdcId(item.id + 1))
+										span.sdc-feature-icon-inner(class="w-full h-3" data-spec=sdcId(item.id + 2))
+											i.sdc-feature-glyph.fa-solid.fa-play(class="relative" data-spec=sdcId(item.id + 3) aria-hidden="true")
+									.sdc-feature-text
+										span(class="body-1 font-medium text-brand-navy" data-spec=sdcId(item.id + 4))= item.title
+										| #{" "}
+										span(class="body-1 text-brand-ink-muted" data-spec=sdcId(item.id + 5))= item.text
+			h2.sdc-feature-title(class="text-2xl md:text-38 xl:text-4xl font-medium tracking-[-0.015em] md:tracking-[-0.01em] leading-[1.333] md:leading-[1.333] text-brand-navy" data-spec=sdcId(117)) FAQs
+			.sdc-faq(class="mt-7.5 md:mt-10")
+				each faq, i in sdcFaqs
+					.sdc-faq-item(class=(i === 0 ? 'active' : null))
+						a.sdc-faq-title(href="javascript:;" role="button" aria-expanded=(i === 0 ? 'true' : 'false') class="text-xl md:rem:text-[24px] font-medium leading-[1.25] gap-y-5 md:rem:gap-y-[20px] gap-x-5 md:rem:gap-x-[20px] flex justify-between" data-spec=(i === 0 ? sdcId(118) : null))
+							span.sdc-faq-question(class="text-xl md:rem:text-[24px] font-medium leading-[1.25] md:rem:max-w-[572px]" data-spec=(i === 0 ? sdcId(119) : null))= faq.q
+							span.sdc-faq-icon(class="w-3.75 md:w-8.5 xl:w-8 rem:h-[25px] md:h-8.5 xl:h-8" data-spec=(i === 0 ? sdcId(120) : null))
+								i.fa-light.fa-chevron-down(aria-hidden="true")
+						if faq.a
+							.sdc-faq-answer(class="body-1 text-brand-ink-muted md:rem:max-w-[570px] mt-5 md:rem:mt-[20px]" data-spec=(i === 0 ? sdcId(121) : null))= faq.a

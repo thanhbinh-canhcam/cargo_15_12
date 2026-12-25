@@ -1,0 +1,37 @@
+//- Đội ngũ: khung tối bo góc, ảnh hoạ tiết và vạch sáng ở đỉnh, nhãn, H2 tô màu theo cuộn,
+//- carousel Swiper 4 thẻ thành viên (hover thẻ: ảnh chân dung phóng 1.15 từ đáy, nút mạng xã hội đổi cam).
+-
+	var teamImg = './img/about/team/'
+	var teamMembers = [
+		{ name: 'Ava Martinez', position: 'Founder & CEO', img: 'img8-about-286x286.webp', alt: 'img8-about' },
+		{ name: 'Caleb Johnson', position: 'Director of Operations', img: 'img7-about-286x286.webp', alt: 'img7-about' },
+		{ name: 'Priya Desai', position: 'Data Lead', img: 'img9-about-286x286.webp', alt: 'img9-about' },
+		{ name: 'Jake Thompson', position: 'Safety Manager', img: 'img10-about-286x286.webp', alt: 'img10-about' }
+	]
+	var teamSocials = [
+		{ label: 'X', icon: 'fa-x-twitter', href: 'https://x.com' },
+		{ label: 'Facebook', icon: 'fa-facebook-f', href: 'https://www.facebook.com' },
+		{ label: 'LinkedIn', icon: 'fa-linkedin-in', href: 'https://www.linkedin.com' }
+	]
+section.section-about-team(class="relative rem:mt-[70px] md:rem:mt-[110px] lg:mt-32 xl:mt-30" data-spec="team-e0")
+	.team-box(class="relative rounded-4 rem:py-[70px] md:rem:py-[110px] lg:py-32 xl:py-30 flex flex-col" data-spec="team-e1")
+		+PugImg(teamImg + 'img6-about.webp', '')(class="team-pattern" data-spec="team-e2")
+		.team-divider(data-spec="team-e3")
+		.team-subtitle.section-subtitle(class="self-center" data-spec="team-e4") Team Members
+		h2.team-title.section-title-ink(class="body-4 relative" data-spec="team-e5") Meet Our Expert Team
+		.team-slider
+			.swiper
+				.swiper-wrapper(class="relative flex" data-spec="team-e7")
+					each member in teamMembers
+						.swiper-slide
+							.team-card
+								.team-card-img
+									+PugImg(teamImg + member.img, member.alt)
+								.team-card-info
+									.team-card-meta
+										a.team-card-name(href="javascript:;")= member.name
+										.team-card-position(class="body-3 text-brand-ink-muted")= member.position
+									.team-card-socials
+										each social in teamSocials
+											a.team-card-social(href=social.href target="_blank" rel="noopener" aria-label=social.label)
+												i.fa-brands(class=social.icon)
